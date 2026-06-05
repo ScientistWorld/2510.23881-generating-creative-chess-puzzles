@@ -15,11 +15,13 @@ PRETRAIN_STEPS="${PRETRAIN_STEPS:-80}"
 RL_STEPS="${RL_STEPS:-16}"
 SAMPLES="${SAMPLES:-64}"
 ENGINE_DEPTH="${ENGINE_DEPTH:-3}"
+METHOD_BATCH_SIZE="${METHOD_BATCH_SIZE:-16}"
 
 python method/train_rl.py \
   --out "$OUT" \
   --pretrain-steps "$PRETRAIN_STEPS" \
   --rl-steps "$RL_STEPS" \
+  --batch-size "$METHOD_BATCH_SIZE" \
   --samples "$SAMPLES" \
   --engine-depth "$ENGINE_DEPTH"
 

@@ -47,12 +47,12 @@ def stockfish_path() -> str | None:
     return shutil.which("stockfish") or ("/usr/games/stockfish" if os.path.exists("/usr/games/stockfish") else None)
 
 
-def score_to_win_chance(score: chess.engine.PovScore) -> float:
-    pov = score.white()
-    if pov.is_mate():
-        mate = pov.mate()
+def score_to_win_chance(score: chess.engine.Score) -> float:
+    """Convert a side-relative python-chess Score into a [0, 1] win proxy."""
+    if score.is_mate():
+        mate = score.mate()
         return 1.0 if mate and mate > 0 else 0.0
-    cp = max(min(pov.score(mate_score=100000) or 0, 2000), -2000)
+    cp = max(min(score.score(mate_score=100000) or 0, 2000), -2000)
     return 1.0 / (1.0 + math.exp(-0.004 * cp))
 
 

@@ -6,15 +6,15 @@ Audited the inherited workspace and found only template scaffolding. Added a sca
 
 ## Results
 
-No compute-node results yet. The next submitted job smoke-tests baseline generation, method training, and evaluation. Milestone remains `none` until that job finishes successfully.
+Job `a30fe6cf-cb1` built the container, installed dependencies, and generated baseline predictions, but failed inside `eval/chess_metrics.py` before method training because `score_to_win_chance` handled the wrong python-chess score type.
 
 ## Remaining
 
-Run the smoke job to verify the method executes end-to-end. If successful, inspect `scoring/scores.json`, then increase sample count/RL steps or engine depth to test whether the scaled method supports the core claim over the random legal baseline.
+Rerun the smoke job after the evaluator fix. If successful, inspect `scoring/scores.json`, then increase sample count/RL steps or engine depth to test whether the scaled method supports the core claim over the random legal baseline.
 
 ## Issues
 
-The exact Lichess Puzzler training scale and 200M parameter model are too large for a first smoke run and were not present in the inherited workspace. Stockfish and Python packages are installed through the container/setup scripts rather than assumed locally.
+The exact Lichess Puzzler training scale and 200M parameter model are too large for a first smoke run and were not present in the inherited workspace. Stockfish and Python packages are installed through the container/setup scripts rather than assumed locally. The first job exposed a python-chess score conversion bug, now fixed.
 
 ## Deviations from Paper
 

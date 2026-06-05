@@ -15,9 +15,10 @@ cd /home/user
 
 rm -f scoring/scores.json
 export PRETRAIN_STEPS="${PRETRAIN_STEPS:-40}"
-export RL_STEPS="${RL_STEPS:-8}"
-export SAMPLES="${SAMPLES:-32}"
-export ENGINE_DEPTH="${ENGINE_DEPTH:-2}"
+export RL_STEPS="${RL_STEPS:-2}"
+export SAMPLES="${SAMPLES:-8}"
+export ENGINE_DEPTH="${ENGINE_DEPTH:-1}"
+export METHOD_BATCH_SIZE="${METHOD_BATCH_SIZE:-4}"
 
 bash scripts/baseline.sh random_legal_baseline
 bash scripts/method.sh outputs/method
