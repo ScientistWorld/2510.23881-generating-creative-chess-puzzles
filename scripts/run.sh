@@ -13,8 +13,12 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+rm -f scoring/scores.json
+export PRETRAIN_STEPS="${PRETRAIN_STEPS:-40}"
+export RL_STEPS="${RL_STEPS:-8}"
+export SAMPLES="${SAMPLES:-32}"
+export ENGINE_DEPTH="${ENGINE_DEPTH:-2}"
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/baseline.sh random_legal_baseline
+bash scripts/method.sh outputs/method
+python validate.py --compare

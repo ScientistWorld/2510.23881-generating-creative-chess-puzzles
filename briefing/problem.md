@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can an automated system generate legal chess positions that function as high-quality puzzles: a single best move is clearly better than alternatives, the winning idea is difficult to find by shallow search, and generated positions are novel and diverse rather than near-duplicates?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Chess puzzle supply normally depends on mining human games or manual composition. A successful generator would create a stream of engaging, unusual tactical positions while preserving objective solvability and avoiding repetitive or unrealistic boards.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should produce a higher fraction of qualified puzzles than simple game-position baselines, while maintaining high legality, a measurable unique-solution rate, counter-intuitive solutions, and nontrivial board diversity relative to the seed data and to its own outputs.

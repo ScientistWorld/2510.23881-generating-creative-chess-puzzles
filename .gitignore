@@ -80,6 +80,7 @@ shared/
 
 # Credentials — never commit
 .git-credentials
+.git-shims/
 .env
 .envrc
 .claude/
@@ -218,6 +219,7 @@ Thumbs.db
 
 # Backup / swap
 *.bak
+core.*
 *.orig
 *.rej
 

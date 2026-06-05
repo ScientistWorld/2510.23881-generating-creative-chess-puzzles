@@ -17,4 +17,8 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+NAME="${1:-random_legal_baseline}"
+SAMPLES="${SAMPLES:-64}"
+
+python baseline/random_legal.py --out "outputs/$NAME" --samples "$SAMPLES"
+bash scripts/evaluate.sh "$NAME" "outputs/$NAME/predictions.csv"

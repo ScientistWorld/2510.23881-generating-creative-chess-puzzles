@@ -2,36 +2,20 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Audited the inherited workspace and found only template scaffolding. Added a scaled implementation of the paper's actual computation: FEN tokenization, a decoder-only autoregressive transformer, supervised pretraining on seed puzzle positions, critic-free PPO-style outcome-reward updates, replay/diversity filtering, KL regularization, piece-count realism checks, random legal baseline generation, and an independent evaluator.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute-node results yet. The next submitted job smoke-tests baseline generation, method training, and evaluation. Milestone remains `none` until that job finishes successfully.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the smoke job to verify the method executes end-to-end. If successful, inspect `scoring/scores.json`, then increase sample count/RL steps or engine depth to test whether the scaled method supports the core claim over the random legal baseline.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The exact Lichess Puzzler training scale and 200M parameter model are too large for a first smoke run and were not present in the inherited workspace. Stockfish and Python packages are installed through the container/setup scripts rather than assumed locally.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The paper trains a 200M parameter transformer for 100k steps on 4.4M Lichess puzzles and evaluates one million samples. This workspace uses a much smaller transformer, a small tracked tactical FEN seed set, fewer training/RL steps, fewer generated samples, and shallower Stockfish searches for an initial reproducible benchmark. The algorithmic structure is preserved: FEN sequence modeling, supervised pretraining, critic-free PPO-style updates, engine-based uniqueness/counter-intuitiveness reward, KL regularization, diversity filtering, and piece realism constraints.

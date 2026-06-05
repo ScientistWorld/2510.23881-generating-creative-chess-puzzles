@@ -18,7 +18,6 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+rm -f scoring/scores.json
+bash scripts/baseline.sh random_legal_baseline
+bash scripts/method.sh outputs/method

@@ -1,0 +1,13 @@
+fen,source
+"r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 3","public_mate_pattern"
+"rnb1kbnr/pppp1ppp/8/4p3/4P1q1/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3","public_mate_pattern"
+"r3k2r/ppp2ppp/2n1bn2/3qp3/3PP3/2N1BN2/PPP2PPP/R2QK2R w KQkq - 0 1","synthetic_tactical"
+"2r2rk1/pp2qppp/2n1bn2/3p4/3P4/2N1PN2/PPQ1BPPP/2R2RK1 w - - 0 1","synthetic_tactical"
+"r4rk1/1pp2ppp/p1n1bn2/3qp3/3PP3/2N1BN2/PPP2PPP/R2Q1RK1 w - - 0 1","synthetic_tactical"
+"2r3k1/pp3ppp/2n1bn2/3q4/3P4/2N1PN2/PPQ2PPP/2R2RK1 w - - 0 1","synthetic_tactical"
+"r1b2rk1/ppp2ppp/2n2n2/3qp3/3P4/2N1PN2/PPQ1BPPP/R1B2RK1 w - - 0 1","synthetic_tactical"
+"2kr3r/ppp2ppp/2n1bn2/3qp3/3PP3/2N1BN2/PPP2PPP/R2Q1RK1 w - - 0 1","synthetic_tactical"
+"r2q1rk1/ppp2ppp/2n1bn2/4p3/3PP3/2N1BN2/PPP2PPP/R2Q1RK1 w - - 0 1","synthetic_tactical"
+"2r2rk1/1pp2ppp/p1n1bn2/3qp3/3PP3/2N1BN2/PPP2PPP/R2Q1RK1 w - - 0 1","synthetic_tactical"
+"r3r1k1/pp3ppp/2n1bn2/2qp4/3P4/2N1PN2/PPQ1BPPP/2R2RK1 w - - 0 1","synthetic_tactical"
+"4rrk1/pp3ppp/2n1bn2/2qp4/3P4/2N1PN2/PPQ1BPPP/2R2RK1 w - - 0 1","synthetic_tactical"

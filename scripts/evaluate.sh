@@ -26,5 +26,12 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+METHOD_NAME="${1:-rl_transformer_scaled}"
+PREDICTIONS="${2:-outputs/method/predictions.csv}"
+ENGINE_DEPTH="${ENGINE_DEPTH:-3}"
+
+python eval/evaluate_outputs.py \
+  --predictions "$PREDICTIONS" \
+  --method-name "$METHOD_NAME" \
+  --max-depth "$ENGINE_DEPTH" \
+  --scores scoring/scores.json

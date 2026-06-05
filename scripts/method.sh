@@ -10,5 +10,17 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+OUT="${1:-outputs/method}"
+PRETRAIN_STEPS="${PRETRAIN_STEPS:-80}"
+RL_STEPS="${RL_STEPS:-16}"
+SAMPLES="${SAMPLES:-64}"
+ENGINE_DEPTH="${ENGINE_DEPTH:-3}"
+
+python method/train_rl.py \
+  --out "$OUT" \
+  --pretrain-steps "$PRETRAIN_STEPS" \
+  --rl-steps "$RL_STEPS" \
+  --samples "$SAMPLES" \
+  --engine-depth "$ENGINE_DEPTH"
+
+bash scripts/evaluate.sh rl_transformer_scaled "$OUT/predictions.csv"

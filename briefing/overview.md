@@ -1,14 +1,5 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+This paper studies automated generation of creative chess puzzles. It defines machine-checkable puzzle quality metrics for legality, unique solution, novelty, diversity, and counter-intuitiveness, then trains FEN-sequence generative models on Lichess puzzles.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+The main method starts with an autoregressive transformer and improves it using critic-free PPO with engine-based rewards. The paper reports that RL raises the rate of unique counter-intuitive puzzles from 0.22% for the supervised transformer to about 2.5%, while keeping generated positions diverse enough to avoid collapse.

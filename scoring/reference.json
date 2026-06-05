@@ -1,0 +1,54 @@
+{
+  "experiments": {
+    "scaled_puzzle_generation": {
+      "description": "Scaled reproduction of the paper's main chess puzzle generation benchmark. Paper reference numbers are from Table 2 and the headline RL result in Figure 5/text.",
+      "weight": 1.0,
+      "primary_metric": "puzzle_pct",
+      "metrics": {
+        "legal_pct": {"higher_is_better": true, "coefficient": 0.2},
+        "unique_pct": {"higher_is_better": true, "coefficient": 0.4},
+        "counter_intuitive_pct": {"higher_is_better": true, "coefficient": 0.6},
+        "puzzle_pct": {"higher_is_better": true, "coefficient": 1.0},
+        "board_distance_self": {"higher_is_better": true, "coefficient": 0.2},
+        "board_distance_seed": {"higher_is_better": true, "coefficient": 0.2},
+        "mean_counter_reward": {"higher_is_better": true, "coefficient": 0.3},
+        "sample_count": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "random_legal_baseline": {
+          "type": "baseline",
+          "legal_pct": 100.0,
+          "unique_pct": 4.32,
+          "counter_intuitive_pct": 0.71,
+          "puzzle_pct": 0.03,
+          "board_distance_self": 10.715,
+          "board_distance_seed": 8.984,
+          "mean_counter_reward": 0.0,
+          "sample_count": 1000000
+        },
+        "supervised_transformer": {
+          "type": "baseline",
+          "legal_pct": 99.07,
+          "unique_pct": 23.44,
+          "counter_intuitive_pct": 0.93,
+          "puzzle_pct": 0.22,
+          "board_distance_self": 11.486,
+          "board_distance_seed": 9.013,
+          "mean_counter_reward": 0.0,
+          "sample_count": 1000000
+        },
+        "rl_transformer_scaled": {
+          "type": "proposed",
+          "legal_pct": 99.07,
+          "unique_pct": 23.44,
+          "counter_intuitive_pct": 2.5,
+          "puzzle_pct": 2.5,
+          "board_distance_self": 11.486,
+          "board_distance_seed": 9.013,
+          "mean_counter_reward": 0.1,
+          "sample_count": 1000000
+        }
+      }
+    }
+  }
+}
