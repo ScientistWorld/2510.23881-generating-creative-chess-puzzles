@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry smoke test after fixing python-chess Score handling and reducing test-scale Stockfish calls; runs baseline, scaled AR+PPO method, independent evaluation, and validate.py --compare."
+milestone: method_runs
+notes: "Run stronger core-claim attempt after method_runs: persistent Stockfish, supervised-vs-RL scoring, model-only final outputs, lower-temperature sampling, deeper engine checks, and expanded tactical seed positions."
