@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Smoke-test the scaled chess puzzle reproduction: random legal baseline, AR transformer pretraining, critic-free PPO-style RL with engine rewards, independent evaluation, and validate.py --compare."
+notes: "Retry smoke test after fixing python-chess Score handling and reducing test-scale Stockfish calls; runs baseline, scaled AR+PPO method, independent evaluation, and validate.py --compare."
