@@ -16,6 +16,8 @@ RL_STEPS="${RL_STEPS:-16}"
 SAMPLES="${SAMPLES:-64}"
 ENGINE_DEPTH="${ENGINE_DEPTH:-3}"
 METHOD_BATCH_SIZE="${METHOD_BATCH_SIZE:-16}"
+SUPERVISED_TEMPERATURE="${SUPERVISED_TEMPERATURE:-0.2}"
+FINAL_TEMPERATURE="${FINAL_TEMPERATURE:-0.1}"
 
 python method/train_rl.py \
   --out "$OUT" \
@@ -23,6 +25,9 @@ python method/train_rl.py \
   --rl-steps "$RL_STEPS" \
   --batch-size "$METHOD_BATCH_SIZE" \
   --samples "$SAMPLES" \
-  --engine-depth "$ENGINE_DEPTH"
+  --engine-depth "$ENGINE_DEPTH" \
+  --supervised-temperature "$SUPERVISED_TEMPERATURE" \
+  --final-temperature "$FINAL_TEMPERATURE"
 
+bash scripts/evaluate.sh supervised_transformer "$OUT/supervised_predictions.csv"
 bash scripts/evaluate.sh rl_transformer_scaled "$OUT/predictions.csv"

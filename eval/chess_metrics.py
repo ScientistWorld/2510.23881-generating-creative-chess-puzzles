@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import atexit
 import math
 import os
 import shutil
@@ -15,6 +16,33 @@ PIECE_VALUES = {
     chess.ROOK: 5,
     chess.QUEEN: 9,
 }
+
+_ENGINE: chess.engine.SimpleEngine | None = None
+_ENGINE_PATH: str | None = None
+
+
+def close_engine() -> None:
+    global _ENGINE, _ENGINE_PATH
+    if _ENGINE is not None:
+        try:
+            _ENGINE.quit()
+        except Exception:
+            pass
+    _ENGINE = None
+    _ENGINE_PATH = None
+
+
+def get_engine() -> chess.engine.SimpleEngine | None:
+    global _ENGINE, _ENGINE_PATH
+    path = stockfish_path()
+    if not path:
+        return None
+    if _ENGINE is None or _ENGINE_PATH != path:
+        close_engine()
+        _ENGINE = chess.engine.SimpleEngine.popen_uci(path)
+        _ENGINE_PATH = path
+        atexit.register(close_engine)
+    return _ENGINE
 
 
 def levenshtein(a: str, b: str) -> int:
@@ -79,11 +107,14 @@ def heuristic_analysis(board: chess.Board, depth: int, multipv: int = 2) -> list
 
 
 def engine_analysis(board: chess.Board, depth: int, multipv: int = 2) -> list[dict]:
-    path = stockfish_path()
-    if not path:
+    engine = get_engine()
+    if engine is None:
         return heuristic_analysis(board, depth, multipv)
-    with chess.engine.SimpleEngine.popen_uci(path) as engine:
+    try:
         infos = engine.analyse(board, chess.engine.Limit(depth=depth), multipv=multipv)
+    except Exception:
+        close_engine()
+        return heuristic_analysis(board, depth, multipv)
     if isinstance(infos, dict):
         infos = [infos]
     results = []

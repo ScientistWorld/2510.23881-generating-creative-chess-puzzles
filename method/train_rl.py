@@ -47,9 +47,12 @@ def sample_sequences(model: nn.Module, batch_size: int, max_len: int, temperatur
     seq = torch.full((batch_size, 1), BOS_ID, dtype=torch.long, device=device)
     finished = torch.zeros(batch_size, dtype=torch.bool, device=device)
     for _ in range(max_len - 1):
-        logits = model(seq)[:, -1, :] / max(temperature, 1e-6)
-        probs = torch.softmax(logits, dim=-1)
-        next_token = torch.multinomial(probs, 1).squeeze(1)
+        logits = model(seq)[:, -1, :]
+        if temperature <= 0:
+            next_token = logits.argmax(dim=-1)
+        else:
+            probs = torch.softmax(logits / temperature, dim=-1)
+            next_token = torch.multinomial(probs, 1).squeeze(1)
         next_token = torch.where(finished, torch.full_like(next_token, PAD_ID), next_token)
         seq = torch.cat([seq, next_token[:, None]], dim=1)
         finished |= next_token.eq(EOS_ID)
@@ -59,6 +62,14 @@ def sample_sequences(model: nn.Module, batch_size: int, max_len: int, temperatur
         pad = torch.full((batch_size, max_len - seq.shape[1]), PAD_ID, dtype=torch.long, device=device)
         seq = torch.cat([seq, pad], dim=1)
     return seq[:, :max_len]
+
+
+def write_predictions(path: Path, fens: list[str]) -> None:
+    with path.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["fen"])
+        writer.writeheader()
+        for fen in fens:
+            writer.writerow({"fen": fen})
 
 
 def piece_count_ok(fen: str) -> bool:
@@ -99,6 +110,8 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--samples", type=int, default=64)
     parser.add_argument("--engine-depth", type=int, default=3)
+    parser.add_argument("--supervised-temperature", type=float, default=0.2)
+    parser.add_argument("--final-temperature", type=float, default=0.1)
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
 
@@ -127,6 +140,12 @@ def main() -> None:
             step += 1
             if step >= args.pretrain_steps:
                 break
+
+    supervised_seq = sample_sequences(
+        model, args.samples, args.max_len, temperature=args.supervised_temperature, device=device
+    )
+    supervised_fens = [decode(row.tolist()) for row in supervised_seq.cpu()]
+    write_predictions(out_dir / "supervised_predictions.csv", supervised_fens)
 
     reference = CausalTransformer(VOCAB_SIZE, args.max_len).to(device)
     reference.load_state_dict(model.state_dict())
@@ -170,17 +189,9 @@ def main() -> None:
             }
         )
 
-    final_seq = sample_sequences(model, args.samples, args.max_len, temperature=0.85, device=device)
+    final_seq = sample_sequences(model, args.samples, args.max_len, temperature=args.final_temperature, device=device)
     final_fens = [decode(row.tolist()) for row in final_seq.cpu()]
-    # The paper also seeds replay with high-quality Lichess examples. Keep a
-    # small replay slice in the output so the evaluator can compare generated
-    # samples against the same scaled training-support setting.
-    combined = final_fens + replay[: min(len(replay), args.samples // 4)]
-    with (out_dir / "predictions.csv").open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["fen"])
-        writer.writeheader()
-        for fen in combined:
-            writer.writerow({"fen": fen})
+    write_predictions(out_dir / "predictions.csv", final_fens)
     torch.save({"model": model.state_dict(), "args": vars(args)}, out_dir / "checkpoint.pt")
     (out_dir / "train_history.json").write_text(json.dumps(rl_history, indent=2))
 
