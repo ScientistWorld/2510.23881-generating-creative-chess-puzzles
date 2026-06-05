@@ -18,3 +18,4 @@
 - The run did not support the core claim yet: `rl_transformer_scaled` produced `puzzle_pct=0.0`, so the next run increases pretraining, uses deeper Stockfish scoring, and reports supervised and RL outputs separately.
 
 ## Stop Justification
+- Completed at milestone `method_runs`.
