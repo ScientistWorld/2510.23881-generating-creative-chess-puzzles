@@ -3,34 +3,34 @@
     "scaled_puzzle_generation": {
       "results": {
         "random_legal_baseline": {
-          "board_distance_seed": 23.604166666666668,
-          "board_distance_self": 19.333333333333332,
-          "counter_intuitive_pct": 2.0833333333333335,
+          "board_distance_seed": 22.887096774193548,
+          "board_distance_self": 17.870967741935484,
+          "counter_intuitive_pct": 1.5625,
           "legal_pct": 100.0,
-          "mean_counter_reward": -0.0025462962962962935,
+          "mean_counter_reward": -0.0048611111111111095,
           "puzzle_pct": 0.0,
-          "sample_count": 48,
-          "unique_pct": 0.0
+          "sample_count": 64,
+          "unique_pct": 1.5625
         },
         "rl_transformer_scaled": {
-          "board_distance_seed": 23.979166666666668,
-          "board_distance_self": 19.083333333333332,
-          "counter_intuitive_pct": 10.416666666666666,
+          "board_distance_seed": 23.984375,
+          "board_distance_self": 18.390625,
+          "counter_intuitive_pct": 17.1875,
           "legal_pct": 100.0,
-          "mean_counter_reward": 0.02129629629629629,
+          "mean_counter_reward": 0.10381944444444448,
           "puzzle_pct": 0.0,
-          "sample_count": 48,
-          "unique_pct": 60.416666666666664
+          "sample_count": 64,
+          "unique_pct": 42.1875
         },
         "supervised_transformer": {
-          "board_distance_seed": 23.895833333333332,
-          "board_distance_self": 19.645833333333332,
-          "counter_intuitive_pct": 2.0833333333333335,
-          "legal_pct": 72.91666666666667,
-          "mean_counter_reward": -0.0013888888888888894,
+          "board_distance_seed": 23.859375,
+          "board_distance_self": 18.8125,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 65.625,
+          "mean_counter_reward": -0.01267361111111111,
           "puzzle_pct": 0.0,
-          "sample_count": 48,
-          "unique_pct": 4.166666666666667
+          "sample_count": 64,
+          "unique_pct": 1.5625
         }
       }
     }
