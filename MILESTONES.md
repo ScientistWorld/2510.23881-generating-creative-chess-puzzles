@@ -32,5 +32,10 @@
 - Patched Stockfish teardown to avoid blocking after an evaluator writes scores.
 - Added script-level phase logs and prepared a short GPU test retry.
 
+### [2026-06-06 22:56] - method_runs
+- Job `92400319-558` completed end-to-end with baseline, supervised, RL, and validation steps.
+- The method still failed the core claim: supervised and RL samples had `legal_pct=0.0` and `puzzle_pct=0.0`.
+- Replaced brittle raw-FEN text generation with fixed 64-square board tokenization plus constrained autoregressive sampling for the next attempt.
+
 ## Stop Justification
 - Completed at milestone `method_runs`.

@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: method_runs
-notes: "Retry corrected core-claim smoke attempt after fixing Stockfish evaluator shutdown and adding script phase logs."
+notes: "Run representation-fixed core-claim attempt: fixed 64-square board tokenization, constrained autoregressive sampling, longer supervised warmup, and PPO-style engine reward updates."

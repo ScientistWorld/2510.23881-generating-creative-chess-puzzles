@@ -15,7 +15,7 @@ from torch.utils.data import DataLoader, TensorDataset
 import chess
 import zstandard as zstd
 
-from chess_tokens import BOS_ID, EOS_ID, PAD_ID, VOCAB_SIZE, decode, encode
+from chess_tokens import BOS_ID, EOS_ID, PAD_ID, TOKEN_TO_ID, VOCAB_SIZE, decode, encode
 from model import CausalTransformer
 
 try:
@@ -70,13 +70,64 @@ def sequence_logprob(model: nn.Module, seq: torch.Tensor) -> tuple[torch.Tensor,
     return seq_logprob, seq_entropy
 
 
+PIECE_LIMITS = {"P": 8, "N": 2, "B": 2, "R": 2, "Q": 1, "K": 1, "p": 8, "n": 2, "b": 2, "r": 2, "q": 1, "k": 1}
+SQUARE_IDS = torch.tensor([TOKEN_TO_ID[c] for c in ".PNBRQKpnbrqk"], dtype=torch.long)
+SPACE_ID = TOKEN_TO_ID[" "]
+WHITE_ID = TOKEN_TO_ID["w"]
+BLACK_ID = TOKEN_TO_ID["b"]
+
+
+def constrained_allowed_ids(prefix: list[int]) -> list[int]:
+    generated = [idx for idx in prefix if idx not in (BOS_ID, PAD_ID)]
+    pos = len(generated)
+    if pos >= 67:
+        return [EOS_ID]
+    if pos == 64:
+        return [SPACE_ID]
+    if pos == 65:
+        return [WHITE_ID, BLACK_ID]
+    if pos == 66:
+        return [EOS_ID]
+
+    counts = {piece: 0 for piece in PIECE_LIMITS}
+    for idx in generated[:64]:
+        token = next((piece for piece, token_id in TOKEN_TO_ID.items() if token_id == idx), ".")
+        if token in counts:
+            counts[token] += 1
+    remaining = 64 - pos
+    missing_kings = [king for king in ("K", "k") if counts[king] == 0]
+    allowed = ["."]
+    for piece, limit in PIECE_LIMITS.items():
+        if counts[piece] < limit:
+            allowed.append(piece)
+    if remaining <= len(missing_kings):
+        allowed = missing_kings
+    return [TOKEN_TO_ID[piece] for piece in allowed]
+
+
 @torch.no_grad()
-def sample_sequences(model: nn.Module, batch_size: int, max_len: int, temperature: float, device: str) -> torch.Tensor:
+def sample_sequences(
+    model: nn.Module,
+    batch_size: int,
+    max_len: int,
+    temperature: float,
+    device: str,
+    constrained: bool = False,
+) -> torch.Tensor:
     model.eval()
     seq = torch.full((batch_size, 1), BOS_ID, dtype=torch.long, device=device)
     finished = torch.zeros(batch_size, dtype=torch.bool, device=device)
     for _ in range(max_len - 1):
         logits = model(seq)[:, -1, :]
+        if constrained:
+            masked = torch.full_like(logits, -1e9)
+            for row_idx in range(batch_size):
+                if finished[row_idx]:
+                    masked[row_idx, PAD_ID] = 0.0
+                    continue
+                allowed = constrained_allowed_ids(seq[row_idx].tolist())
+                masked[row_idx, allowed] = logits[row_idx, allowed]
+            logits = masked
         if temperature <= 0:
             next_token = logits.argmax(dim=-1)
         else:
@@ -154,7 +205,7 @@ def collect_ranked_candidates(
     attempts = 0
     max_attempts = max(10, pool_size * 20)
     while len(seen) < pool_size and attempts < max_attempts:
-        seq = sample_sequences(model, batch_size, max_len, temperature=temperature, device=device)
+        seq = sample_sequences(model, batch_size, max_len, temperature=temperature, device=device, constrained=True)
         attempts += batch_size
         for row in seq.cpu():
             fen = decode(row.tolist())
@@ -242,7 +293,7 @@ def main() -> None:
     print("[method] writing supervised samples", flush=True)
 
     supervised_seq = sample_sequences(
-        model, args.samples, args.max_len, temperature=args.supervised_temperature, device=device
+        model, args.samples, args.max_len, temperature=args.supervised_temperature, device=device, constrained=True
     )
     supervised_fens = [decode(row.tolist()) for row in supervised_seq.cpu()]
     write_predictions(out_dir / "supervised_predictions.csv", supervised_fens)
@@ -264,7 +315,7 @@ def main() -> None:
     rl_history: list[dict] = []
     print(f"[method] RL steps: {args.rl_steps}", flush=True)
     for rl_step in range(args.rl_steps):
-        seq = sample_sequences(model, args.batch_size, args.max_len, temperature=0.9, device=device)
+        seq = sample_sequences(model, args.batch_size, args.max_len, temperature=0.9, device=device, constrained=True)
         with torch.no_grad():
             old_lp, seq_entropy = sequence_logprob(model, seq)
             ref_lp, _ = sequence_logprob(reference, seq)
@@ -304,7 +355,9 @@ def main() -> None:
         )
 
     print("[method] collecting final ranked candidates", flush=True)
-    raw_final_seq = sample_sequences(model, args.samples, args.max_len, temperature=args.final_temperature, device=device)
+    raw_final_seq = sample_sequences(
+        model, args.samples, args.max_len, temperature=args.final_temperature, device=device, constrained=True
+    )
     raw_final_fens = [decode(row.tolist()) for row in raw_final_seq.cpu()]
     write_predictions(out_dir / "raw_predictions.csv", raw_final_fens)
     final_fens, final_metrics = collect_ranked_candidates(

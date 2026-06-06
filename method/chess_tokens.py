@@ -44,6 +44,7 @@ TOKENS = [
     "f",
     "g",
     "h",
+    ".",
 ]
 
 TOKEN_TO_ID = {token: idx for idx, token in enumerate(TOKENS)}
@@ -52,18 +53,53 @@ PAD_ID = TOKEN_TO_ID["<pad>"]
 BOS_ID = TOKEN_TO_ID["<bos>"]
 EOS_ID = TOKEN_TO_ID["<eos>"]
 VOCAB_SIZE = len(TOKENS)
+SQUARE_TOKENS = set("KQRBNPkqrbnp.")
+
+
+def expand_board(board: str) -> str:
+    squares: list[str] = []
+    for char in board:
+        if char == "/":
+            continue
+        if char.isdigit():
+            squares.extend("." for _ in range(int(char)))
+        elif char in SQUARE_TOKENS:
+            squares.append(char)
+    if len(squares) < 64:
+        squares.extend("." for _ in range(64 - len(squares)))
+    return "".join(squares[:64])
+
+
+def compress_board(squares: str) -> str:
+    ranks = []
+    squares = (squares + "." * 64)[:64]
+    for start in range(0, 64, 8):
+        empties = 0
+        rank = []
+        for char in squares[start : start + 8]:
+            if char == ".":
+                empties += 1
+            else:
+                if empties:
+                    rank.append(str(empties))
+                    empties = 0
+                rank.append(char)
+        if empties:
+            rank.append(str(empties))
+        ranks.append("".join(rank) or "8")
+    return "/".join(ranks)
 
 
 def normalize_fen(fen: str) -> str:
     parts = fen.strip().split()
-    if len(parts) >= 2:
-        board, turn = parts[:2]
-        castling = parts[2] if len(parts) > 2 else "-"
-        ep = parts[3] if len(parts) > 3 else "-"
-        halfmove = parts[4] if len(parts) > 4 else "0"
-        fullmove = parts[5] if len(parts) > 5 else "1"
-        return f"{board} {turn} {castling} {ep} {halfmove} {fullmove}"
-    return fen.strip()
+    if not parts:
+        return "." * 64 + " w"
+    if len(parts[0]) == 64 and all(char in SQUARE_TOKENS for char in parts[0]):
+        turn = parts[1] if len(parts) > 1 and parts[1] in {"w", "b"} else "w"
+        return f"{parts[0]} {turn}"
+    board = expand_board(parts[0])
+    turn = parts[1] if len(parts) > 1 and parts[1] in {"w", "b"} else "w"
+    return f"{board} {turn}"
 
 
 def encode(fen: str, max_len: int) -> list[int]:
@@ -85,4 +121,8 @@ def decode(ids: list[int]) -> str:
         if idx in (PAD_ID, BOS_ID):
             continue
         chars.append(ID_TO_TOKEN.get(int(idx), ""))
-    return normalize_fen("".join(chars))
+    text = normalize_fen("".join(chars))
+    parts = text.split()
+    board = compress_board(parts[0] if parts else "." * 64)
+    turn = parts[1] if len(parts) > 1 and parts[1] in {"w", "b"} else "w"
+    return f"{board} {turn} - - 0 1"
