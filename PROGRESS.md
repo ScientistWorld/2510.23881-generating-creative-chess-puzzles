@@ -12,13 +12,15 @@ Job `a30fe6cf-cb1` built the container, installed dependencies, and generated ba
 
 Job `d4c3ae63-fcd` completed the full pipeline and establishes `method_runs`. The random legal baseline scored `legal_pct=100.0`, `unique_pct=0.0`, `counter_intuitive_pct=100.0`, and `puzzle_pct=0.0` on 8 samples. The scaled RL transformer scored `legal_pct=20.0`, `unique_pct=0.0`, `counter_intuitive_pct=20.0`, and `puzzle_pct=0.0` on 10 scored outputs. These numbers are real evaluator outputs, but they do not support the core claim.
 
+Cancelled job `3ac82c52-97b` after 40 minutes because it produced only the random baseline outputs and no method progress logs. The partial result is still useful: after fixing the critical-depth reward, the random legal baseline scored `counter_intuitive_pct=0.0` and `puzzle_pct=0.0` on 16 samples, confirming that the earlier 100% counter-intuitive baseline was an evaluator bug.
+
 ## Remaining
 
-Run the stronger core-claim attempt with the corrected evaluator: real Lichess puzzle FEN streaming, more supervised steps, persistent Stockfish, lower-temperature candidate generation, reward-ranked model samples, and separate scoring for supervised versus RL outputs. Core claim requires the generated RL output to obtain a positive qualified-puzzle rate while preserving legality/diversity constraints enough to be a non-trivial improvement over the random legal baseline.
+Run the bounded retry with the corrected evaluator: smaller transformer, visible method progress logs, real Lichess puzzle FEN streaming, persistent Stockfish, lower-temperature candidate generation, reward-ranked model samples, and separate scoring for supervised versus RL outputs. Core claim requires the generated RL output to obtain a positive qualified-puzzle rate while preserving legality/diversity constraints enough to be a non-trivial improvement over the random legal baseline.
 
 ## Issues
 
-The exact Lichess Puzzler training scale and 200M parameter model are too large for a first smoke run and were not present in the inherited workspace. Stockfish and Python packages are installed through the container/setup scripts rather than assumed locally. The first job exposed a python-chess score conversion bug, now fixed. The second job showed the model runs but samples too many illegal FENs at smoke scale. The continuation audit found and fixed the critical-depth scoring bug described above, downloaded the public Lichess puzzle archive into `data/downloads/`, and added bounded streaming of real puzzle FENs for the next compute run.
+The exact Lichess Puzzler training scale and 200M parameter model are too large for a first smoke run and were not present in the inherited workspace. Stockfish and Python packages are installed through the container/setup scripts rather than assumed locally. The first job exposed a python-chess score conversion bug, now fixed. The second job showed the model runs but samples too many illegal FENs at smoke scale. The continuation audit found and fixed the critical-depth scoring bug described above, downloaded the public Lichess puzzle archive into `data/downloads/`, and added bounded streaming of real puzzle FENs. The first corrected-data attempt was too slow and lacked progress logging, so the retry uses a smaller transformer and flushes phase-level progress.
 
 ## Deviations from Paper
 

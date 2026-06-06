@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run corrected core-claim smoke attempt: fixed critical-depth scoring, train on bounded public Lichess puzzle FENs, rank generated candidates by engine reward, and compare random/supervised/RL outputs."
+notes: "Retry corrected core-claim smoke attempt with smaller transformer, lower Lichess/sample limits, and method progress logs after cancelling the previous opaque slow run."

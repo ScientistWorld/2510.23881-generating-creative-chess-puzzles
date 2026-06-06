@@ -185,6 +185,9 @@ def main() -> None:
     )
     parser.add_argument("--out", default="outputs/method")
     parser.add_argument("--max-len", type=int, default=96)
+    parser.add_argument("--d-model", type=int, default=64)
+    parser.add_argument("--n-heads", type=int, default=4)
+    parser.add_argument("--n-layers", type=int, default=2)
     parser.add_argument("--pretrain-steps", type=int, default=80)
     parser.add_argument("--rl-steps", type=int, default=16)
     parser.add_argument("--batch-size", type=int, default=16)
@@ -198,20 +201,31 @@ def main() -> None:
 
     random.seed(args.seed)
     torch.manual_seed(args.seed)
+    torch.set_num_threads(1)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    print(f"[method] loading seed data from {args.data}", flush=True)
     seed_fens = load_fens(Path(args.data))
+    print(f"[method] streaming up to {args.lichess_limit} Lichess puzzle FENs", flush=True)
     lichess_fens = load_lichess_fens(
         Path(args.lichess_data), args.lichess_limit, args.lichess_min_rating, args.lichess_themes
     )
     fens = list(dict.fromkeys(seed_fens + lichess_fens))
+    print(f"[method] training positions: {len(fens)}; device={device}", flush=True)
     encoded = torch.tensor([encode(fen, args.max_len) for fen in fens], dtype=torch.long)
     loader = DataLoader(TensorDataset(encoded), batch_size=min(args.batch_size, len(encoded)), shuffle=True, drop_last=False)
 
-    model = CausalTransformer(VOCAB_SIZE, args.max_len).to(device)
+    model = CausalTransformer(
+        VOCAB_SIZE,
+        args.max_len,
+        d_model=args.d_model,
+        n_heads=args.n_heads,
+        n_layers=args.n_layers,
+    ).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4)
+    print(f"[method] supervised pretraining steps: {args.pretrain_steps}", flush=True)
     step = 0
     while step < args.pretrain_steps:
         for (batch,) in loader:
@@ -225,6 +239,7 @@ def main() -> None:
             step += 1
             if step >= args.pretrain_steps:
                 break
+    print("[method] writing supervised samples", flush=True)
 
     supervised_seq = sample_sequences(
         model, args.samples, args.max_len, temperature=args.supervised_temperature, device=device
@@ -232,7 +247,13 @@ def main() -> None:
     supervised_fens = [decode(row.tolist()) for row in supervised_seq.cpu()]
     write_predictions(out_dir / "supervised_predictions.csv", supervised_fens)
 
-    reference = CausalTransformer(VOCAB_SIZE, args.max_len).to(device)
+    reference = CausalTransformer(
+        VOCAB_SIZE,
+        args.max_len,
+        d_model=args.d_model,
+        n_heads=args.n_heads,
+        n_layers=args.n_layers,
+    ).to(device)
     reference.load_state_dict(model.state_dict())
     reference.eval()
     for p in reference.parameters():
@@ -241,6 +262,7 @@ def main() -> None:
     opt = torch.optim.AdamW(model.parameters(), lr=3e-5, weight_decay=1e-4)
     replay = list(fens)
     rl_history: list[dict] = []
+    print(f"[method] RL steps: {args.rl_steps}", flush=True)
     for rl_step in range(args.rl_steps):
         seq = sample_sequences(model, args.batch_size, args.max_len, temperature=0.9, device=device)
         with torch.no_grad():
@@ -273,7 +295,15 @@ def main() -> None:
                 "qualified_rate": sum(1 for r in rewards if r > 0) / len(rewards),
             }
         )
+        print(
+            f"[method] rl_step={rl_step + 1}/{args.rl_steps} "
+            f"mean_reward={rl_history[-1]['mean_reward']:.3f} "
+            f"legal_rate={rl_history[-1]['legal_rate']:.3f} "
+            f"qualified_rate={rl_history[-1]['qualified_rate']:.3f}",
+            flush=True,
+        )
 
+    print("[method] collecting final ranked candidates", flush=True)
     raw_final_seq = sample_sequences(model, args.samples, args.max_len, temperature=args.final_temperature, device=device)
     raw_final_fens = [decode(row.tolist()) for row in raw_final_seq.cpu()]
     write_predictions(out_dir / "raw_predictions.csv", raw_final_fens)
@@ -290,6 +320,7 @@ def main() -> None:
     torch.save({"model": model.state_dict(), "args": vars(args)}, out_dir / "checkpoint.pt")
     (out_dir / "train_history.json").write_text(json.dumps(rl_history, indent=2))
     (out_dir / "selection_metrics.json").write_text(json.dumps(final_metrics, indent=2))
+    print("[method] done", flush=True)
 
 
 if __name__ == "__main__":

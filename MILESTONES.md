@@ -22,5 +22,10 @@
 - Fixed the evaluator's critical-depth reward so shallow depth-1 agreement no longer counts as counter-intuitive.
 - Added the verified public Lichess puzzle archive download and bounded Lichess FEN streaming for the next core-claim attempt.
 
+### [2026-06-06 22:28] - method_runs
+- Cancelled corrected-data job `3ac82c52-97b` after it produced only baseline outputs for 40 minutes.
+- The partial baseline confirmed the evaluator fix: random legal positions no longer score as counter-intuitive.
+- Reduced the retry model/run scale and added method progress logs to avoid another opaque timeout.
+
 ## Stop Justification
 - Completed at milestone `method_runs`.

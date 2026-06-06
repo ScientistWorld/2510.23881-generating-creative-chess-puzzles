@@ -21,7 +21,7 @@ FINAL_TEMPERATURE="${FINAL_TEMPERATURE:-0.1}"
 LICHESS_LIMIT="${LICHESS_LIMIT:-2048}"
 FINAL_POOL_MULTIPLIER="${FINAL_POOL_MULTIPLIER:-8}"
 
-python method/train_rl.py \
+python -u method/train_rl.py \
   --out "$OUT" \
   --pretrain-steps "$PRETRAIN_STEPS" \
   --rl-steps "$RL_STEPS" \
