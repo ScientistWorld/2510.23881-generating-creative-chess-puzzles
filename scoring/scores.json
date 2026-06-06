@@ -13,24 +13,24 @@
           "unique_pct": 1.5625
         },
         "rl_transformer_scaled": {
-          "board_distance_seed": 23.984375,
-          "board_distance_self": 18.390625,
-          "counter_intuitive_pct": 17.1875,
+          "board_distance_seed": 23.875,
+          "board_distance_self": 17.578125,
+          "counter_intuitive_pct": 18.75,
           "legal_pct": 100.0,
-          "mean_counter_reward": 0.10381944444444448,
+          "mean_counter_reward": 0.09704861111111118,
           "puzzle_pct": 0.0,
           "sample_count": 64,
-          "unique_pct": 42.1875
+          "unique_pct": 43.75
         },
         "supervised_transformer": {
-          "board_distance_seed": 23.859375,
-          "board_distance_self": 18.8125,
-          "counter_intuitive_pct": 0.0,
-          "legal_pct": 65.625,
-          "mean_counter_reward": -0.01267361111111111,
+          "board_distance_seed": 23.796875,
+          "board_distance_self": 17.96875,
+          "counter_intuitive_pct": 1.5625,
+          "legal_pct": 51.5625,
+          "mean_counter_reward": -0.00607638888888889,
           "puzzle_pct": 0.0,
           "sample_count": 64,
-          "unique_pct": 1.5625
+          "unique_pct": 3.125
         }
       }
     }
