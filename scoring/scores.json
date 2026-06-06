@@ -11,6 +11,26 @@
           "puzzle_pct": 0.0,
           "sample_count": 12,
           "unique_pct": 0.0
+        },
+        "rl_transformer_scaled": {
+          "board_distance_seed": 17.583333333333332,
+          "board_distance_self": 3.5,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "mean_counter_reward": 0.0,
+          "puzzle_pct": 0.0,
+          "sample_count": 12,
+          "unique_pct": 0.0
+        },
+        "supervised_transformer": {
+          "board_distance_seed": 18.333333333333332,
+          "board_distance_self": 7.916666666666667,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "mean_counter_reward": 0.0,
+          "puzzle_pct": 0.0,
+          "sample_count": 12,
+          "unique_pct": 0.0
         }
       }
     }
