@@ -13,6 +13,7 @@ set -e
 
 cd /home/user
 
+echo "[run] starting scaled chess puzzle reproduction"
 rm -f scoring/scores.json
 export PRETRAIN_STEPS="${PRETRAIN_STEPS:-80}"
 export RL_STEPS="${RL_STEPS:-4}"
@@ -24,6 +25,10 @@ export FINAL_TEMPERATURE="${FINAL_TEMPERATURE:-0.1}"
 export LICHESS_LIMIT="${LICHESS_LIMIT:-256}"
 export FINAL_POOL_MULTIPLIER="${FINAL_POOL_MULTIPLIER:-3}"
 
+echo "[run] baseline: random_legal_baseline"
 bash scripts/baseline.sh random_legal_baseline
+echo "[run] method: rl_transformer_scaled"
 bash scripts/method.sh outputs/method
+echo "[run] comparing reproduced scores with paper reference"
 python validate.py --compare
+echo "[run] done"

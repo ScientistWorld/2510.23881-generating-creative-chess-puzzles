@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Retry corrected core-claim smoke attempt with smaller transformer, lower Lichess/sample limits, and method progress logs after cancelling the previous opaque slow run."
+notes: "Retry corrected core-claim smoke attempt after fixing Stockfish evaluator shutdown and adding script phase logs."

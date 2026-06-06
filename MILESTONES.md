@@ -27,5 +27,10 @@
 - The partial baseline confirmed the evaluator fix: random legal positions no longer score as counter-intuitive.
 - Reduced the retry model/run scale and added method progress logs to avoid another opaque timeout.
 
+### [2026-06-06 22:49] - method_runs
+- Cancelled retry job `79e182d4-66d` after it again produced only baseline scores and no method phase output.
+- Patched Stockfish teardown to avoid blocking after an evaluator writes scores.
+- Added script-level phase logs and prepared a short GPU test retry.
+
 ## Stop Justification
 - Completed at milestone `method_runs`.

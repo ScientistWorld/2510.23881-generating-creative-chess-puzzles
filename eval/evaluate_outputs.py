@@ -5,7 +5,7 @@ import csv
 import json
 from pathlib import Path
 
-from chess_metrics import evaluate_fen, nearest_board_distance
+from chess_metrics import close_engine, evaluate_fen, nearest_board_distance
 
 
 def read_fens(path: Path) -> list[str]:
@@ -67,6 +67,7 @@ def main() -> None:
     scores.setdefault("experiments", {}).setdefault("scaled_puzzle_generation", {}).setdefault("results", {})
     scores["experiments"]["scaled_puzzle_generation"]["results"][args.method_name] = result
     scores_path.write_text(json.dumps(scores, indent=2, sort_keys=True))
+    close_engine()
 
 
 if __name__ == "__main__":

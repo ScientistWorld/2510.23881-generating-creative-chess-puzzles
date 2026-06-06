@@ -19,21 +19,28 @@ PIECE_VALUES = {
 
 _ENGINE: chess.engine.SimpleEngine | None = None
 _ENGINE_PATH: str | None = None
+_ENGINE_ATEXIT_REGISTERED = False
 
 
 def close_engine() -> None:
     global _ENGINE, _ENGINE_PATH
-    if _ENGINE is not None:
-        try:
-            _ENGINE.quit()
-        except Exception:
-            pass
+    engine = _ENGINE
     _ENGINE = None
     _ENGINE_PATH = None
+    if engine is None:
+        return
+    try:
+        close = getattr(engine, "close", None)
+        if close is not None:
+            close()
+        else:
+            engine.quit()
+    except Exception:
+        pass
 
 
 def get_engine() -> chess.engine.SimpleEngine | None:
-    global _ENGINE, _ENGINE_PATH
+    global _ENGINE, _ENGINE_PATH, _ENGINE_ATEXIT_REGISTERED
     path = stockfish_path()
     if not path:
         return None
@@ -41,7 +48,9 @@ def get_engine() -> chess.engine.SimpleEngine | None:
         close_engine()
         _ENGINE = chess.engine.SimpleEngine.popen_uci(path)
         _ENGINE_PATH = path
-        atexit.register(close_engine)
+        if not _ENGINE_ATEXIT_REGISTERED:
+            atexit.register(close_engine)
+            _ENGINE_ATEXIT_REGISTERED = True
     return _ENGINE
 
 

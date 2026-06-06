@@ -21,6 +21,7 @@ FINAL_TEMPERATURE="${FINAL_TEMPERATURE:-0.1}"
 LICHESS_LIMIT="${LICHESS_LIMIT:-2048}"
 FINAL_POOL_MULTIPLIER="${FINAL_POOL_MULTIPLIER:-8}"
 
+echo "[method.sh] training method into $OUT"
 python -u method/train_rl.py \
   --out "$OUT" \
   --pretrain-steps "$PRETRAIN_STEPS" \
@@ -33,5 +34,8 @@ python -u method/train_rl.py \
   --lichess-limit "$LICHESS_LIMIT" \
   --final-pool-multiplier "$FINAL_POOL_MULTIPLIER"
 
+echo "[method.sh] evaluating supervised transformer"
 bash scripts/evaluate.sh supervised_transformer "$OUT/supervised_predictions.csv"
+echo "[method.sh] evaluating RL transformer"
 bash scripts/evaluate.sh rl_transformer_scaled "$OUT/predictions.csv"
+echo "[method.sh] done"

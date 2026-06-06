@@ -30,8 +30,10 @@ METHOD_NAME="${1:-rl_transformer_scaled}"
 PREDICTIONS="${2:-outputs/method/predictions.csv}"
 ENGINE_DEPTH="${ENGINE_DEPTH:-3}"
 
+echo "[evaluate] scoring $METHOD_NAME from $PREDICTIONS at depth $ENGINE_DEPTH"
 python eval/evaluate_outputs.py \
   --predictions "$PREDICTIONS" \
   --method-name "$METHOD_NAME" \
   --max-depth "$ENGINE_DEPTH" \
   --scores scoring/scores.json
+echo "[evaluate] done $METHOD_NAME"

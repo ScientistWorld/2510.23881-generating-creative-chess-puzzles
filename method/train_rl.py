@@ -19,12 +19,12 @@ from chess_tokens import BOS_ID, EOS_ID, PAD_ID, VOCAB_SIZE, decode, encode
 from model import CausalTransformer
 
 try:
-    from eval.chess_metrics import evaluate_fen, nearest_board_distance
+    from eval.chess_metrics import close_engine, evaluate_fen, nearest_board_distance
 except ModuleNotFoundError:
     import sys
 
     sys.path.append("/home/user")
-    from eval.chess_metrics import evaluate_fen, nearest_board_distance
+    from eval.chess_metrics import close_engine, evaluate_fen, nearest_board_distance
 
 
 def load_fens(path: Path) -> list[str]:
@@ -320,6 +320,7 @@ def main() -> None:
     torch.save({"model": model.state_dict(), "args": vars(args)}, out_dir / "checkpoint.pt")
     (out_dir / "train_history.json").write_text(json.dumps(rl_history, indent=2))
     (out_dir / "selection_metrics.json").write_text(json.dumps(final_metrics, indent=2))
+    close_engine()
     print("[method] done", flush=True)
 
 

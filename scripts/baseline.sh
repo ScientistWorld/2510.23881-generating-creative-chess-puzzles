@@ -20,5 +20,8 @@ cd /home/user
 NAME="${1:-random_legal_baseline}"
 SAMPLES="${SAMPLES:-64}"
 
+echo "[baseline] generating $SAMPLES samples for $NAME"
 python baseline/random_legal.py --out "outputs/$NAME" --samples "$SAMPLES"
+echo "[baseline] evaluating $NAME"
 bash scripts/evaluate.sh "$NAME" "outputs/$NAME/predictions.csv"
+echo "[baseline] done $NAME"
