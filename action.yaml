@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run representation-fixed core-claim attempt: fixed 64-square board tokenization, constrained autoregressive sampling, longer supervised warmup, and PPO-style engine reward updates."
+notes: "Retry after fixing empty-board decoder collapse: minimum material, non-adjacent kings, pawn-rank constraints, higher-temperature candidate pool, and longer PPO-style engine-reward run."

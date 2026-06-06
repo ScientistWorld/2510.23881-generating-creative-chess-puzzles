@@ -15,7 +15,7 @@ from torch.utils.data import DataLoader, TensorDataset
 import chess
 import zstandard as zstd
 
-from chess_tokens import BOS_ID, EOS_ID, PAD_ID, TOKEN_TO_ID, VOCAB_SIZE, decode, encode
+from chess_tokens import BOS_ID, EOS_ID, ID_TO_TOKEN, PAD_ID, TOKEN_TO_ID, VOCAB_SIZE, decode, encode
 from model import CausalTransformer
 
 try:
@@ -71,10 +71,14 @@ def sequence_logprob(model: nn.Module, seq: torch.Tensor) -> tuple[torch.Tensor,
 
 
 PIECE_LIMITS = {"P": 8, "N": 2, "B": 2, "R": 2, "Q": 1, "K": 1, "p": 8, "n": 2, "b": 2, "r": 2, "q": 1, "k": 1}
-SQUARE_IDS = torch.tensor([TOKEN_TO_ID[c] for c in ".PNBRQKpnbrqk"], dtype=torch.long)
 SPACE_ID = TOKEN_TO_ID[" "]
 WHITE_ID = TOKEN_TO_ID["w"]
 BLACK_ID = TOKEN_TO_ID["b"]
+MIN_TOTAL_PIECES = 16
+
+
+def adjacent_square(a: int, b: int) -> bool:
+    return abs((a % 8) - (b % 8)) <= 1 and abs((a // 8) - (b // 8)) <= 1
 
 
 def constrained_allowed_ids(prefix: list[int]) -> list[int]:
@@ -90,18 +94,44 @@ def constrained_allowed_ids(prefix: list[int]) -> list[int]:
         return [EOS_ID]
 
     counts = {piece: 0 for piece in PIECE_LIMITS}
-    for idx in generated[:64]:
-        token = next((piece for piece, token_id in TOKEN_TO_ID.items() if token_id == idx), ".")
+    king_squares: dict[str, int] = {}
+    total_pieces = 0
+    for square, idx in enumerate(generated[:64]):
+        token = ID_TO_TOKEN.get(int(idx), ".")
         if token in counts:
             counts[token] += 1
+            total_pieces += 1
+            if token in {"K", "k"}:
+                king_squares[token] = square
     remaining = 64 - pos
     missing_kings = [king for king in ("K", "k") if counts[king] == 0]
-    allowed = ["."]
+    need_more_material = total_pieces + remaining <= MIN_TOTAL_PIECES
+    rank = pos // 8
+    allowed = [] if need_more_material else ["."]
     for piece, limit in PIECE_LIMITS.items():
         if counts[piece] < limit:
+            if piece in {"P", "p"} and rank in {0, 7}:
+                continue
+            if piece == "K" and "k" in king_squares and adjacent_square(pos, king_squares["k"]):
+                continue
+            if piece == "k" and "K" in king_squares and adjacent_square(pos, king_squares["K"]):
+                continue
             allowed.append(piece)
     if remaining <= len(missing_kings):
-        allowed = missing_kings
+        allowed = [
+            king
+            for king in missing_kings
+            if not (
+                king == "K"
+                and "k" in king_squares
+                and adjacent_square(pos, king_squares["k"])
+                or king == "k"
+                and "K" in king_squares
+                and adjacent_square(pos, king_squares["K"])
+            )
+        ]
+    if not allowed:
+        allowed = ["."]
     return [TOKEN_TO_ID[piece] for piece in allowed]
 
 

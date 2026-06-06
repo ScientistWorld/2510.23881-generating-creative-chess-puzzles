@@ -37,5 +37,10 @@
 - The method still failed the core claim: supervised and RL samples had `legal_pct=0.0` and `puzzle_pct=0.0`.
 - Replaced brittle raw-FEN text generation with fixed 64-square board tokenization plus constrained autoregressive sampling for the next attempt.
 
+### [2026-06-06 23:01] - method_runs
+- Job `142f28bb-017` completed end-to-end with the fixed board representation.
+- RL rollout legality improved during training, but final low-temperature samples collapsed to a repeated invalid adjacent-king board.
+- Added minimum-material, pawn-rank, and king-adjacency constraints and raised the next candidate-generation temperature.
+
 ## Stop Justification
 - Completed at milestone `method_runs`.
