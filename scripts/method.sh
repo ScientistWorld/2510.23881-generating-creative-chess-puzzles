@@ -20,6 +20,9 @@ SUPERVISED_TEMPERATURE="${SUPERVISED_TEMPERATURE:-0.2}"
 FINAL_TEMPERATURE="${FINAL_TEMPERATURE:-0.1}"
 LICHESS_LIMIT="${LICHESS_LIMIT:-2048}"
 FINAL_POOL_MULTIPLIER="${FINAL_POOL_MULTIPLIER:-8}"
+QUALITY_SCAN_LIMIT="${QUALITY_SCAN_LIMIT:-1024}"
+QUALITY_REPLAY_LIMIT="${QUALITY_REPLAY_LIMIT:-64}"
+QUALITY_SUPERVISED_COPIES="${QUALITY_SUPERVISED_COPIES:-8}"
 
 echo "[method.sh] training method into $OUT"
 python -u method/train_rl.py \
@@ -32,7 +35,10 @@ python -u method/train_rl.py \
   --supervised-temperature "$SUPERVISED_TEMPERATURE" \
   --final-temperature "$FINAL_TEMPERATURE" \
   --lichess-limit "$LICHESS_LIMIT" \
-  --final-pool-multiplier "$FINAL_POOL_MULTIPLIER"
+  --final-pool-multiplier "$FINAL_POOL_MULTIPLIER" \
+  --quality-scan-limit "$QUALITY_SCAN_LIMIT" \
+  --quality-replay-limit "$QUALITY_REPLAY_LIMIT" \
+  --quality-supervised-copies "$QUALITY_SUPERVISED_COPIES"
 
 echo "[method.sh] evaluating supervised transformer"
 bash scripts/evaluate.sh supervised_transformer "$OUT/supervised_predictions.csv"

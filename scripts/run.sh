@@ -15,15 +15,18 @@ cd /home/user
 
 echo "[run] starting scaled chess puzzle reproduction"
 rm -f scoring/scores.json
-export PRETRAIN_STEPS="${PRETRAIN_STEPS:-1200}"
-export RL_STEPS="${RL_STEPS:-20}"
-export SAMPLES="${SAMPLES:-48}"
+export PRETRAIN_STEPS="${PRETRAIN_STEPS:-1800}"
+export RL_STEPS="${RL_STEPS:-32}"
+export SAMPLES="${SAMPLES:-64}"
 export ENGINE_DEPTH="${ENGINE_DEPTH:-3}"
 export METHOD_BATCH_SIZE="${METHOD_BATCH_SIZE:-8}"
 export SUPERVISED_TEMPERATURE="${SUPERVISED_TEMPERATURE:-0.8}"
 export FINAL_TEMPERATURE="${FINAL_TEMPERATURE:-0.8}"
-export LICHESS_LIMIT="${LICHESS_LIMIT:-2048}"
-export FINAL_POOL_MULTIPLIER="${FINAL_POOL_MULTIPLIER:-24}"
+export LICHESS_LIMIT="${LICHESS_LIMIT:-4096}"
+export FINAL_POOL_MULTIPLIER="${FINAL_POOL_MULTIPLIER:-64}"
+export QUALITY_SCAN_LIMIT="${QUALITY_SCAN_LIMIT:-3072}"
+export QUALITY_REPLAY_LIMIT="${QUALITY_REPLAY_LIMIT:-64}"
+export QUALITY_SUPERVISED_COPIES="${QUALITY_SUPERVISED_COPIES:-8}"
 
 echo "[run] baseline: random_legal_baseline"
 bash scripts/baseline.sh random_legal_baseline

@@ -182,6 +182,19 @@ def write_predictions(path: Path, fens: list[str]) -> None:
             writer.writerow({"fen": fen})
 
 
+def collect_quality_replay(fens: list[str], scan_limit: int, replay_limit: int, max_depth: int) -> list[str]:
+    if scan_limit <= 0 or replay_limit <= 0:
+        return []
+    qualified: list[str] = []
+    for fen in fens[:scan_limit]:
+        result = evaluate_fen(fen, max_depth=max_depth)
+        if result["qualified_puzzle"]:
+            qualified.append(fen)
+            if len(qualified) >= replay_limit:
+                break
+    return qualified
+
+
 def is_valid_position(fen: str) -> bool:
     try:
         board = chess.Board(fen)
@@ -277,6 +290,9 @@ def main() -> None:
     parser.add_argument("--supervised-temperature", type=float, default=0.2)
     parser.add_argument("--final-temperature", type=float, default=0.1)
     parser.add_argument("--final-pool-multiplier", type=int, default=8)
+    parser.add_argument("--quality-scan-limit", type=int, default=1024)
+    parser.add_argument("--quality-replay-limit", type=int, default=64)
+    parser.add_argument("--quality-supervised-copies", type=int, default=8)
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
 
@@ -295,7 +311,12 @@ def main() -> None:
     )
     fens = list(dict.fromkeys(seed_fens + lichess_fens))
     print(f"[method] training positions: {len(fens)}; device={device}", flush=True)
-    encoded = torch.tensor([encode(fen, args.max_len) for fen in fens], dtype=torch.long)
+    print(f"[method] scanning up to {args.quality_scan_limit} positions for high-quality replay", flush=True)
+    quality_fens = collect_quality_replay(fens, args.quality_scan_limit, args.quality_replay_limit, args.engine_depth)
+    write_predictions(out_dir / "quality_replay.csv", quality_fens)
+    print(f"[method] qualified replay seeds: {len(quality_fens)}", flush=True)
+    training_fens = fens + quality_fens * max(0, args.quality_supervised_copies)
+    encoded = torch.tensor([encode(fen, args.max_len) for fen in training_fens], dtype=torch.long)
     loader = DataLoader(TensorDataset(encoded), batch_size=min(args.batch_size, len(encoded)), shuffle=True, drop_last=False)
 
     model = CausalTransformer(
@@ -341,7 +362,7 @@ def main() -> None:
         p.requires_grad_(False)
 
     opt = torch.optim.AdamW(model.parameters(), lr=3e-5, weight_decay=1e-4)
-    replay = list(fens)
+    replay = list(dict.fromkeys(fens + quality_fens))
     rl_history: list[dict] = []
     print(f"[method] RL steps: {args.rl_steps}", flush=True)
     for rl_step in range(args.rl_steps):

@@ -42,5 +42,10 @@
 - RL rollout legality improved during training, but final low-temperature samples collapsed to a repeated invalid adjacent-king board.
 - Added minimum-material, pawn-rank, and king-adjacency constraints and raised the next candidate-generation temperature.
 
+### [2026-06-06 23:06] - method_runs
+- Job `6ffc51cf-7ee` completed end-to-end and produced the strongest method outputs so far.
+- RL outputs reached `legal_pct=100.0`, `unique_pct=60.42`, and `counter_intuitive_pct=10.42`, improving substantially over supervised outputs.
+- `puzzle_pct` remained `0.0`, so the next run adds bounded high-quality replay/data mixture from evaluated Lichess/seed positions.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Not stopped. Current work remains below `core_claim` because `puzzle_pct` is still zero; the next submitted run targets that gap with high-quality replay/data mixture.
