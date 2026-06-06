@@ -317,6 +317,7 @@ def main() -> None:
     parser.add_argument("--quality-scan-limit", type=int, default=1024)
     parser.add_argument("--quality-replay-limit", type=int, default=64)
     parser.add_argument("--quality-supervised-copies", type=int, default=8)
+    parser.add_argument("--quality-finetune-steps", type=int, default=0)
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
 
@@ -369,6 +370,28 @@ def main() -> None:
             step += 1
             if step >= args.pretrain_steps:
                 break
+    if quality_fens and args.quality_finetune_steps > 0:
+        print(f"[method] high-quality replay warmup steps: {args.quality_finetune_steps}", flush=True)
+        quality_encoded = torch.tensor([encode(fen, args.max_len) for fen in quality_fens], dtype=torch.long)
+        quality_loader = DataLoader(
+            TensorDataset(quality_encoded),
+            batch_size=min(args.batch_size, len(quality_encoded)),
+            shuffle=True,
+            drop_last=False,
+        )
+        quality_step = 0
+        while quality_step < args.quality_finetune_steps:
+            for (batch,) in quality_loader:
+                batch = batch.to(device)
+                logits = model(batch[:, :-1])
+                loss = F.cross_entropy(logits.reshape(-1, VOCAB_SIZE), batch[:, 1:].reshape(-1), ignore_index=PAD_ID)
+                opt.zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                opt.step()
+                quality_step += 1
+                if quality_step >= args.quality_finetune_steps:
+                    break
     print("[method] writing supervised samples", flush=True)
 
     supervised_seq = sample_sequences(

@@ -52,5 +52,10 @@
 - RL outputs reached `legal_pct=100.0`, `unique_pct=42.19`, and `counter_intuitive_pct=17.19`, but `puzzle_pct` remained `0.0`.
 - Fixed Lichess preprocessing to apply the first solution move to each raw `FEN`, matching the paper's puzzle-board construction and addressing the empty qualified replay scan.
 
+### [2026-06-06 23:34] - method_runs
+- Job `931b2d5b-09f` completed with paper-correct Lichess puzzle-board preprocessing.
+- The replay scan found 6 qualified Lichess boards, but generated RL outputs still had `puzzle_pct=0.0`.
+- Added a bounded high-quality replay warmup and stronger replay oversampling so the small model receives positive examples before sparse PPO updates.
+
 ## Stop Justification
-- Not stopped. Current work remains below `core_claim` because `puzzle_pct` is still zero; the next submitted run targets that gap with paper-correct Lichess puzzle-board preprocessing and high-quality replay/data mixture.
+- Not stopped. Current work remains below `core_claim` because `puzzle_pct` is still zero; the next submitted run targets sparse positive-reward discovery with concentrated high-quality replay warmup plus PPO.

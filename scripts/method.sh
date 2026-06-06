@@ -24,6 +24,7 @@ FINAL_POOL_MULTIPLIER="${FINAL_POOL_MULTIPLIER:-8}"
 QUALITY_SCAN_LIMIT="${QUALITY_SCAN_LIMIT:-1024}"
 QUALITY_REPLAY_LIMIT="${QUALITY_REPLAY_LIMIT:-64}"
 QUALITY_SUPERVISED_COPIES="${QUALITY_SUPERVISED_COPIES:-8}"
+QUALITY_FINETUNE_STEPS="${QUALITY_FINETUNE_STEPS:-0}"
 
 echo "[method.sh] training method into $OUT"
 python -u method/train_rl.py \
@@ -40,7 +41,8 @@ python -u method/train_rl.py \
   --final-pool-multiplier "$FINAL_POOL_MULTIPLIER" \
   --quality-scan-limit "$QUALITY_SCAN_LIMIT" \
   --quality-replay-limit "$QUALITY_REPLAY_LIMIT" \
-  --quality-supervised-copies "$QUALITY_SUPERVISED_COPIES"
+  --quality-supervised-copies "$QUALITY_SUPERVISED_COPIES" \
+  --quality-finetune-steps "$QUALITY_FINETUNE_STEPS"
 
 echo "[method.sh] evaluating supervised transformer"
 bash scripts/evaluate.sh supervised_transformer "$OUT/supervised_predictions.csv"
