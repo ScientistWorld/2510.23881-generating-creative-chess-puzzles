@@ -32,7 +32,30 @@ def load_fens(path: Path) -> list[str]:
         return [row["fen"] for row in csv.DictReader(f)]
 
 
-def load_lichess_fens(path: Path, limit: int, min_rating: int, themes: str) -> list[str]:
+def lichess_puzzle_board(fen: str, moves: str, position_mode: str) -> str | None:
+    """Return the board used for training/evaluation from one Lichess puzzle row.
+
+    The paper follows Lichess Puzzler's convention: the raw FEN is before the
+    opponent move, so the first UCI move in the solution is applied to obtain
+    the actual puzzle-solving position.
+    """
+    fen = fen.strip()
+    if not fen:
+        return None
+    if position_mode == "raw":
+        return fen
+    first_move = moves.split()[0] if moves.split() else ""
+    if not first_move:
+        return fen
+    try:
+        board = chess.Board(fen)
+        board.push_uci(first_move)
+    except Exception:
+        return fen
+    return board.fen()
+
+
+def load_lichess_fens(path: Path, limit: int, min_rating: int, themes: str, position_mode: str) -> list[str]:
     if limit <= 0 or not path.exists():
         return []
     wanted_themes = {theme.strip() for theme in themes.split(",") if theme.strip()}
@@ -50,7 +73,7 @@ def load_lichess_fens(path: Path, limit: int, min_rating: int, themes: str) -> l
                 continue
             if wanted_themes and not (wanted_themes & row_themes):
                 continue
-            fen = row.get("FEN", "").strip()
+            fen = lichess_puzzle_board(row.get("FEN", ""), row.get("Moves", ""), position_mode)
             if fen:
                 fens.append(fen)
             if len(fens) >= limit:
@@ -277,6 +300,7 @@ def main() -> None:
         "--lichess-themes",
         default="sacrifice,attraction,deflection,clearance,interference,discoveredAttack,mate",
     )
+    parser.add_argument("--lichess-position-mode", choices=["after_first_move", "raw"], default="after_first_move")
     parser.add_argument("--out", default="outputs/method")
     parser.add_argument("--max-len", type=int, default=96)
     parser.add_argument("--d-model", type=int, default=64)
@@ -307,7 +331,11 @@ def main() -> None:
     seed_fens = load_fens(Path(args.data))
     print(f"[method] streaming up to {args.lichess_limit} Lichess puzzle FENs", flush=True)
     lichess_fens = load_lichess_fens(
-        Path(args.lichess_data), args.lichess_limit, args.lichess_min_rating, args.lichess_themes
+        Path(args.lichess_data),
+        args.lichess_limit,
+        args.lichess_min_rating,
+        args.lichess_themes,
+        args.lichess_position_mode,
     )
     fens = list(dict.fromkeys(seed_fens + lichess_fens))
     print(f"[method] training positions: {len(fens)}; device={device}", flush=True)

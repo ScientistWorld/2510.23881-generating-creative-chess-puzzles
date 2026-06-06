@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run high-quality replay attempt: scan Lichess/seed positions for qualified replay seeds, oversample them in supervised warmup, then run longer PPO-style engine-reward training and larger final candidate ranking."
+notes: "Retry high-quality replay with paper-correct Lichess preprocessing: apply the first solution move before training/scanning, then oversample qualified replay seeds and run PPO-style engine-reward training."

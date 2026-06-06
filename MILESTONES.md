@@ -47,5 +47,10 @@
 - RL outputs reached `legal_pct=100.0`, `unique_pct=60.42`, and `counter_intuitive_pct=10.42`, improving substantially over supervised outputs.
 - `puzzle_pct` remained `0.0`, so the next run adds bounded high-quality replay/data mixture from evaluated Lichess/seed positions.
 
+### [2026-06-06 23:16] - method_runs
+- Job `c8d341e6-c87` completed the first high-quality replay attempt.
+- RL outputs reached `legal_pct=100.0`, `unique_pct=42.19`, and `counter_intuitive_pct=17.19`, but `puzzle_pct` remained `0.0`.
+- Fixed Lichess preprocessing to apply the first solution move to each raw `FEN`, matching the paper's puzzle-board construction and addressing the empty qualified replay scan.
+
 ## Stop Justification
-- Not stopped. Current work remains below `core_claim` because `puzzle_pct` is still zero; the next submitted run targets that gap with high-quality replay/data mixture.
+- Not stopped. Current work remains below `core_claim` because `puzzle_pct` is still zero; the next submitted run targets that gap with paper-correct Lichess puzzle-board preprocessing and high-quality replay/data mixture.
