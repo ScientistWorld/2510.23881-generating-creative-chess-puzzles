@@ -3,33 +3,33 @@
     "scaled_puzzle_generation": {
       "results": {
         "random_legal_baseline": {
-          "board_distance_seed": 25.333333333333332,
-          "board_distance_self": 23.083333333333332,
-          "counter_intuitive_pct": 0.0,
+          "board_distance_seed": 24.0,
+          "board_distance_self": 20.34375,
+          "counter_intuitive_pct": 3.125,
           "legal_pct": 100.0,
-          "mean_counter_reward": -0.02685185185185185,
+          "mean_counter_reward": -0.0006944444444444407,
           "puzzle_pct": 0.0,
-          "sample_count": 12,
+          "sample_count": 32,
           "unique_pct": 0.0
         },
         "rl_transformer_scaled": {
-          "board_distance_seed": 17.583333333333332,
-          "board_distance_self": 3.5,
+          "board_distance_seed": 12.0,
+          "board_distance_self": 0.0,
           "counter_intuitive_pct": 0.0,
           "legal_pct": 0.0,
           "mean_counter_reward": 0.0,
           "puzzle_pct": 0.0,
-          "sample_count": 12,
+          "sample_count": 1,
           "unique_pct": 0.0
         },
         "supervised_transformer": {
-          "board_distance_seed": 18.333333333333332,
-          "board_distance_self": 7.916666666666667,
+          "board_distance_seed": 12.0,
+          "board_distance_self": 0.0,
           "counter_intuitive_pct": 0.0,
           "legal_pct": 0.0,
           "mean_counter_reward": 0.0,
           "puzzle_pct": 0.0,
-          "sample_count": 12,
+          "sample_count": 32,
           "unique_pct": 0.0
         }
       }
