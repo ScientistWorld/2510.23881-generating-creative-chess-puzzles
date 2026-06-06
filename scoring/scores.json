@@ -3,13 +3,13 @@
     "scaled_puzzle_generation": {
       "results": {
         "random_legal_baseline": {
-          "board_distance_seed": 25.0625,
-          "board_distance_self": 23.125,
+          "board_distance_seed": 25.333333333333332,
+          "board_distance_self": 23.083333333333332,
           "counter_intuitive_pct": 0.0,
           "legal_pct": 100.0,
-          "mean_counter_reward": -0.032638888888888884,
+          "mean_counter_reward": -0.02685185185185185,
           "puzzle_pct": 0.0,
-          "sample_count": 16,
+          "sample_count": 12,
           "unique_pct": 0.0
         }
       }
