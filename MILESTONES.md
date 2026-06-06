@@ -17,5 +17,10 @@
 - The scaled autoregressive transformer plus critic-free PPO loop trained, generated outputs, and was scored by independent evaluation.
 - The run did not support the core claim yet: `rl_transformer_scaled` produced `puzzle_pct=0.0`, so the next run increases pretraining, uses deeper Stockfish scoring, and reports supervised and RL outputs separately.
 
+### [2026-06-06 21:45] - method_runs
+- Continuation audit found the method implementation is a scaled but recognizable implementation of the paper's FEN transformer plus critic-free PPO with engine rewards.
+- Fixed the evaluator's critical-depth reward so shallow depth-1 agreement no longer counts as counter-intuitive.
+- Added the verified public Lichess puzzle archive download and bounded Lichess FEN streaming for the next core-claim attempt.
+
 ## Stop Justification
 - Completed at milestone `method_runs`.

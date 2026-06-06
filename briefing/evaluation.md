@@ -2,7 +2,7 @@
 
 ## Dataset
 
-The original paper evaluates generated positions against the Lichess Puzzler dataset and Lichess game positions. This reproduction uses a small tracked seed set of legal tactical FEN positions for a scaled benchmark; future methods must write generated FEN strings to a CSV file with a `fen` column.
+The original paper evaluates generated positions against the Lichess Puzzler dataset and Lichess game positions. This reproduction uses the public Lichess puzzle archive when `scripts/download.sh` has been run, plus a small tracked seed set of legal tactical FEN positions for a scaled benchmark. Future methods must write generated FEN strings to a CSV file with a `fen` column.
 
 ## Metrics
 

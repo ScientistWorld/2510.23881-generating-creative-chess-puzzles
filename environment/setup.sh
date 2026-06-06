@@ -16,4 +16,4 @@
 
 set -e
 
-uv pip install --system torch python-chess numpy
+uv pip install --system torch python-chess numpy zstandard

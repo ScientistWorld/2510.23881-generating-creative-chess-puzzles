@@ -156,7 +156,9 @@ def evaluate_fen_cached(fen: str, max_depth: int) -> tuple:
         if move == final_move:
             critical_depth = depth
             break
-    cp_feature = critical_depth / max(1, max_depth)
+    # Critical-depth reward should be zero when shallow depth already finds
+    # the final move. It grows only when deeper search is needed.
+    cp_feature = (critical_depth - 1) / max(1, max_depth - 1)
     r_cnt = 0.8 * cp_feature + 0.1 * capture_penalty(board, final_move)
     unique = uniqueness_gap >= 0.5
     counter = r_cnt >= 0.1

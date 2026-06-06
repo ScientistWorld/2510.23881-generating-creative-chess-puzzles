@@ -9,16 +9,17 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0 GB
-# Estimated disk usage after extraction: 0 GB
+# Estimated total download size: 0.29 GB
+# Estimated disk usage after extraction: 0.29 GB
 #
-# This scaled reproduction uses tracked seed data and has no external
-# datasets or model weights to fetch. The script remains idempotent for
-# future portability.
+# The full public Lichess puzzle CSV is kept compressed and streamed by
+# the training code, so no extraction step is required.
 
 set -e
 
 cd /home/user
 
 mkdir -p data/downloads
-echo "No external downloads are required for the scaled reproduction."
+[ -f data/downloads/lichess_db_puzzle.csv.zst ] || \
+  curl -L --fail --retry 3 https://database.lichess.org/lichess_db_puzzle.csv.zst \
+    -o data/downloads/lichess_db_puzzle.csv.zst

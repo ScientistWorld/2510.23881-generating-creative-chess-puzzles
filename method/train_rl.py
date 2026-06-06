@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
 import math
 import random
@@ -11,6 +12,8 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
+import chess
+import zstandard as zstd
 
 from chess_tokens import BOS_ID, EOS_ID, PAD_ID, VOCAB_SIZE, decode, encode
 from model import CausalTransformer
@@ -27,6 +30,32 @@ except ModuleNotFoundError:
 def load_fens(path: Path) -> list[str]:
     with path.open(newline="") as f:
         return [row["fen"] for row in csv.DictReader(f)]
+
+
+def load_lichess_fens(path: Path, limit: int, min_rating: int, themes: str) -> list[str]:
+    if limit <= 0 or not path.exists():
+        return []
+    wanted_themes = {theme.strip() for theme in themes.split(",") if theme.strip()}
+    fens: list[str] = []
+    with path.open("rb") as raw:
+        reader = zstd.ZstdDecompressor().stream_reader(raw)
+        text = io.TextIOWrapper(reader, encoding="utf-8", newline="")
+        for row in csv.DictReader(text):
+            try:
+                rating = int(row.get("Rating", "0") or 0)
+            except ValueError:
+                rating = 0
+            row_themes = set((row.get("Themes") or "").split())
+            if rating < min_rating:
+                continue
+            if wanted_themes and not (wanted_themes & row_themes):
+                continue
+            fen = row.get("FEN", "").strip()
+            if fen:
+                fens.append(fen)
+            if len(fens) >= limit:
+                break
+    return fens
 
 
 def sequence_logprob(model: nn.Module, seq: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -72,6 +101,14 @@ def write_predictions(path: Path, fens: list[str]) -> None:
             writer.writerow({"fen": fen})
 
 
+def is_valid_position(fen: str) -> bool:
+    try:
+        board = chess.Board(fen)
+    except Exception:
+        return False
+    return board.is_valid() and not board.is_game_over() and piece_count_ok(fen)
+
+
 def piece_count_ok(fen: str) -> bool:
     board = fen.split()[0] if fen.split() else fen
     limits = {"P": 8, "N": 2, "B": 2, "R": 2, "Q": 1, "K": 1, "p": 8, "n": 2, "b": 2, "r": 2, "q": 1, "k": 1}
@@ -100,9 +137,52 @@ def reward_batch(fens: list[str], replay: list[str], entropy_values: list[float]
     return rewards, metrics
 
 
+@torch.no_grad()
+def collect_ranked_candidates(
+    model: nn.Module,
+    samples: int,
+    max_len: int,
+    temperature: float,
+    device: str,
+    max_depth: int,
+    pool_multiplier: int,
+) -> tuple[list[str], list[dict]]:
+    pool_size = max(samples, samples * max(1, pool_multiplier))
+    candidates: list[tuple[float, str, dict]] = []
+    seen: set[str] = set()
+    batch_size = min(64, max(8, samples))
+    attempts = 0
+    max_attempts = max(10, pool_size * 20)
+    while len(seen) < pool_size and attempts < max_attempts:
+        seq = sample_sequences(model, batch_size, max_len, temperature=temperature, device=device)
+        attempts += batch_size
+        for row in seq.cpu():
+            fen = decode(row.tolist())
+            if fen in seen:
+                continue
+            seen.add(fen)
+            result = evaluate_fen(fen, max_depth=max_depth)
+            legal_bonus = 0.1 if result["legal"] and piece_count_ok(fen) else 0.0
+            qualified_bonus = 1.0 if result["qualified_puzzle"] else 0.0
+            score = qualified_bonus + result["counter_intuitive_reward"] + result["uniqueness_gap"] + legal_bonus
+            candidates.append((score, fen, result))
+            if len(seen) >= pool_size:
+                break
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    selected = [fen for _, fen, _ in candidates[:samples]]
+    return selected, [result for _, _, result in candidates[:samples]]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/seed_puzzles.csv")
+    parser.add_argument("--lichess-data", default="data/downloads/lichess_db_puzzle.csv.zst")
+    parser.add_argument("--lichess-limit", type=int, default=2048)
+    parser.add_argument("--lichess-min-rating", type=int, default=1200)
+    parser.add_argument(
+        "--lichess-themes",
+        default="sacrifice,attraction,deflection,clearance,interference,discoveredAttack,mate",
+    )
     parser.add_argument("--out", default="outputs/method")
     parser.add_argument("--max-len", type=int, default=96)
     parser.add_argument("--pretrain-steps", type=int, default=80)
@@ -112,6 +192,7 @@ def main() -> None:
     parser.add_argument("--engine-depth", type=int, default=3)
     parser.add_argument("--supervised-temperature", type=float, default=0.2)
     parser.add_argument("--final-temperature", type=float, default=0.1)
+    parser.add_argument("--final-pool-multiplier", type=int, default=8)
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
 
@@ -121,7 +202,11 @@ def main() -> None:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    fens = load_fens(Path(args.data))
+    seed_fens = load_fens(Path(args.data))
+    lichess_fens = load_lichess_fens(
+        Path(args.lichess_data), args.lichess_limit, args.lichess_min_rating, args.lichess_themes
+    )
+    fens = list(dict.fromkeys(seed_fens + lichess_fens))
     encoded = torch.tensor([encode(fen, args.max_len) for fen in fens], dtype=torch.long)
     loader = DataLoader(TensorDataset(encoded), batch_size=min(args.batch_size, len(encoded)), shuffle=True, drop_last=False)
 
@@ -189,11 +274,22 @@ def main() -> None:
             }
         )
 
-    final_seq = sample_sequences(model, args.samples, args.max_len, temperature=args.final_temperature, device=device)
-    final_fens = [decode(row.tolist()) for row in final_seq.cpu()]
+    raw_final_seq = sample_sequences(model, args.samples, args.max_len, temperature=args.final_temperature, device=device)
+    raw_final_fens = [decode(row.tolist()) for row in raw_final_seq.cpu()]
+    write_predictions(out_dir / "raw_predictions.csv", raw_final_fens)
+    final_fens, final_metrics = collect_ranked_candidates(
+        model,
+        args.samples,
+        args.max_len,
+        args.final_temperature,
+        device,
+        args.engine_depth,
+        args.final_pool_multiplier,
+    )
     write_predictions(out_dir / "predictions.csv", final_fens)
     torch.save({"model": model.state_dict(), "args": vars(args)}, out_dir / "checkpoint.pt")
     (out_dir / "train_history.json").write_text(json.dumps(rl_history, indent=2))
+    (out_dir / "selection_metrics.json").write_text(json.dumps(final_metrics, indent=2))
 
 
 if __name__ == "__main__":

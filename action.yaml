@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run stronger core-claim attempt after method_runs: persistent Stockfish, supervised-vs-RL scoring, model-only final outputs, lower-temperature sampling, deeper engine checks, and expanded tactical seed positions."
+notes: "Run corrected core-claim smoke attempt: fixed critical-depth scoring, train on bounded public Lichess puzzle FENs, rank generated candidates by engine reward, and compare random/supervised/RL outputs."

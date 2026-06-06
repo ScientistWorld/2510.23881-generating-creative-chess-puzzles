@@ -2,7 +2,7 @@
 
 ## Data
 
-Use only the tracked seed positions in `data/seed_puzzles.csv` for the scaled benchmark unless explicitly running the full Lichess reproduction. Do not add external chess puzzle corpora to improve the scaled score; doing so would turn the benchmark into a data-scaling contest.
+Use only the public Lichess puzzle archive fetched by `scripts/download.sh` and the tracked seed positions in `data/seed_puzzles.csv` for the scaled benchmark. Do not add other external chess puzzle corpora to improve the scaled score; doing so would turn the benchmark into a data-scaling contest.
 
 ## Output Format
 
