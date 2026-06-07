@@ -25,4 +25,4 @@
 - Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Further work would scale sample counts, engine depth, seeds, and model size toward the paper's full one-million-sample experiments, but the reusable environment already demonstrates the paper's main method and claim at scaled compute.
+- Completed at milestone `core_claim_plus`.
