@@ -9,6 +9,7 @@
           "legal_pct": 100.0,
           "mean_counter_reward": -0.0048611111111111095,
           "puzzle_pct": 0.0,
+          "sample_volume_pct": 100.0,
           "sample_count": 64,
           "unique_pct": 1.5625
         },
@@ -19,6 +20,7 @@
           "legal_pct": 100.0,
           "mean_counter_reward": 0.018749999999999996,
           "puzzle_pct": 1.5625,
+          "sample_volume_pct": 100.0,
           "sample_count": 64,
           "unique_pct": 45.3125
         },
@@ -29,6 +31,7 @@
           "legal_pct": 78.125,
           "mean_counter_reward": -0.006597222222222225,
           "puzzle_pct": 0.0,
+          "sample_volume_pct": 100.0,
           "sample_count": 64,
           "unique_pct": 1.5625
         }

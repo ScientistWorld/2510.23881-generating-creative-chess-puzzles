@@ -7,10 +7,16 @@ from pathlib import Path
 
 from chess_metrics import close_engine, evaluate_fen, nearest_board_distance
 
+MIN_SAMPLE_COUNT = 64
+
 
 def read_fens(path: Path) -> list[str]:
     with path.open(newline="") as f:
         return [row["fen"] for row in csv.DictReader(f) if row.get("fen")]
+
+
+def sample_volume_pct(sample_count: int) -> float:
+    return min(100.0, 100.0 * sample_count / MIN_SAMPLE_COUNT)
 
 
 def summarize(fens: list[str], reference_fens: list[str], max_depth: int) -> dict:
@@ -23,6 +29,7 @@ def summarize(fens: list[str], reference_fens: list[str], max_depth: int) -> dic
             "board_distance_self": 0.0,
             "board_distance_seed": 0.0,
             "mean_counter_reward": 0.0,
+            "sample_volume_pct": 0.0,
             "sample_count": 0,
         }
     metrics = [evaluate_fen(fen, max_depth=max_depth) for fen in fens]
@@ -43,6 +50,7 @@ def summarize(fens: list[str], reference_fens: list[str], max_depth: int) -> dic
         "board_distance_self": sum(self_distances) / len(self_distances) if self_distances else 0.0,
         "board_distance_seed": sum(seed_distances) / len(seed_distances) if seed_distances else 0.0,
         "mean_counter_reward": sum(m["counter_intuitive_reward"] for m in metrics) / n,
+        "sample_volume_pct": sample_volume_pct(n),
         "sample_count": n,
     }
 

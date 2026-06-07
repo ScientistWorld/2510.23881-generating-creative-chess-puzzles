@@ -1,7 +1,7 @@
 {
   "experiments": {
     "scaled_puzzle_generation": {
-      "description": "Scaled reproduction of the paper's main chess puzzle generation benchmark. Paper reference numbers are from Table 2 and the headline RL result in Figure 5/text.",
+      "description": "Scaled reproduction of the paper's main chess puzzle generation benchmark. Paper reference numbers are from Table 2 and the headline RL result in Figure 5/text. The random legal local baseline is compared against the paper's Lichess-game baseline. The paper reports the final RL qualified-puzzle rate exactly; non-headline RL context metrics are approximate because the final RL run is plotted but not tabulated with exact values for every metric.",
       "weight": 1.0,
       "primary_metric": "puzzle_pct",
       "metrics": {
@@ -61,6 +61,7 @@
           "board_distance_self": 10.715,
           "board_distance_seed": 8.984,
           "mean_counter_reward": 0.0,
+          "sample_volume_pct": 100.0,
           "sample_count": 1000000
         },
         "supervised_transformer": {
@@ -72,6 +73,7 @@
           "board_distance_self": 11.486,
           "board_distance_seed": 9.013,
           "mean_counter_reward": 0.0,
+          "sample_volume_pct": 100.0,
           "sample_count": 1000000
         },
         "rl_transformer_scaled": {
@@ -83,6 +85,7 @@
           "board_distance_self": 11.486,
           "board_distance_seed": 9.013,
           "mean_counter_reward": 0.1,
+          "sample_volume_pct": 100.0,
           "sample_count": 1000000
         }
       }

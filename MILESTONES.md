@@ -24,5 +24,10 @@
 - Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
 - Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
 
+### [2026-06-07 05:10] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Fixed documentation and scoring consistency issues found during gym-readiness audit.
+- Re-ran `python validate.py --compare`, targeted Python compilation, shell syntax checks, and URL verification for the public Lichess puzzle archive.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
