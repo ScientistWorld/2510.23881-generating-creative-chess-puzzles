@@ -5,14 +5,51 @@
       "weight": 1.0,
       "primary_metric": "puzzle_pct",
       "metrics": {
-        "legal_pct": {"higher_is_better": true, "coefficient": 0.2},
-        "unique_pct": {"higher_is_better": true, "coefficient": 0.4},
-        "counter_intuitive_pct": {"higher_is_better": true, "coefficient": 0.6},
-        "puzzle_pct": {"higher_is_better": true, "coefficient": 1.0},
-        "board_distance_self": {"higher_is_better": true, "coefficient": 0.2},
-        "board_distance_seed": {"higher_is_better": true, "coefficient": 0.2},
-        "mean_counter_reward": {"higher_is_better": true, "coefficient": 0.3},
-        "sample_count": {"higher_is_better": true, "coefficient": 0.0}
+        "legal_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Percent of generated FEN strings that parse as valid, non-terminal chess positions."
+        },
+        "unique_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Percent of generated positions with a sufficiently unique best engine move."
+        },
+        "counter_intuitive_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Percent of generated positions whose solution requires deeper search or avoids shallow capture bias."
+        },
+        "puzzle_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of generated positions satisfying legality, uniqueness, and counter-intuitiveness checks."
+        },
+        "board_distance_self": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean nearest-board edit distance among generated positions, used to catch duplicate or near-duplicate collapse."
+        },
+        "board_distance_seed": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean nearest-board edit distance from tracked seed puzzles, used to catch memorization of the seed set."
+        },
+        "mean_counter_reward": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Average continuous counter-intuitiveness reward before thresholding."
+        },
+        "sample_volume_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.15,
+          "description": "Capped per-slice volume check that reaches 100 once enough generated positions are submitted."
+        },
+        "sample_count": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Raw number of positions scored in the slice, reported for audit only."
+        }
       },
       "results": {
         "random_legal_baseline": {
