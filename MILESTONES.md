@@ -40,4 +40,4 @@
 - Cleaned final handoff metadata so the workspace signals completion rather than a pending ablation job.
 
 ## Stop Justification
-- Stopped at `core_claim_plus` after final verification. The canonical and auxiliary reproduced results support the paper's core claim on the scaled benchmark; the prepared diversity ablation remains optional follow-up work and is not part of the claimed milestone.
+- Completed at milestone `core_claim_plus`.
