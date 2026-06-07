@@ -34,5 +34,10 @@
 - Added a no-diversity reward switch that preserves the engine-based outcome reward while removing the board-distance and entropy novelty gate.
 - Added an auxiliary evaluator that compares output collapse/diversity without modifying canonical `scoring/scores.json`.
 
+### [2026-06-07 05:45] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Confirmed `python validate.py --compare` passes, public download URLs resolve, method-agnostic files do not leak implementation details, and scoring captures both benefit and constraint metrics.
+- Cleaned final handoff metadata so the workspace signals completion rather than a pending ablation job.
+
 ## Stop Justification
-- Not stopped. A diversity-filter ablation job is being submitted to test a secondary claim.
+- Stopped at `core_claim_plus` after final verification. The canonical and auxiliary reproduced results support the paper's core claim on the scaled benchmark; the prepared diversity ablation remains optional follow-up work and is not part of the claimed milestone.
