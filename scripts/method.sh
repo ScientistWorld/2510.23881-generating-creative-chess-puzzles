@@ -28,6 +28,13 @@ QUALITY_SCAN_LIMIT="${QUALITY_SCAN_LIMIT:-1024}"
 QUALITY_REPLAY_LIMIT="${QUALITY_REPLAY_LIMIT:-64}"
 QUALITY_SUPERVISED_COPIES="${QUALITY_SUPERVISED_COPIES:-8}"
 QUALITY_FINETUNE_STEPS="${QUALITY_FINETUNE_STEPS:-0}"
+DISABLE_DIVERSITY_FILTER="${DISABLE_DIVERSITY_FILTER:-0}"
+SKIP_METHOD_EVAL="${SKIP_METHOD_EVAL:-0}"
+
+EXTRA_ARGS=()
+if [ "$DISABLE_DIVERSITY_FILTER" = "1" ]; then
+  EXTRA_ARGS+=(--disable-diversity-filter)
+fi
 
 echo "[method.sh] training method into $OUT"
 python -u method/train_rl.py \
@@ -46,10 +53,13 @@ python -u method/train_rl.py \
   --quality-scan-limit "$QUALITY_SCAN_LIMIT" \
   --quality-replay-limit "$QUALITY_REPLAY_LIMIT" \
   --quality-supervised-copies "$QUALITY_SUPERVISED_COPIES" \
-  --quality-finetune-steps "$QUALITY_FINETUNE_STEPS"
+  --quality-finetune-steps "$QUALITY_FINETUNE_STEPS" \
+  "${EXTRA_ARGS[@]}"
 
-echo "[method.sh] evaluating supervised transformer"
-bash scripts/evaluate.sh supervised_transformer "$OUT/supervised_predictions.csv"
-echo "[method.sh] evaluating RL transformer"
-bash scripts/evaluate.sh rl_transformer_scaled "$OUT/predictions.csv"
+if [ "$SKIP_METHOD_EVAL" != "1" ]; then
+  echo "[method.sh] evaluating supervised transformer"
+  bash scripts/evaluate.sh supervised_transformer "$OUT/supervised_predictions.csv"
+  echo "[method.sh] evaluating RL transformer"
+  bash scripts/evaluate.sh rl_transformer_scaled "$OUT/predictions.csv"
+fi
 echo "[method.sh] done"

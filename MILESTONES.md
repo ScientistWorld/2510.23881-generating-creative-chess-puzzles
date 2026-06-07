@@ -29,5 +29,10 @@
 - Fixed documentation and scoring consistency issues found during gym-readiness audit.
 - Re-ran `python validate.py --compare`, targeted Python compilation, shell syntax checks, and URL verification for the public Lichess puzzle archive.
 
+### [2026-06-07 05:25] - core_claim_plus
+- Prepared a diversity-filter ablation job for the paper's secondary stability claim.
+- Added a no-diversity reward switch that preserves the engine-based outcome reward while removing the board-distance and entropy novelty gate.
+- Added an auxiliary evaluator that compares output collapse/diversity without modifying canonical `scoring/scores.json`.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Not stopped. A diversity-filter ablation job is being submitted to test a secondary claim.

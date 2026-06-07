@@ -232,7 +232,13 @@ def piece_count_ok(fen: str) -> bool:
     return all(board.count(piece) <= limit for piece, limit in limits.items())
 
 
-def reward_batch(fens: list[str], replay: list[str], entropy_values: list[float], max_depth: int) -> tuple[list[float], list[dict]]:
+def reward_batch(
+    fens: list[str],
+    replay: list[str],
+    entropy_values: list[float],
+    max_depth: int,
+    diversity_filter: bool = True,
+) -> tuple[list[float], list[dict]]:
     rewards: list[float] = []
     metrics: list[dict] = []
     accepted: list[str] = []
@@ -244,6 +250,10 @@ def reward_batch(fens: list[str], replay: list[str], entropy_values: list[float]
             novel_pool = replay + accepted
             board_dist = nearest_board_distance(fen, novel_pool) if novel_pool else 99
             diverse = board_dist >= 6 and seq_entropy >= 0.25 and piece_count_ok(fen)
+            if not diversity_filter:
+                # Paper ablation: vanilla sparse outcome reward without the
+                # novelty/entropy gate that prevents replay-buffer collapse.
+                diverse = piece_count_ok(fen)
             reward = 1.0 if result["unique"] and result["counter_intuitive"] and diverse else 0.0
             result["board_distance_replay"] = board_dist
             result["seq_entropy"] = seq_entropy
@@ -332,6 +342,11 @@ def main() -> None:
     parser.add_argument("--quality-replay-limit", type=int, default=64)
     parser.add_argument("--quality-supervised-copies", type=int, default=8)
     parser.add_argument("--quality-finetune-steps", type=int, default=0)
+    parser.add_argument(
+        "--disable-diversity-filter",
+        action="store_true",
+        help="Ablation: remove the board-distance and entropy novelty gate from the RL reward.",
+    )
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
 
@@ -441,14 +456,23 @@ def main() -> None:
     opt = torch.optim.AdamW(model.parameters(), lr=3e-5, weight_decay=1e-4)
     replay = list(dict.fromkeys(fens + quality_fens))
     rl_history: list[dict] = []
-    print(f"[method] RL steps: {args.rl_steps}", flush=True)
+    print(
+        f"[method] RL steps: {args.rl_steps}; diversity_filter={not args.disable_diversity_filter}",
+        flush=True,
+    )
     for rl_step in range(args.rl_steps):
         seq = sample_sequences(model, args.batch_size, args.max_len, temperature=0.9, device=device, constrained=True)
         with torch.no_grad():
             old_lp, seq_entropy = sequence_logprob(model, seq)
             ref_lp, _ = sequence_logprob(reference, seq)
         sampled_fens = [decode(row.tolist()) for row in seq.cpu()]
-        rewards, metrics = reward_batch(sampled_fens, replay, seq_entropy.cpu().tolist(), args.engine_depth)
+        rewards, metrics = reward_batch(
+            sampled_fens,
+            replay,
+            seq_entropy.cpu().tolist(),
+            args.engine_depth,
+            diversity_filter=not args.disable_diversity_filter,
+        )
         reward_t = torch.tensor(rewards, dtype=torch.float32, device=device)
         adv = reward_t - reward_t.mean()
         if float(adv.std(unbiased=False)) > 1e-6:
