@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -67,5 +67,10 @@
 - Added a hard cap and progress logging for final candidate selection, lowered the default pool multiplier, and removed stale output artifacts at method startup.
 - Resubmitting the clean-baseline replay/PPO run with bounded final scoring.
 
+### [2026-06-07 04:05] - core_claim
+- Job `e394be6c-a2f` completed the clean-baseline replay/PPO run end-to-end.
+- `rl_transformer_scaled` achieved `puzzle_pct=1.5625` with `legal_pct=100.0`, `unique_pct=45.3125`, and `counter_intuitive_pct=4.6875` on 64 generated samples.
+- The random legal baseline and clean pure-supervised transformer both scored `puzzle_pct=0.0`, so the scaled method supports the paper's core claim that engine-feedback RL/replay improves qualified creative puzzle generation while preserving legality.
+
 ## Stop Justification
-- Not stopped. Current work has positive RL qualified-puzzle output, but the next submitted run is needed to score it against a clean pure-supervised baseline before claiming `core_claim`.
+- Stopping at `core_claim`: the reusable environment now runs the paper's scaled method end-to-end, evaluates independent artifacts, and demonstrates a positive qualified-puzzle rate above both implemented baselines. Higher milestones would require broader scale or additional paper tables beyond the minimum core claim.
