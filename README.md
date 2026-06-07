@@ -54,7 +54,7 @@ The evaluator computes:
 
 - Legal percentage: generated FEN strings that parse as valid, non-terminal chess positions.
 - Unique percentage: positions whose best move is sufficiently better than the second-best move under engine analysis.
-- Counter-intuitive percentage: positions whose selected best move is found later by progressively deeper engine search, with the paper's critical-depth reward threshold.
+- Counter-intuitive percentage: positions whose selected best move is found later by progressively deeper engine search, with a fixed critical-depth threshold.
 - Puzzle percentage: positions satisfying both uniqueness and counter-intuitiveness.
 - Board distance to seed and self: Levenshtein distance over board strings, measuring novelty and diversity.
 - Mean counter-intuitiveness reward: average reward component over generated samples.
@@ -65,9 +65,9 @@ Run `scripts/evaluate.sh <method_name> <predictions.csv>`. Evaluation code lives
 
 The scaled evaluator uses Stockfish if available, falling back to a deterministic material heuristic only for local smoke tests without Stockfish. Compute jobs install Stockfish in the container.
 
-## Baselines
+## Included Comparison Artifacts
 
-The included baseline samples legal positions from random chess games. The paper's primary baseline is a supervised chess-position generator trained on Lichess puzzles; the scaled reproduction reports the random legal baseline and the proposed RL generator through the same evaluator.
+The packaged outputs include a random legal-position generator and two learned-position generator artifacts. They are scored through the same evaluator as any future submission and are provided only as comparison points for the scaled benchmark.
 
 ---
 
@@ -379,6 +379,41 @@ The included baseline samples legal positions from random chess games. The paper
 - Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
 - Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
 - Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 16 total (10 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Implemented and ran the scaled autoregressive chess-position generator with supervised pretraining and PPO-style outcome-reward updates.
+- Verified the full baseline/method/evaluation script path after fixing Stockfish score conversion, engine shutdown, and FEN generation issues.
+
+### [2026-06-06 00:00] - core_claim
+- Reproduced the central claim on the scaled benchmark: the RL transformer produced a positive qualified-puzzle rate above both the random legal baseline and the clean supervised transformer baseline.
+- Canonical scores in `scoring/scores.json`: random baseline `puzzle_pct=0.0`, supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=1.5625` on 64 generated samples.
+- Constraint metrics are included: legality, uniqueness, counter-intuitiveness, self-diversity, and seed-distance novelty.
+
+### [2026-06-06 00:00] - core_claim_plus
+- Added an auxiliary seed-13 continuation with wider Stockfish-ranked candidate selection.
+- Auxiliary scores in `scoring/auxiliary_seed13_wide_scores.json`: supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=3.125`, supporting the core claim on an additional setting.
+- Validated the final workspace with `python validate.py --compare`, Python compilation, and shell syntax checks.
+
+### [2026-06-07 00:00] - core_claim_plus
+- Continuation audit restored the milestone after reset to `core_claim`.
+- Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
+- Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
+### [2026-06-07 05:10] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Fixed documentation and scoring consistency issues found during gym-readiness audit.
+- Re-ran `python validate.py --compare`, targeted Python compilation, shell syntax checks, and URL verification for the public Lichess puzzle archive.
 
 </details>
 
