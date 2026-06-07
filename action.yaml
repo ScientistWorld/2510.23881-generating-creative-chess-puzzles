@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: "Rerun replay-warmup with clean baseline separation: write pure supervised samples before replay warmup, then train the full replay/PPO method and rescore."
+notes: "Retry clean-baseline replay/PPO run with bounded Stockfish-ranked final candidate selection and progress logging."

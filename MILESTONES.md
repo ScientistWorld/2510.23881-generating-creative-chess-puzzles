@@ -62,5 +62,10 @@
 - Did not advance to `core_claim` yet because the supervised baseline artifact was written after replay warmup and was not a pure supervised comparison.
 - Moved `supervised_predictions.csv` generation before the replay warmup so the next run can honestly compare pure supervised pretraining against the full replay/PPO method.
 
+### [2026-06-07 03:55] - method_runs
+- Cancelled job `97284b63-477` after it completed supervised sampling, replay warmup, and all RL steps but stalled during final Stockfish-ranked candidate selection.
+- Added a hard cap and progress logging for final candidate selection, lowered the default pool multiplier, and removed stale output artifacts at method startup.
+- Resubmitting the clean-baseline replay/PPO run with bounded final scoring.
+
 ## Stop Justification
 - Not stopped. Current work has positive RL qualified-puzzle output, but the next submitted run is needed to score it against a clean pure-supervised baseline before claiming `core_claim`.

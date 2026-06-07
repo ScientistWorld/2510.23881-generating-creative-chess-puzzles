@@ -263,13 +263,16 @@ def collect_ranked_candidates(
     device: str,
     max_depth: int,
     pool_multiplier: int,
+    max_candidates: int,
 ) -> tuple[list[str], list[dict]]:
     pool_size = max(samples, samples * max(1, pool_multiplier))
+    if max_candidates > 0:
+        pool_size = min(pool_size, max(samples, max_candidates))
     candidates: list[tuple[float, str, dict]] = []
     seen: set[str] = set()
     batch_size = min(64, max(8, samples))
     attempts = 0
-    max_attempts = max(10, pool_size * 20)
+    max_attempts = max(10, pool_size * 6)
     while len(seen) < pool_size and attempts < max_attempts:
         seq = sample_sequences(model, batch_size, max_len, temperature=temperature, device=device, constrained=True)
         attempts += batch_size
@@ -285,6 +288,11 @@ def collect_ranked_candidates(
             candidates.append((score, fen, result))
             if len(seen) >= pool_size:
                 break
+        if attempts % max(batch_size, batch_size * 4) == 0:
+            print(
+                f"[method] final_selection seen={len(seen)}/{pool_size} attempts={attempts}",
+                flush=True,
+            )
     candidates.sort(key=lambda item: item[0], reverse=True)
     selected = [fen for _, fen, _ in candidates[:samples]]
     return selected, [result for _, _, result in candidates[:samples]]
@@ -314,6 +322,12 @@ def main() -> None:
     parser.add_argument("--supervised-temperature", type=float, default=0.2)
     parser.add_argument("--final-temperature", type=float, default=0.1)
     parser.add_argument("--final-pool-multiplier", type=int, default=8)
+    parser.add_argument(
+        "--final-max-candidates",
+        type=int,
+        default=768,
+        help="Bound the number of generated positions scored by Stockfish during final best-of-N selection.",
+    )
     parser.add_argument("--quality-scan-limit", type=int, default=1024)
     parser.add_argument("--quality-replay-limit", type=int, default=64)
     parser.add_argument("--quality-supervised-copies", type=int, default=8)
@@ -327,6 +341,18 @@ def main() -> None:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
+    for stale_name in (
+        "predictions.csv",
+        "raw_predictions.csv",
+        "supervised_predictions.csv",
+        "quality_replay.csv",
+        "selection_metrics.json",
+        "train_history.json",
+        "checkpoint.pt",
+    ):
+        stale_path = out_dir / stale_name
+        if stale_path.exists():
+            stale_path.unlink()
 
     print(f"[method] loading seed data from {args.data}", flush=True)
     seed_fens = load_fens(Path(args.data))
@@ -470,6 +496,7 @@ def main() -> None:
         device,
         args.engine_depth,
         args.final_pool_multiplier,
+        args.final_max_candidates,
     )
     write_predictions(out_dir / "predictions.csv", final_fens)
     torch.save({"model": model.state_dict(), "args": vars(args)}, out_dir / "checkpoint.pt")
