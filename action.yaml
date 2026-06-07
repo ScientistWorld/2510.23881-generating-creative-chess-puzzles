@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed; fixed method-agnostic wording and standalone scoring consistency."
+notes: "Run a compact diversity-filter ablation: train the scaled RL method with the novelty/entropy reward gate disabled, compare its output diversity against the existing full method, and validate canonical scores remain intact."
