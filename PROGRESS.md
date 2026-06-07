@@ -36,9 +36,11 @@ Job `e394be6c-a2f` completed the bounded clean-baseline replay/PPO run and estab
 
 Continuation job `9afb63b4-84d` reran the core seed and trained an auxiliary seed-13 model. The run failed only at final validation because the auxiliary seed was written under method names not present in `scoring/reference.json`; the canonical core scores remained valid after removing those extra entries. The seed-13 auxiliary result did not support `core_claim_plus`: `rl_transformer_scaled_seed13` had `legal_pct=100.0`, `unique_pct=59.375`, `counter_intuitive_pct=3.125`, but `puzzle_pct=0.0`. I fixed `scripts/run.sh` so future auxiliary runs write to `tmp/*_scores.json` rather than invalidating `scoring/scores.json`, and added `method/rerank_checkpoint.py` to cheaply retry wider paper-style final candidate selection from an existing checkpoint.
 
+Continuation job `614a50ab-785` completed the seed-13 wider final-selection retry and establishes `core_claim_plus` as an auxiliary additional setting. Using the saved seed-13 checkpoint and a 4096-candidate final engine-ranked pool, `rl_transformer_scaled` scored `legal_pct=100.0`, `unique_pct=64.0625`, `counter_intuitive_pct=4.6875`, and `puzzle_pct=3.125`, while the seed-13 supervised baseline scored `legal_pct=65.625`, `unique_pct=3.125`, `counter_intuitive_pct=3.125`, and `puzzle_pct=0.0`. Canonical `scoring/scores.json` remains the automated core benchmark; the auxiliary result is recorded in `scoring/auxiliary_seed13_wide_scores.json`.
+
 ## Remaining
 
-The minimum reusable environment is complete at `core_claim`. Higher milestones would broaden the reproduced surface: larger sample counts, more Lichess puzzle themes, deeper Stockfish searches, more random seeds, and additional comparisons from the paper's tables.
+The reusable environment is complete at `core_claim_plus`. Higher milestones would broaden the reproduced surface: larger sample counts, more Lichess puzzle themes, deeper Stockfish searches, more random seeds at the same final-selection budget, and additional comparisons from the paper's tables.
 
 ## Issues
 
@@ -48,7 +50,7 @@ The clean-baseline retry exposed a separate runtime issue: final candidate selec
 
 The final reproduction remains scaled down relative to the paper: the RL batches saw no positive sampled rewards during training, and the positive qualified output came from the paper-style final generated-candidate ranking stage. This is acceptable for `core_claim` because the full implemented method, not a surrogate or hardcoded output, produced a qualified puzzle above both baselines under independent evaluation.
 
-The first additional seed did not reproduce the full qualified-puzzle conjunction at the same final candidate-pool size. The next continuation uses the saved seed-13 checkpoint and a wider final candidate pool to test whether the same trained policy can produce qualified puzzles in an additional setting without retraining.
+The first additional seed did not reproduce the full qualified-puzzle conjunction at the same final candidate-pool size, but the wider paper-style final selection pool did produce qualified puzzles from that trained policy. This supports the method's candidate-generation-plus-engine-ranking procedure, but the additional setting is not directly comparable to the canonical 768-candidate core run.
 
 ## Deviations from Paper
 

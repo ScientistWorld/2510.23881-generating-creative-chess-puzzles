@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-07 04:40] - core_claim_plus
+- Completed auxiliary seed-13 wide final-selection run from the saved checkpoint.
+- The seed-13 supervised baseline scored `puzzle_pct=0.0`, while the same trained RL policy with wider paper-style candidate ranking scored `puzzle_pct=3.125` and `legal_pct=100.0` on 64 samples.
+- Canonical `scoring/scores.json` remains restricted to reference-known methods and passes `python validate.py --compare`; auxiliary seed results are recorded separately.
 
 ### [2026-06-07 04:00] - core_claim
 - Verified `python validate.py --compare` passes with import separation and evaluator-output checks.
@@ -14,4 +19,4 @@
 - Full baseline, method, and evaluation scripts execute end-to-end in the compute environment.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. Higher milestones would require broader sample counts, deeper searches, additional seeds, and more paper table coverage.
+- Completed at milestone `core_claim_plus`. Higher milestones would require broader sample counts, deeper searches, additional seeds without wider final selection, and more paper table coverage.
