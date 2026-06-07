@@ -19,4 +19,4 @@
 - Full baseline, method, and evaluation scripts execute end-to-end in the compute environment.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require broader sample counts, deeper searches, additional seeds without wider final selection, and more paper table coverage.
+- Completed at milestone `core_claim_plus`.
