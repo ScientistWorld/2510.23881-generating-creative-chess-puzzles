@@ -73,4 +73,4 @@
 - The random legal baseline and clean pure-supervised transformer both scored `puzzle_pct=0.0`, so the scaled method supports the paper's core claim that engine-feedback RL/replay improves qualified creative puzzle generation while preserving legality.
 
 ## Stop Justification
-- Stopping at `core_claim`: the reusable environment now runs the paper's scaled method end-to-end, evaluates independent artifacts, and demonstrates a positive qualified-puzzle rate above both implemented baselines. Higher milestones would require broader scale or additional paper tables beyond the minimum core claim.
+- Completed at milestone `core_claim`.
