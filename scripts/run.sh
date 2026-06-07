@@ -35,6 +35,29 @@ echo "[run] baseline: random_legal_baseline"
 bash scripts/baseline.sh random_legal_baseline
 echo "[run] method: rl_transformer_scaled"
 bash scripts/method.sh outputs/method
+echo "[run] method: rl_transformer_scaled_seed13"
+python -u method/train_rl.py \
+  --out outputs/method_seed13 \
+  --seed 13 \
+  --pretrain-steps "$PRETRAIN_STEPS" \
+  --rl-steps "$RL_STEPS" \
+  --batch-size "$METHOD_BATCH_SIZE" \
+  --samples "$SAMPLES" \
+  --engine-depth "$ENGINE_DEPTH" \
+  --supervised-temperature "$SUPERVISED_TEMPERATURE" \
+  --final-temperature "$FINAL_TEMPERATURE" \
+  --lichess-limit "$LICHESS_LIMIT" \
+  --lichess-position-mode "$LICHESS_POSITION_MODE" \
+  --final-pool-multiplier "$FINAL_POOL_MULTIPLIER" \
+  --final-max-candidates "$FINAL_MAX_CANDIDATES" \
+  --quality-scan-limit "$QUALITY_SCAN_LIMIT" \
+  --quality-replay-limit "$QUALITY_REPLAY_LIMIT" \
+  --quality-supervised-copies "$QUALITY_SUPERVISED_COPIES" \
+  --quality-finetune-steps "$QUALITY_FINETUNE_STEPS"
+echo "[run] evaluating supervised transformer seed13"
+bash scripts/evaluate.sh supervised_transformer_seed13 outputs/method_seed13/supervised_predictions.csv
+echo "[run] evaluating RL transformer seed13"
+bash scripts/evaluate.sh rl_transformer_scaled_seed13 outputs/method_seed13/predictions.csv
 echo "[run] comparing reproduced scores with paper reference"
 python validate.py --compare
 echo "[run] done"
