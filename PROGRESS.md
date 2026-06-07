@@ -34,6 +34,8 @@ Job `97284b63-477` was cancelled after it completed pure supervised sampling, hi
 
 Job `e394be6c-a2f` completed the bounded clean-baseline replay/PPO run and establishes `core_claim`. The random legal baseline scored `legal_pct=100.0`, `unique_pct=1.5625`, `counter_intuitive_pct=1.5625`, and `puzzle_pct=0.0`. The clean pure-supervised transformer, sampled before replay warmup, scored `legal_pct=78.125`, `unique_pct=1.5625`, `counter_intuitive_pct=3.125`, and `puzzle_pct=0.0`. The full scaled method scored `legal_pct=100.0`, `unique_pct=45.3125`, `counter_intuitive_pct=4.6875`, `mean_counter_reward=0.01875`, and `puzzle_pct=1.5625` on 64 generated samples. This demonstrates a positive qualified-puzzle rate above both implemented baselines while preserving the legality constraint.
 
+Continuation job `9afb63b4-84d` reran the core seed and trained an auxiliary seed-13 model. The run failed only at final validation because the auxiliary seed was written under method names not present in `scoring/reference.json`; the canonical core scores remained valid after removing those extra entries. The seed-13 auxiliary result did not support `core_claim_plus`: `rl_transformer_scaled_seed13` had `legal_pct=100.0`, `unique_pct=59.375`, `counter_intuitive_pct=3.125`, but `puzzle_pct=0.0`. I fixed `scripts/run.sh` so future auxiliary runs write to `tmp/*_scores.json` rather than invalidating `scoring/scores.json`, and added `method/rerank_checkpoint.py` to cheaply retry wider paper-style final candidate selection from an existing checkpoint.
+
 ## Remaining
 
 The minimum reusable environment is complete at `core_claim`. Higher milestones would broaden the reproduced surface: larger sample counts, more Lichess puzzle themes, deeper Stockfish searches, more random seeds, and additional comparisons from the paper's tables.
@@ -45,6 +47,8 @@ The exact Lichess Puzzler training scale and 200M parameter model are too large 
 The clean-baseline retry exposed a separate runtime issue: final candidate selection scored too many generated boards with Stockfish and could exceed the one-hour test-node timeout. Candidate selection is now bounded and instrumented, while retaining the paper's engine-feedback ranking step.
 
 The final reproduction remains scaled down relative to the paper: the RL batches saw no positive sampled rewards during training, and the positive qualified output came from the paper-style final generated-candidate ranking stage. This is acceptable for `core_claim` because the full implemented method, not a surrogate or hardcoded output, produced a qualified puzzle above both baselines under independent evaluation.
+
+The first additional seed did not reproduce the full qualified-puzzle conjunction at the same final candidate-pool size. The next continuation uses the saved seed-13 checkpoint and a wider final candidate pool to test whether the same trained policy can produce qualified puzzles in an additional setting without retraining.
 
 ## Deviations from Paper
 
