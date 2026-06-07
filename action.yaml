@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Complementary hash split over generated FENs; 27 train metrics and 27 test metrics across 3 reference methods; rl_transformer_scaled puzzle_pct 2.56 train vs 4.00 test, counter_intuitive_pct 12.82 train vs 4.00 test; sample_volume_pct saturated because all current artifacts exceed the per-slice minimum."
+notes: "Made download and entry scripts repo-relative; verified Lichess puzzle URL and validation checks."

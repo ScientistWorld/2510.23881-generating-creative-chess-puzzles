@@ -23,7 +23,7 @@ try:
 except ModuleNotFoundError:
     import sys
 
-    sys.path.append("/home/user")
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
     from eval.chess_metrics import close_engine, evaluate_fen, nearest_board_distance
 
 
