@@ -57,5 +57,10 @@
 - The replay scan found 6 qualified Lichess boards, but generated RL outputs still had `puzzle_pct=0.0`.
 - Added a bounded high-quality replay warmup and stronger replay oversampling so the small model receives positive examples before sparse PPO updates.
 
+### [2026-06-07 00:03] - method_runs
+- Job `7e0d8e8f-977` produced the first positive qualified-puzzle RL output: `puzzle_pct=1.56` with `legal_pct=100.0`.
+- Did not advance to `core_claim` yet because the supervised baseline artifact was written after replay warmup and was not a pure supervised comparison.
+- Moved `supervised_predictions.csv` generation before the replay warmup so the next run can honestly compare pure supervised pretraining against the full replay/PPO method.
+
 ## Stop Justification
-- Not stopped. Current work remains below `core_claim` because `puzzle_pct` is still zero; the next submitted run targets sparse positive-reward discovery with concentrated high-quality replay warmup plus PPO.
+- Not stopped. Current work has positive RL qualified-puzzle output, but the next submitted run is needed to score it against a clean pure-supervised baseline before claiming `core_claim`.

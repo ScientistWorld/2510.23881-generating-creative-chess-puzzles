@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run replay-warmup attempt: use paper-correct Lichess puzzle boards, strongly oversample qualified replay seeds, warm up on them, then run PPO-style engine-reward training and final ranking."
+notes: "Rerun replay-warmup with clean baseline separation: write pure supervised samples before replay warmup, then train the full replay/PPO method and rescore."

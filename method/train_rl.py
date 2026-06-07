@@ -370,6 +370,13 @@ def main() -> None:
             step += 1
             if step >= args.pretrain_steps:
                 break
+    print("[method] writing pure supervised samples", flush=True)
+    supervised_seq = sample_sequences(
+        model, args.samples, args.max_len, temperature=args.supervised_temperature, device=device, constrained=True
+    )
+    supervised_fens = [decode(row.tolist()) for row in supervised_seq.cpu()]
+    write_predictions(out_dir / "supervised_predictions.csv", supervised_fens)
+
     if quality_fens and args.quality_finetune_steps > 0:
         print(f"[method] high-quality replay warmup steps: {args.quality_finetune_steps}", flush=True)
         quality_encoded = torch.tensor([encode(fen, args.max_len) for fen in quality_fens], dtype=torch.long)
@@ -392,13 +399,6 @@ def main() -> None:
                 quality_step += 1
                 if quality_step >= args.quality_finetune_steps:
                     break
-    print("[method] writing supervised samples", flush=True)
-
-    supervised_seq = sample_sequences(
-        model, args.samples, args.max_len, temperature=args.supervised_temperature, device=device, constrained=True
-    )
-    supervised_fens = [decode(row.tolist()) for row in supervised_seq.cpu()]
-    write_predictions(out_dir / "supervised_predictions.csv", supervised_fens)
 
     reference = CausalTransformer(
         VOCAB_SIZE,
