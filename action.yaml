@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Audit restored core_claim. Run current reproduction plus an independent seed-13 method to test whether the core claim holds on an additional setting for core_claim_plus."
+notes: "Canonical core_claim scores are valid. Run a CPU continuation that reranks the completed seed-13 checkpoint with a wider final candidate pool and writes auxiliary scores outside scoring/scores.json."
