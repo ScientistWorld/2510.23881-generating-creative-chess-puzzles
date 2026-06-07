@@ -2,28 +2,6 @@
   "experiments": {
     "scaled_puzzle_generation": {
       "results": {
-        "method_seed13": {
-          "board_distance_seed": 28.3125,
-          "board_distance_self": 7.28125,
-          "counter_intuitive_pct": 6.25,
-          "legal_pct": 100.0,
-          "mean_counter_reward": 0.019791666666666652,
-          "puzzle_pct": 3.125,
-          "sample_count": 32,
-          "sample_volume_pct": 100.0,
-          "unique_pct": 59.375
-        },
-        "method_seed13_wide": {
-          "board_distance_seed": 27.21212121212121,
-          "board_distance_self": 7.818181818181818,
-          "counter_intuitive_pct": 9.090909090909092,
-          "legal_pct": 100.0,
-          "mean_counter_reward": 0.03501683501683502,
-          "puzzle_pct": 3.0303030303030303,
-          "sample_count": 33,
-          "sample_volume_pct": 100.0,
-          "unique_pct": 69.6969696969697
-        },
         "random_legal_baseline": {
           "board_distance_seed": 23.892857142857142,
           "board_distance_self": 20.285714285714285,

@@ -20,20 +20,6 @@
       "slice": "train",
       "slice_sample_count": 39,
       "source_sample_count": 64
-    },
-    {
-      "method_name": "method_seed13",
-      "predictions": "outputs/method_seed13/predictions.csv",
-      "slice": "train",
-      "slice_sample_count": 32,
-      "source_sample_count": 64
-    },
-    {
-      "method_name": "method_seed13_wide",
-      "predictions": "outputs/method_seed13_wide/predictions.csv",
-      "slice": "train",
-      "slice_sample_count": 33,
-      "source_sample_count": 64
     }
   ],
   "experiment": "scaled_puzzle_generation",

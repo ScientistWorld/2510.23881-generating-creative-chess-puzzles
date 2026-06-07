@@ -83,12 +83,7 @@ def canonical_prediction_artifacts(outputs_dir: Path) -> list[tuple[str, Path]]:
 
 
 def discover_prediction_artifacts(outputs_dir: Path) -> list[tuple[str, Path]]:
-    artifacts = canonical_prediction_artifacts(outputs_dir)
-    claimed_paths = {path.resolve() for _, path in artifacts}
-    for path in sorted(outputs_dir.glob("*/predictions.csv")):
-        if path.is_file() and path.resolve() not in claimed_paths:
-            artifacts.append((path.parent.name, path))
-    return artifacts
+    return canonical_prediction_artifacts(outputs_dir)
 
 
 def find_prediction_path(method_name: str, outputs_dir: Path) -> Path:
