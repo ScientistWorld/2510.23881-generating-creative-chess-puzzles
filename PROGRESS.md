@@ -6,6 +6,8 @@ Audited the inherited workspace and found only template scaffolding. Added a sca
 
 Continuation audit on 2026-06-06 found that the implementation is a recognizable scaled version of the paper's method rather than a surrogate, and `eval/` does not import from `method/`. The audit also found an important scoring bug: the critical-depth reward counted positions as counter-intuitive even when the shallowest Stockfish search already found the final move, which inflated the random baseline's counter-intuitive rate. This is now fixed by making depth-1 agreement produce zero critical-depth reward.
 
+Continuation audit on 2026-06-07 restored the milestone to `core_claim_plus` after the reset. The audit found the method and evaluator intact: the code implements the paper's autoregressive transformer, Lichess puzzle-board preprocessing, sparse engine-based outcome reward, critic-free PPO-style update, KL anchoring, replay/diversity filtering, piece-count realism constraint, and final Stockfish-ranked candidate selection. `python validate.py --compare`, Python compilation, and shell syntax checks pass. The only local issue observed was that the login-node Python lacks `python-chess`; the packaged container setup already installs `python-chess`, `torch`, `zstandard`, and Stockfish, and previous jobs ran successfully in that environment.
+
 ## Results
 
 Job `a30fe6cf-cb1` built the container, installed dependencies, and generated baseline predictions, but failed inside `eval/chess_metrics.py` before method training because `score_to_win_chance` handled the wrong python-chess score type.
@@ -41,6 +43,8 @@ Continuation job `614a50ab-785` completed the seed-13 wider final-selection retr
 ## Remaining
 
 The reusable environment is complete at `core_claim_plus`. Higher milestones would broaden the reproduced surface: larger sample counts, more Lichess puzzle themes, deeper Stockfish searches, more random seeds at the same final-selection budget, and additional comparisons from the paper's tables.
+
+The 2026-06-07 continuation audit did not identify a concrete defect requiring code changes. Pushing beyond `core_claim_plus` would require new secondary experiments, such as aesthetic theme detectors or diversity-filter ablations, rather than a small repair to the current benchmark.
 
 ## Issues
 

@@ -18,5 +18,11 @@
 - Auxiliary scores in `scoring/auxiliary_seed13_wide_scores.json`: supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=3.125`, supporting the core claim on an additional setting.
 - Validated the final workspace with `python validate.py --compare`, Python compilation, and shell syntax checks.
 
+### [2026-06-07 00:00] - core_claim_plus
+- Continuation audit restored the milestone after reset to `core_claim`.
+- Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
+- Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`. Further work would scale sample counts, engine depth, seeds, and model size toward the paper's full one-million-sample experiments, but the reusable environment already demonstrates the paper's main method and claim at scaled compute.
