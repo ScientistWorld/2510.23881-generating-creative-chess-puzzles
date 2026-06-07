@@ -95,10 +95,20 @@ def train_manifest_paths(path: Path) -> dict[str, Path]:
     }
 
 
+def canonical_prediction_artifacts(outputs_dir: Path) -> dict[str, Path]:
+    candidates = [
+        ("random_legal_baseline", outputs_dir / "random_legal_baseline" / "predictions.csv"),
+        ("supervised_transformer", outputs_dir / "method" / "supervised_predictions.csv"),
+        ("rl_transformer_scaled", outputs_dir / "method" / "predictions.csv"),
+    ]
+    return {method_name: path for method_name, path in candidates if path.is_file()}
+
+
 def discover_prediction_artifacts(outputs_dir: Path) -> dict[str, Path]:
-    artifacts = {}
+    artifacts = canonical_prediction_artifacts(outputs_dir)
+    claimed_paths = {path.resolve() for path in artifacts.values()}
     for path in sorted(outputs_dir.glob("*/predictions.csv")):
-        if path.is_file():
+        if path.is_file() and path.resolve() not in claimed_paths:
             artifacts[path.parent.name] = path
     return artifacts
 

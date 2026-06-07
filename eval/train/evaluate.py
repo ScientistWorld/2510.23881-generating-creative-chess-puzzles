@@ -73,10 +73,20 @@ def summarize(fens: list[str], reference_fens: list[str], max_depth: int) -> dic
     }
 
 
+def canonical_prediction_artifacts(outputs_dir: Path) -> list[tuple[str, Path]]:
+    candidates = [
+        ("random_legal_baseline", outputs_dir / "random_legal_baseline" / "predictions.csv"),
+        ("supervised_transformer", outputs_dir / "method" / "supervised_predictions.csv"),
+        ("rl_transformer_scaled", outputs_dir / "method" / "predictions.csv"),
+    ]
+    return [(method_name, path) for method_name, path in candidates if path.is_file()]
+
+
 def discover_prediction_artifacts(outputs_dir: Path) -> list[tuple[str, Path]]:
-    artifacts = []
+    artifacts = canonical_prediction_artifacts(outputs_dir)
+    claimed_paths = {path.resolve() for _, path in artifacts}
     for path in sorted(outputs_dir.glob("*/predictions.csv")):
-        if path.is_file():
+        if path.is_file() and path.resolve() not in claimed_paths:
             artifacts.append((path.parent.name, path))
     return artifacts
 
