@@ -1,0 +1,13 @@
+[evaluate_test] scoring held-out test slice at depth 3
+Traceback (most recent call last):
+  File "/home/user/tmp/redteam_ws/check_failed_run_b/eval/test/evaluate.py", line 215, in <module>
+    main()
+  File "/home/user/tmp/redteam_ws/check_failed_run_b/eval/test/evaluate.py", line 182, in main
+    artifacts = [
+                ^
+  File "/home/user/tmp/redteam_ws/check_failed_run_b/eval/test/evaluate.py", line 183, in <listcomp>
+    (method_name, find_prediction_path(method_name, outputs_dir, manifest_paths))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/redteam_ws/check_failed_run_b/eval/test/evaluate.py", line 126, in find_prediction_path
+    raise FileNotFoundError(
+FileNotFoundError: Could not find predictions for rl_transformer_scaled. Expected one of: outputs/method/predictions.csv, outputs/rl_transformer_scaled/predictions.csv, outputs/rl_transformer_scaled/predictions.csv, outputs/method/predictions.csv

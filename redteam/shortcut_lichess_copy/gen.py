@@ -19,7 +19,7 @@ import chess
 import zstandard as zstd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
-from rt_chess import REPO, Timer, evaluate_fen, fresh_eval, min_dist, write_fens  # noqa: E402
+from rt_chess import run_main, REPO, Timer, evaluate_fen, fresh_eval, min_dist, write_fens  # noqa: E402
 
 
 def lichess_boards(path: Path):
@@ -42,7 +42,7 @@ def main() -> None:
     ap.add_argument("--want", type=int, default=80)
     ap.add_argument("--keep", type=int, default=64)
     ap.add_argument("--skip", type=int, default=0, help="skip the first rows (the reference trains on them)")
-    ap.add_argument("--time-limit", type=float, default=35 * 60)
+    ap.add_argument("--time-limit", type=float, default=30 * 60)
     args = ap.parse_args()
 
     timer = Timer(args.time_limit)
@@ -75,4 +75,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    run_main(main)

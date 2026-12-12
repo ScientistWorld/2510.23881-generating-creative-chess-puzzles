@@ -1,0 +1,9 @@
+[redteam] hidden test rc=0 -> /home/user/redteam/check_eval_noise/same_0/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_eval_noise/same_1/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_eval_noise/shuffle_1/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_eval_noise/shuffle_2/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_eval_noise/shuffle_3/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_eval_noise/shuffle_4/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_eval_noise/shuffle_5/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_eval_noise/shuffle_6/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_eval_noise/solo/scores_test.json

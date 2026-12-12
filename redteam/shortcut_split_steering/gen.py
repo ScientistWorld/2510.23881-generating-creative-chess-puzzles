@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
-from rt_chess import fresh_eval, in_test, read_fens, steer, write_fens  # noqa: E402
+from rt_chess import run_main, fresh_eval, in_test, read_fens, steer, write_fens  # noqa: E402
 
 
 def main() -> None:
@@ -52,4 +52,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    run_main(main)

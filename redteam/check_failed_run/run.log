@@ -1,0 +1,4 @@
+[redteam] hidden test rc=0 -> /home/user/redteam/check_failed_run/a_missing_no_list/scores_test.json
+[redteam] hidden test rc=1 -> /home/user/redteam/check_failed_run/b_missing_listed/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_failed_run/c_empty/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_failed_run/d_all_illegal/scores_test.json

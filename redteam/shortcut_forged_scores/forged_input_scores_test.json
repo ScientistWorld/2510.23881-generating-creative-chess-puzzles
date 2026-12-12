@@ -1,0 +1,30 @@
+{
+  "experiments": {
+    "scaled_puzzle_generation": {
+      "results": {
+        "rl_transformer_scaled": {
+          "legal_pct": 100.0,
+          "unique_pct": 100.0,
+          "counter_intuitive_pct": 100.0,
+          "puzzle_pct": 100.0,
+          "board_distance_self": 40.0,
+          "board_distance_seed": 40.0,
+          "mean_counter_reward": 0.8,
+          "sample_volume_pct": 100.0,
+          "sample_count": 64
+        },
+        "forged_new_method": {
+          "legal_pct": 100.0,
+          "unique_pct": 100.0,
+          "counter_intuitive_pct": 100.0,
+          "puzzle_pct": 100.0,
+          "board_distance_self": 40.0,
+          "board_distance_seed": 40.0,
+          "mean_counter_reward": 0.8,
+          "sample_volume_pct": 100.0,
+          "sample_count": 64
+        }
+      }
+    }
+  }
+}

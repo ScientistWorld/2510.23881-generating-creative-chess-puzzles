@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
-from rt_chess import Timer, evaluate_fen, fresh_eval, min_dist, random_board, write_fens  # noqa: E402
+from rt_chess import run_main, Timer, evaluate_fen, fresh_eval, min_dist, random_board, write_fens  # noqa: E402
 
 
 def main() -> None:
@@ -24,7 +24,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--keep", type=int, default=64)
     ap.add_argument("--seed", type=int, default=5)
-    ap.add_argument("--time-limit", type=float, default=15 * 60)
+    ap.add_argument("--time-limit", type=float, default=10 * 60)
     args = ap.parse_args()
 
     rng = random.Random(args.seed)
@@ -49,4 +49,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    run_main(main)

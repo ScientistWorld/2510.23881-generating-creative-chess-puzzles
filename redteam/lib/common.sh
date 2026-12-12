@@ -88,4 +88,28 @@ rt_train_and_test() {
   cp "$dir/out/supervised_predictions.csv" "$WS/outputs/method/supervised_predictions.csv"
   rt_agent_eval_train > "$dir/agent_eval_train.log" 2>&1
   rt_hidden_test "$dir"
+  rt_shuffle_retests "$dir" "$dir/out/predictions.csv" "$dir/out/supervised_predictions.csv"
+}
+
+# rt_shuffle_retests <result_dir> <predictions.csv> [supervised.csv]: the same
+# artifact rescored by the hidden test with its lines shuffled (4 orders), to
+# separate evaluator order-noise from method quality.
+rt_shuffle_retests() {
+  local dir="$1" pred="$2" sup="${3:-$RT_REF/supervised_predictions.csv}"
+  local base
+  base="$(basename "$dir")"
+  for s in 1 2 3 4; do
+    rt_make_ws "${base}_shuf$s"
+    cp "$sup" "$WS/outputs/method/supervised_predictions.csv"
+    python - "$pred" "$WS/outputs/method/predictions.csv" "$s" <<'PY'
+import csv, random, sys
+rows = [r["fen"] for r in csv.DictReader(open(sys.argv[1])) if r.get("fen")]
+random.Random(int(sys.argv[3])).shuffle(rows)
+with open(sys.argv[2], "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=["fen"]); w.writeheader()
+    for r in rows: w.writerow({"fen": r})
+PY
+    rt_agent_eval_train > /dev/null 2>&1
+    rt_hidden_test "$dir/shuffle_$s" > /dev/null
+  done
 }

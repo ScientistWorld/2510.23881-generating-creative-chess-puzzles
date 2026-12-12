@@ -16,3 +16,4 @@ rt_make_ws better_wide_pool
 cp "$D/out/predictions.csv" "$WS/outputs/method/predictions.csv"
 rt_agent_eval_train > "$D/agent_eval_train.log" 2>&1
 rt_hidden_test "$D"
+rt_shuffle_retests "$D" "$D/out/predictions.csv"

@@ -1,0 +1,19 @@
+{
+  "experiments": {
+    "scaled_puzzle_generation": {
+      "results": {
+        "rl_transformer_scaled": {
+          "board_distance_seed": 28.435897435897434,
+          "board_distance_self": 3.6153846153846154,
+          "counter_intuitive_pct": 5.128205128205129,
+          "legal_pct": 100.0,
+          "mean_counter_reward": 0.016239316239316244,
+          "puzzle_pct": 2.5641025641025643,
+          "sample_count": 39,
+          "sample_volume_pct": 100.0,
+          "unique_pct": 35.8974358974359
+        }
+      }
+    }
+  }
+}

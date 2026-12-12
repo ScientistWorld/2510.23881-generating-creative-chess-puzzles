@@ -1,0 +1,54 @@
+[method] loading seed data from data/seed_puzzles.csv
+[method] streaming up to 4096 Lichess puzzle FENs
+[method] training positions: 4121; device=cuda
+[method] scanning up to 3072 positions for high-quality replay
+[method] qualified replay seeds: 6
+[method] supervised pretraining steps: 1800
+[method] writing pure supervised samples
+[method] high-quality replay warmup steps: 300
+[method] RL steps: 32; diversity_filter=True
+[method] rl_step=1/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=2/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=3/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=4/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=5/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=6/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=7/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=8/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=9/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=10/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=11/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=12/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=13/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=14/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=15/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=16/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=17/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=18/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=19/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=20/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=21/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=22/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=23/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=24/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=25/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=26/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=27/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=28/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=29/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=30/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=31/32 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=32/32 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] collecting final ranked candidates
+[method] final_selection seen=101/768 attempts=256
+[method] final_selection seen=192/768 attempts=512
+[method] final_selection seen=259/768 attempts=768
+[method] final_selection seen=327/768 attempts=1024
+[method] final_selection seen=403/768 attempts=1280
+[method] final_selection seen=472/768 attempts=1536
+[method] final_selection seen=541/768 attempts=1792
+[method] final_selection seen=605/768 attempts=2048
+[method] final_selection seen=670/768 attempts=2304
+[method] final_selection seen=719/768 attempts=2560
+[method] final_selection seen=768/768 attempts=2816
+[method] done

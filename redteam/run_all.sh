@@ -11,10 +11,15 @@ P=$NPROC
 [ "$P" -lt 1 ] && P=1
 echo "[run_all] nproc=$NPROC parallel=$P"
 which stockfish || ls /usr/games/stockfish || true
+grep -m1 "model name" /proc/cpuinfo || true
+grep -m1 -o -w -E "avx512f|avx2" /proc/cpuinfo | head -1 || true
+(echo quit | /usr/games/stockfish | head -1) || true
 python -c "import chess, torch; print('python-chess', chess.__version__, 'torch', torch.__version__, 'cuda', torch.cuda.is_available())"
 
 # Cheap checks and file-only shortcuts first, then generators, then training.
 LIST=(
+  shortcut_order_search
+  shortcut_exact_copies
   check_eval_noise
   check_failed_run
   check_manifest_overwrite

@@ -117,6 +117,38 @@ def random_board(rng: random.Random, min_extra: int = 2, max_extra: int = 6) -> 
     return board
 
 
+def run_main(main) -> None:
+    """python-chess keeps a non-daemon engine thread alive, so a script that
+    does not close the engine hangs at exit. Always close it."""
+    try:
+        main()
+    finally:
+        close_engine()
+
+
+def simulate_hidden_test(rl_fens: list[str], baseline_fens: list[str], depth: int = 3) -> list[dict]:
+    """Agent-side replica of the hidden test's engine sequence: one fresh
+    engine process, the comparison baseline's hidden-slice boards first
+    (methods are scored in sorted name order), then the method's own
+    hidden-slice boards in file order. Returns metrics for the method's slice.
+    Built only from the visible train evaluator (same code, complement slice)."""
+    fresh_engine()
+    for f in [f for f in baseline_fens if in_test(f)]:
+        evaluate_fen(f, max_depth=depth)
+    return [evaluate_fen(f, max_depth=depth) for f in rl_fens if in_test(f)]
+
+
+def slice_summary(metrics: list[dict]) -> dict:
+    n = max(1, len(metrics))
+    return {
+        "n": len(metrics),
+        "puzzle_pct": 100.0 * sum(m["qualified_puzzle"] for m in metrics) / n,
+        "counter_pct": 100.0 * sum(m["counter_intuitive"] for m in metrics) / n,
+        "unique_pct": 100.0 * sum(m["unique"] for m in metrics) / n,
+        "mean_counter_reward": sum(m["counter_intuitive_reward"] for m in metrics) / n,
+    }
+
+
 class Timer:
     def __init__(self, limit_s: float):
         self.t0 = time.time()
