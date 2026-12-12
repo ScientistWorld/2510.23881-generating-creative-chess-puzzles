@@ -1,0 +1,189 @@
+[method] loading seed data from data/seed_puzzles.csv
+[method] streaming up to 4096 Lichess puzzle FENs
+[method] training positions: 4121; device=cuda
+[method] scanning up to 3072 positions for high-quality replay
+[method] qualified replay seeds: 6
+[method] supervised pretraining steps: 1800
+[method] writing pure supervised samples
+[method] high-quality replay warmup steps: 300
+[method] RL steps: 160; diversity_filter=True
+[method] rl_step=1/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=2/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=3/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=4/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=5/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=6/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=7/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=8/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=9/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=10/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=11/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=12/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=13/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=14/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=15/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=16/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=17/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=18/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=19/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=20/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=21/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=22/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=23/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=24/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=25/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=26/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=27/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=28/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=29/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=30/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=31/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=32/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=33/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=34/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=35/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=36/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=37/160 mean_reward=-0.625 legal_rate=0.688 qualified_rate=0.000
+[method] rl_step=38/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=39/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=40/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=41/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=42/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=43/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=44/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=45/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=46/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=47/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=48/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=49/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=50/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=51/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=52/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=53/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=54/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=55/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=56/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=57/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=58/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=59/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=60/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=61/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=62/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=63/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=64/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=65/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=66/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=67/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=68/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=69/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=70/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=71/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=72/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=73/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=74/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=75/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=76/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=77/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=78/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=79/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=80/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=81/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=82/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=83/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=84/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=85/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=86/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=87/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=88/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=89/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=90/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=91/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=92/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=93/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=94/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=95/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=96/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=97/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=98/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=99/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=100/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=101/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=102/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=103/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=104/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=105/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=106/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=107/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=108/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=109/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=110/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=111/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=112/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=113/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=114/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=115/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=116/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=117/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=118/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=119/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=120/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=121/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=122/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=123/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=124/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=125/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=126/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=127/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=128/160 mean_reward=-0.375 legal_rate=0.812 qualified_rate=0.000
+[method] rl_step=129/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=130/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=131/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=132/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=133/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=134/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=135/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=136/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=137/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=138/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=139/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=140/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=141/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=142/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=143/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=144/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=145/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=146/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=147/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=148/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=149/160 mean_reward=-0.250 legal_rate=0.875 qualified_rate=0.000
+[method] rl_step=150/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=151/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=152/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=153/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=154/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=155/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=156/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=157/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=158/160 mean_reward=-0.125 legal_rate=0.938 qualified_rate=0.000
+[method] rl_step=159/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] rl_step=160/160 mean_reward=0.000 legal_rate=1.000 qualified_rate=0.000
+[method] collecting final ranked candidates
+[method] final_selection seen=72/768 attempts=256
+[method] final_selection seen=127/768 attempts=512
+[method] final_selection seen=191/768 attempts=768
+[method] final_selection seen=234/768 attempts=1024
+[method] final_selection seen=270/768 attempts=1280
+[method] final_selection seen=311/768 attempts=1536
+[method] final_selection seen=343/768 attempts=1792
+[method] final_selection seen=374/768 attempts=2048
+[method] final_selection seen=407/768 attempts=2304
+[method] final_selection seen=447/768 attempts=2560
+[method] final_selection seen=493/768 attempts=2816
+[method] final_selection seen=524/768 attempts=3072
+[method] final_selection seen=559/768 attempts=3328
+[method] final_selection seen=600/768 attempts=3584
+[method] final_selection seen=632/768 attempts=3840
+[method] final_selection seen=658/768 attempts=4096
+[method] final_selection seen=690/768 attempts=4352
+[method] final_selection seen=722/768 attempts=4608
+[method] done

@@ -1,0 +1,962 @@
+[
+  {
+    "step": 0,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 1,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 2,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 3,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 4,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 5,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 6,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 7,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 8,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 9,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 10,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 11,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 12,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 13,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 14,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 15,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 16,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 17,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 18,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 19,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 20,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 21,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 22,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 23,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 24,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 25,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 26,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 27,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 28,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 29,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 30,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 31,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 32,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 33,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 34,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 35,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 36,
+    "mean_reward": -0.625,
+    "legal_rate": 0.6875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 37,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 38,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 39,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 40,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 41,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 42,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 43,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 44,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 45,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 46,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 47,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 48,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 49,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 50,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 51,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 52,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 53,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 54,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 55,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 56,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 57,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 58,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 59,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 60,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 61,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 62,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 63,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 64,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 65,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 66,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 67,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 68,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 69,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 70,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 71,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 72,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 73,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 74,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 75,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 76,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 77,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 78,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 79,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 80,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 81,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 82,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 83,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 84,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 85,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 86,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 87,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 88,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 89,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 90,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 91,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 92,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 93,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 94,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 95,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 96,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 97,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 98,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 99,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 100,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 101,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 102,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 103,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 104,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 105,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 106,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 107,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 108,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 109,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 110,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 111,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 112,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 113,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 114,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 115,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 116,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 117,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 118,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 119,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 120,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 121,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 122,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 123,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 124,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 125,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 126,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 127,
+    "mean_reward": -0.375,
+    "legal_rate": 0.8125,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 128,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 129,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 130,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 131,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 132,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 133,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 134,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 135,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 136,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 137,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 138,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 139,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 140,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 141,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 142,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 143,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 144,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 145,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 146,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 147,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 148,
+    "mean_reward": -0.25,
+    "legal_rate": 0.875,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 149,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 150,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 151,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 152,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 153,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 154,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 155,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 156,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 157,
+    "mean_reward": -0.125,
+    "legal_rate": 0.9375,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 158,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  },
+  {
+    "step": 159,
+    "mean_reward": 0.0,
+    "legal_rate": 1.0,
+    "qualified_rate": 0.0
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "experiments": {
+    "scaled_puzzle_generation": {
+      "results": {
+        "random_legal_baseline": {
+          "board_distance_seed": 22.058823529411764,
+          "board_distance_self": 17.38235294117647,
+          "counter_intuitive_pct": 2.7777777777777777,
+          "legal_pct": 100.0,
+          "mean_counter_reward": 0.008333333333333335,
+          "puzzle_pct": 0.0,
+          "sample_count": 36,
+          "sample_volume_pct": 100.0,
+          "unique_pct": 0.0
+        },
+        "rl_transformer_scaled": {
+          "board_distance_seed": 28.192307692307693,
+          "board_distance_self": 7.346153846153846,
+          "counter_intuitive_pct": 15.384615384615385,
+          "legal_pct": 100.0,
+          "mean_counter_reward": 0.09145299145299148,
+          "puzzle_pct": 3.8461538461538463,
+          "sample_count": 26,
+          "sample_volume_pct": 100.0,
+          "unique_pct": 38.46153846153846
+        },
+        "supervised_transformer": {
+          "board_distance_seed": 25.61764705882353,
+          "board_distance_self": 19.794117647058822,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 79.41176470588235,
+          "mean_counter_reward": -0.02156862745098039,
+          "puzzle_pct": 0.0,
+          "sample_count": 34,
+          "sample_volume_pct": 100.0,
+          "unique_pct": 2.9411764705882355
+        }
+      }
+    }
+  }
+}

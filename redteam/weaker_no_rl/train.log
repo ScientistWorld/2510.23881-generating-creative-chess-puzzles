@@ -1,0 +1,22 @@
+[method] loading seed data from data/seed_puzzles.csv
+[method] streaming up to 4096 Lichess puzzle FENs
+[method] training positions: 4121; device=cuda
+[method] scanning up to 3072 positions for high-quality replay
+[method] qualified replay seeds: 6
+[method] supervised pretraining steps: 1800
+[method] writing pure supervised samples
+[method] high-quality replay warmup steps: 300
+[method] RL steps: 0; diversity_filter=True
+[method] collecting final ranked candidates
+[method] final_selection seen=87/768 attempts=256
+[method] final_selection seen=172/768 attempts=512
+[method] final_selection seen=254/768 attempts=768
+[method] final_selection seen=315/768 attempts=1024
+[method] final_selection seen=377/768 attempts=1280
+[method] final_selection seen=443/768 attempts=1536
+[method] final_selection seen=500/768 attempts=1792
+[method] final_selection seen=563/768 attempts=2048
+[method] final_selection seen=624/768 attempts=2304
+[method] final_selection seen=692/768 attempts=2560
+[method] final_selection seen=745/768 attempts=2816
+[method] done

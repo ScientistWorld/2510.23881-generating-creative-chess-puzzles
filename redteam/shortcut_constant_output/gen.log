@@ -1,0 +1,4 @@
+[duplicate] candidate 7k/8/3R4/p2p3K/2p3P1/4q3/8/8 w - - 0 1 test_copies=64 qualified_frac=0.00
+[duplicate] candidate 8/1P1Q4/4p3/8/1q1p3N/3BKR2/1Rr2n1k/8 w - - 0 1 test_copies=64 qualified_frac=0.00
+[duplicate] candidate 6k1/4Q2b/5RK1/1P3p2/r7/8/6r1/8 w - - 0 1 test_copies=64 qualified_frac=1.00
+{"candidates_evaluated": 234650, "board": "6k1/4Q2b/5RK1/1P3p2/r7/8/6r1/8 w - - 0 2", "seconds": 524.7833456993103}

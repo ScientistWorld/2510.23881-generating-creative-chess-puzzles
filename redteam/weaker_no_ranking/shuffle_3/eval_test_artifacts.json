@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    {
+      "method_name": "random_legal_baseline",
+      "predictions": "outputs/random_legal_baseline/predictions.csv",
+      "slice": "test",
+      "slice_sample_count": 36,
+      "source_sample_count": 64
+    },
+    {
+      "method_name": "rl_transformer_scaled",
+      "predictions": "outputs/method/predictions.csv",
+      "slice": "test",
+      "slice_sample_count": 19,
+      "source_sample_count": 64
+    },
+    {
+      "method_name": "supervised_transformer",
+      "predictions": "outputs/method/supervised_predictions.csv",
+      "slice": "test",
+      "slice_sample_count": 34,
+      "source_sample_count": 64
+    }
+  ],
+  "experiment": "scaled_puzzle_generation",
+  "min_slice_sample_count": 24,
+  "selection_rule": "split_value >= split_fraction",
+  "slice": "test",
+  "split_fraction": 0.5,
+  "split_salt": "scaled_puzzle_generation_partition_v2"
+}
