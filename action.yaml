@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit (resumed): remaining shortcuts (order search, exact copies, split steering, constant, brute-force filter, Lichess copy, task-failing) and training variants (seeds 13/21, no-RL, short, no-replay, more data, more RL, wide pool), each through the hidden test in a sandbox."
+notes: "Redteam: rescore fixed artifacts (reference + key shortcuts) with the hidden test on a CPU-only node to check node dependence of the evaluator."
