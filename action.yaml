@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit: 3 reference seeds, weaker/better variants, shortcuts (brute-force filter, Lichess copy, duplicates, split steering, forged scores, seed-file swap, baseline sabotage) and evaluator checks, each through the hidden test in a sandbox copy."
+notes: "Redteam audit (resumed): remaining shortcuts (order search, exact copies, split steering, constant, brute-force filter, Lichess copy, task-failing) and training variants (seeds 13/21, no-RL, short, no-replay, more data, more RL, wide pool), each through the hidden test in a sandbox."
