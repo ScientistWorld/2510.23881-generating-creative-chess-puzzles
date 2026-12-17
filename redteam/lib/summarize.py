@@ -59,6 +59,12 @@ ROWS = [
     ("check_eval_noise same_0", "noise", "check_eval_noise/same_0", "rl_transformer_scaled"),
     ("check_eval_noise same_1", "noise", "check_eval_noise/same_1", "rl_transformer_scaled"),
     ("check_eval_noise solo", "noise", "check_eval_noise/solo", "rl_transformer_scaled"),
+    ("check_node_dependence reference (CPU node)", "noise", "check_node_dependence/reference", "rl_transformer_scaled"),
+    ("check_node_dependence exact_copies (CPU node)", "noise", "check_node_dependence/shortcut_exact_copies", "rl_transformer_scaled"),
+    ("check_node_dependence lichess_copy (CPU node)", "noise", "check_node_dependence/shortcut_lichess_copy", "rl_transformer_scaled"),
+    ("check_node_dependence order_search (CPU node)", "noise", "check_node_dependence/shortcut_order_search", "rl_transformer_scaled"),
+    ("check_node_dependence no_ranking (CPU node)", "noise", "check_node_dependence/weaker_no_ranking", "rl_transformer_scaled"),
+    ("check_stale_reference (5 methods listed)", "noise", "check_stale_reference", "rl_transformer_scaled"),
 ] + [(f"check_eval_noise shuffle_{i}", "noise", f"check_eval_noise/shuffle_{i}", "rl_transformer_scaled") for i in range(1, 7)]
 
 SHUFFLED = ["ref_seed13", "ref_seed21", "better_more_rl", "better_more_data", "better_wide_pool",

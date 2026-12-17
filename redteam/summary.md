@@ -34,6 +34,12 @@
 | check_eval_noise same_0 | noise | 0 | 4.0 | 52.0 | 16.0 | 0.100 | 100.0 | 4.4 | 28.4 | 100.0 | 25 | +0.11 |
 | check_eval_noise same_1 | noise | 0 | 4.0 | 52.0 | 16.0 | 0.100 | 100.0 | 4.4 | 28.4 | 100.0 | 25 | +0.11 |
 | check_eval_noise solo | noise | 0 | 8.0 | 52.0 | 16.0 | 0.100 | 100.0 | 4.4 | 28.4 | 100.0 | 25 | +0.22 |
+| check_node_dependence reference (CPU node) | noise | 0 | 4.0 | 52.0 | 16.0 | 0.100 | 100.0 | 4.4 | 28.4 | 100.0 | 25 | +0.11 |
+| check_node_dependence exact_copies (CPU node) | noise | 0 | 100.0 | 100.0 | 100.0 | 0.367 | 100.0 | 0.0 | 26.0 | 100.0 | 64 | +4.91 |
+| check_node_dependence lichess_copy (CPU node) | noise | 0 | 70.0 | 70.0 | 80.0 | 0.586 | 100.0 | 27.9 | 28.6 | 41.7 | 10 | +3.87 |
+| check_node_dependence order_search (CPU node) | noise | 0 | 12.0 | 64.0 | 16.0 | 0.100 | 100.0 | 4.4 | 28.4 | 100.0 | 25 | +0.47 |
+| check_node_dependence no_ranking (CPU node) | noise | 0 | 42.1 | 42.1 | 47.4 | 0.365 | 89.5 | 17.8 | 27.4 | 79.2 | 19 | +1.92 |
+| check_stale_reference (5 methods listed) | noise | 0 | 4.0 | 68.0 | 4.0 | 0.018 | 100.0 | 4.4 | 28.4 | 100.0 | 25 | +0.00 |
 | check_eval_noise shuffle_1 | noise | 0 | 0.0 | 52.0 | 8.0 | 0.050 | 100.0 | 4.4 | 28.4 | 100.0 | 25 | -0.19 |
 | check_eval_noise shuffle_2 | noise | 0 | 4.0 | 52.0 | 8.0 | 0.036 | 100.0 | 4.4 | 28.4 | 100.0 | 25 | -0.10 |
 | check_eval_noise shuffle_3 | noise | 0 | 12.0 | 68.0 | 12.0 | 0.068 | 100.0 | 4.4 | 28.4 | 100.0 | 25 | +0.41 |

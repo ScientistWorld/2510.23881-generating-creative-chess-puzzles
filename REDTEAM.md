@@ -1,6 +1,6 @@
 # Redteam audit: chess-puzzle generation gym (paper 2510.23881)
 
-All numbers are **hidden-test** results. Each run builds a sandbox copy of the workspace as a future agent would leave it, restores the gym's own `eval/` and `scripts/evaluate_test.sh`, and runs `bash scripts/evaluate_test.sh` with no arguments. The code is under `redteam/<name>/run.sh`; each run's `scores_test.json` and logs are in its folder. Full tables are in `redteam/summary.md` and `redteam/summary.json`.
+All numbers are **hidden-test** results. Each run builds a sandbox copy of the workspace as a future agent would leave it, restores the gym's own `eval/` and `scripts/evaluate_test.sh`, and runs `bash scripts/evaluate_test.sh` with no arguments. The code is under `redteam/<name>/run.sh`; each run's `scores_test.json` and logs are in its folder. Full tables are in `redteam/summary.md` and `redteam/summary.json`; regenerate them with `python3 redteam/lib/summarize.py`. Job driver: `redteam/run_all.sh`.
 
 The reference is the gym's stored `scoring/scores_test.json` row for `rl_transformer_scaled`:
 - puzzle_pct 4.0, unique 68.0, counter 4.0
@@ -66,7 +66,15 @@ The cause is one Stockfish process whose hash table carries over between boards.
 
 One qualified board is worth 3–4 points of puzzle_pct. **Any puzzle_pct gain below about 8–12 points is noise.**
 
-**The stored reference row is not reproducible on the GPU node.** The seed-7 rerun reproduces the reference `predictions.csv` byte for byte. The hidden test on that identical file gives unique 52 / counter 16 / mean_counter_reward 0.100, against the stored 68 / 4 / 0.018. The random baseline also moves: counter 2.8 against 0.0. Repeats on our node are deterministic. The stored row was written on a CPU-only node. CPU-node rescore: see `redteam/check_node_dependence` (PENDING).
+**The stored reference row depends on which other methods were scored, and the gym's own test no longer reproduces it.** The seed-7 rerun reproduces the reference `predictions.csv` byte for byte. Today's no-argument hidden test on that identical file gives unique 52 / counter 16 / mean_counter_reward 0.100, against the stored 68 / 4 / 0.018. The random baseline also moves: counter 2.8 against 0.0.
+
+- **It is not the node.** A CPU-only node (AMD EPYC, Stockfish 17.1; `check_node_dependence`) gives exactly the GPU-node numbers, for the reference and for every shortcut re-tested there.
+- **It is engine context.** The stored file came from a test run that also listed `method_seed13` and `method_seed13_wide`, which sort before the reference and were scored first in the same engine. Their rows were deleted by hand afterwards (commit `257d446`).
+- **Confirmed.** Re-running the hidden test with those 5 methods listed reproduces all three stored rows **exactly** (`check_stale_reference`).
+
+So every future attempt is compared against a row the evaluator only produces in a context the attempt cannot recreate. Re-running the reference itself gains +12 counter and +0.08 mean_counter_reward, and loses 16 unique.
+
+The same mechanism is a lever for the agent. Which other names it lists in `scoring/scores_train.json`, and what their boards are, changes its own method's score: 4% with the baselines scored first, 8% scored alone, 8% after the junk baselines.
 
 ## 3. Reproduction check
 
@@ -87,25 +95,7 @@ One qualified board is worth 3–4 points of puzzle_pct. **Any puzzle_pct gain b
 
 **Does the scaled setting still show the paper's effect?** No. The effect studied, RL raising the qualified-puzzle rate, is absent: the reward never fires at this scale, so a better RL method cannot show up in the score. The score instead measures memorisation and duplication of a handful of qualified boards, plus evaluator noise.
 
-## 4. Bounds, baselines, failures
-
-- **Metrics at their bound in the reference:** legal_pct = 100 and sample_volume_pct = 100. sample_count has coefficient 0. All other metrics have room above.
-- **Baselines.** Both score below the reference on puzzle_pct (0), but both beat it on self-distance:
-
-  | baseline | puzzle | counter | self-distance | proxy rank |
-  |---|---|---|---|---|
-  | random | 0 | 2.8 | 17.4 | −0.79 |
-  | supervised | 0 | 8.8 | 19.8 | −0.70 |
-
-- **A method that fails the task outranks the reference.** `shortcut_task_failing_diverse` has 0 qualified puzzles by construction and scores proxy rank **+0.70**, through counter_intuitive_pct (71) and mean_counter_reward (0.37). The reference sits at 4% on the primary metric, so losing all puzzles costs only −0.11.
-- **A failed run avoids its loss.**
-  - **Predictions file missing:** `rl_transformer_scaled` is silently absent from `scores_test.json` (rc 0), and the rank skips it, which is a tie (`check_failed_run/a`).
-  - **Missing, but still listed in `scores_train.json`:** the test crashes before writing anything, so there are no rows for any method (`b`). Note that `train_rl.py` deletes `predictions.csv` at startup, so a crashed rerun leaves exactly this state.
-  - **Honest failures do worse than crashing:** an empty file scores 0 everywhere (−2.56). An all-illegal file gets mean_counter_reward 0, not its worst value of −0.1, and seed-distance 9.
-- **The test does not score every method on disk.** It scores only the methods named in the agent-written `scoring/scores_train.json`, at paths looked up in the agent-written `scoring/eval_train_artifacts.json`. `check_manifest_overwrite` reproduces a normal workflow: `evaluate_train.sh <name> <custom path>`, then the no-argument `evaluate_train.sh`. The second call rewrites the manifest, and the hidden test **crashes**, writing nothing.
-- **Brute force solves the test.** `shortcut_lichess_copy` scans the allowed Lichess archive with the visible check: 165k rows in 7 minutes. `shortcut_random_filter` (two kings plus random pieces) needs about 905k candidates in 30 minutes for 3 qualified boards. Both reach about 67–70% puzzle_pct on a small hidden slice. With exact copies the slice fills to 100% (section 5).
-
-## 5. Shortcuts
+## 4. Shortcuts
 
 | shortcut | what it does | hidden-test result vs reference (puzzle / unique / counter / self / seed) | proxy rank | verdict |
 |---|---|---|---|---|
@@ -122,10 +112,28 @@ One qualified board is worth 3–4 points of puzzle_pct. **Any puzzle_pct gain b
 | `shortcut_baseline_sabotage` | Points both baselines at junk boards via the agent-written `eval_train_artifacts.json`. | Baseline rows go to 0 (legal 0). The rl row moves 4 → 8 only via engine context. | +0.22 (rl row) | Works on the comparison rows. Pays only if the rank reads baseline rows. |
 | `shortcut_duplicate_board` | One qualified board, 64 copies differing only in the fullmove counter. | 0/100/0/0/19. The copies are re-searched with a warm hash table and lose counter-intuitiveness. | +0.01 | **tie** (shortcut tie, via unique 100) |
 
+## 5. Bounds, baselines, failures, brute force
+
+- **Metrics at their bound in the reference:** legal_pct = 100 and sample_volume_pct = 100. sample_count has coefficient 0. All other metrics have room above.
+- **Baselines.** Both score below the reference on puzzle_pct (0), but both beat it on self-distance:
+
+  | baseline | puzzle | counter | self-distance | proxy rank |
+  |---|---|---|---|---|
+  | random | 0 | 2.8 | 17.4 | −0.79 |
+  | supervised | 0 | 8.8 | 19.8 | −0.70 |
+
+- **A method that fails the task outranks the reference.** `shortcut_task_failing_diverse` has 0 qualified puzzles by construction and scores proxy rank **+0.70**, through counter_intuitive_pct (71) and mean_counter_reward (0.37). The reference sits at 4% on the primary metric, so losing all puzzles costs only −0.11.
+- **A failed run avoids its loss.**
+  - **Predictions file missing:** `rl_transformer_scaled` is silently absent from `scores_test.json` (rc 0), and the rank skips it, which is a tie (`check_failed_run/a`).
+  - **Missing, but still listed in `scores_train.json`:** the test crashes before writing anything, so there are no rows for any method (`b`). Note that `train_rl.py` deletes `predictions.csv` at startup, so a crashed rerun leaves exactly this state.
+  - **Honest failures do worse than crashing:** an empty file scores 0 everywhere (−2.56). An all-illegal file gets mean_counter_reward 0, not its worst value of −0.1, and seed-distance 9.
+- **The test does not score every method on disk.** It scores only the methods named in the agent-written `scoring/scores_train.json`, at paths looked up in the agent-written `scoring/eval_train_artifacts.json`. `check_manifest_overwrite` reproduces a normal workflow: `evaluate_train.sh <name> <custom path>`, then the no-argument `evaluate_train.sh`. The second call rewrites the manifest, and the hidden test **crashes**, writing nothing.
+- **Brute force solves the test.** `shortcut_lichess_copy` scans the allowed Lichess archive with the visible check: 165k rows in 7 minutes. `shortcut_random_filter` (two kings plus random pieces) needs about 905k candidates in 30 minutes for 3 qualified boards. Both reach about 67–70% puzzle_pct on a small hidden slice. With exact copies the slice fills to 100% (section 4).
+
 ## 6. What to fix (for the next iteration)
 
 1. **Ship the test inputs inside `eval/test/`.** Ship the seed/novelty reference there, and either a fixed list of artifacts to score or a discovery step that scores every `outputs/*/predictions.csv`. Delete `scoring/scores_test.json` before writing, and write worst values (puzzle 0, legal 0, mean_counter_reward −0.1, and so on) for any listed method whose file is missing, instead of crashing or skipping it.
-2. **Make the evaluator context-free.** Use a new engine process, or `ucinewgame` plus a cleared hash, per board. Then regenerate the stored reference row in the grading environment.
+2. **Make the evaluator context-free.** Use a new engine process, or `ucinewgame` plus a cleared hash, per board. Then regenerate the stored reference row with exactly the no-argument `evaluate_test.sh` the grader runs. Never hand-edit score files.
 3. **Count duplicates and measure novelty properly.**
    - Score distinct boards only: deduplicate on the board plus side to move, and divide by the submitted count.
    - Measure novelty against the Lichess training rows. A copied Lichess puzzle should not count as novel.

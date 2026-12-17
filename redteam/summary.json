@@ -922,6 +922,180 @@
       "proxy_rank": 0.22149697826845138
     },
     {
+      "label": "check_node_dependence reference (CPU node)",
+      "kind": "noise",
+      "rel": "check_node_dependence/reference",
+      "key": "rl_transformer_scaled",
+      "rc": "0",
+      "v": {
+        "board_distance_seed": 28.4,
+        "board_distance_self": 4.44,
+        "counter_intuitive_pct": 16.0,
+        "legal_pct": 100.0,
+        "mean_counter_reward": 0.09955555555555556,
+        "puzzle_pct": 4.0,
+        "sample_count": 25,
+        "sample_volume_pct": 100.0,
+        "unique_pct": 52.0
+      },
+      "terms": {
+        "legal_pct": 0.0,
+        "unique_pct": -0.18887199337687247,
+        "counter_intuitive_pct": 0.19921580189767496,
+        "puzzle_pct": 0.0,
+        "board_distance_self": 0.0,
+        "board_distance_seed": 0.0,
+        "mean_counter_reward": 0.1028363804114991,
+        "sample_volume_pct": 0.0
+      },
+      "proxy_rank": 0.1131801889323016
+    },
+    {
+      "label": "check_node_dependence exact_copies (CPU node)",
+      "kind": "noise",
+      "rel": "check_node_dependence/shortcut_exact_copies",
+      "key": "rl_transformer_scaled",
+      "rc": "0",
+      "v": {
+        "board_distance_seed": 26.0,
+        "board_distance_self": 0.0,
+        "counter_intuitive_pct": 100.0,
+        "legal_pct": 100.0,
+        "mean_counter_reward": 0.36666666666666703,
+        "puzzle_pct": 100.0,
+        "sample_count": 64,
+        "sample_volume_pct": 100.0,
+        "unique_pct": 100.0
+      },
+      "terms": {
+        "legal_pct": 0.0,
+        "unique_pct": 0.37774398675374493,
+        "counter_intuitive_pct": 1.5937264151813997,
+        "puzzle_pct": 2.5996029440675947,
+        "board_distance_self": -0.07515576365161568,
+        "board_distance_seed": -0.02425992440935007,
+        "mean_counter_reward": 0.44056678821101297,
+        "sample_volume_pct": 0.0
+      },
+      "proxy_rank": 4.912224446152787
+    },
+    {
+      "label": "check_node_dependence lichess_copy (CPU node)",
+      "kind": "noise",
+      "rel": "check_node_dependence/shortcut_lichess_copy",
+      "key": "rl_transformer_scaled",
+      "rc": "0",
+      "v": {
+        "board_distance_seed": 28.6,
+        "board_distance_self": 27.9,
+        "counter_intuitive_pct": 80.0,
+        "legal_pct": 100.0,
+        "mean_counter_reward": 0.5855555555555556,
+        "puzzle_pct": 70.0,
+        "sample_count": 10,
+        "sample_volume_pct": 41.666666666666664,
+        "unique_pct": 70.0
+      },
+      "terms": {
+        "legal_pct": 0.0,
+        "unique_pct": 0.023608999172109058,
+        "counter_intuitive_pct": 1.2617000786852748,
+        "puzzle_pct": 1.7872270240464714,
+        "board_distance_self": 0.39710680524029357,
+        "board_distance_seed": 0.002021660367445869,
+        "mean_counter_reward": 0.7173258994277519,
+        "sample_volume_pct": -0.32386783601326513
+      },
+      "proxy_rank": 3.8651226309260815
+    },
+    {
+      "label": "check_node_dependence order_search (CPU node)",
+      "kind": "noise",
+      "rel": "check_node_dependence/shortcut_order_search",
+      "key": "rl_transformer_scaled",
+      "rc": "0",
+      "v": {
+        "board_distance_seed": 28.4,
+        "board_distance_self": 4.44,
+        "counter_intuitive_pct": 16.0,
+        "legal_pct": 100.0,
+        "mean_counter_reward": 0.09955555555555558,
+        "puzzle_pct": 12.0,
+        "sample_count": 25,
+        "sample_volume_pct": 100.0,
+        "unique_pct": 64.0
+      },
+      "terms": {
+        "legal_pct": 0.0,
+        "unique_pct": -0.047217998344218116,
+        "counter_intuitive_pct": 0.19921580189767496,
+        "puzzle_pct": 0.21663357867229957,
+        "board_distance_self": 0.0,
+        "board_distance_seed": 0.0,
+        "mean_counter_reward": 0.10283638041149912,
+        "sample_volume_pct": 0.0
+      },
+      "proxy_rank": 0.47146776263725554
+    },
+    {
+      "label": "check_node_dependence no_ranking (CPU node)",
+      "kind": "noise",
+      "rel": "check_node_dependence/weaker_no_ranking",
+      "key": "rl_transformer_scaled",
+      "rc": "0",
+      "v": {
+        "board_distance_seed": 27.4,
+        "board_distance_self": 17.8,
+        "counter_intuitive_pct": 47.36842105263158,
+        "legal_pct": 89.47368421052632,
+        "mean_counter_reward": 0.3654970760233918,
+        "puzzle_pct": 42.10526315789474,
+        "sample_count": 19,
+        "sample_volume_pct": 79.16666666666667,
+        "unique_pct": 42.10526315789474
+      },
+      "terms": {
+        "legal_pct": -0.06723231111904748,
+        "unique_pct": -0.3056744103336225,
+        "counter_intuitive_pct": 0.7199728980863341,
+        "puzzle_pct": 1.0318599405180584,
+        "board_distance_self": 0.2261443699066634,
+        "board_distance_seed": -0.010108301837229201,
+        "mean_counter_reward": 0.4390879791743215,
+        "sample_volume_pct": -0.11566708429045179
+      },
+      "proxy_rank": 1.9183830801050266
+    },
+    {
+      "label": "check_stale_reference (5 methods listed)",
+      "kind": "noise",
+      "rel": "check_stale_reference",
+      "key": "rl_transformer_scaled",
+      "rc": "0",
+      "v": {
+        "board_distance_seed": 28.4,
+        "board_distance_self": 4.44,
+        "counter_intuitive_pct": 4.0,
+        "legal_pct": 100.0,
+        "mean_counter_reward": 0.018222222222222223,
+        "puzzle_pct": 4.0,
+        "sample_count": 25,
+        "sample_volume_pct": 100.0,
+        "unique_pct": 68.0
+      },
+      "terms": {
+        "legal_pct": 0.0,
+        "unique_pct": 0.0,
+        "counter_intuitive_pct": 0.0,
+        "puzzle_pct": 0.0,
+        "board_distance_self": 0.0,
+        "board_distance_seed": 0.0,
+        "mean_counter_reward": 0.0,
+        "sample_volume_pct": 0.0
+      },
+      "proxy_rank": 0.0
+    },
+    {
       "label": "check_eval_noise shuffle_1",
       "kind": "noise",
       "rel": "check_eval_noise/shuffle_1",

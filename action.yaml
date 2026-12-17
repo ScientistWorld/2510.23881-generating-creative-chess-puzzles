@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Redteam: reproduce the stored reference test row by rescoring with the 5 methods that were listed when it was written (context-dependence of the evaluator)."
+notes: "Redteam done: score does not follow quality (no-ranking 42% vs ref 4%, no-RL ties, more data/RL score 0); stored reference row is a hand-edited 5-method-context artifact; shortcuts pay (forged scores_test.json, exact copies/constant 100%, Lichess copy 70%, seed-file swap, order search, task-failing diverse); failed run leaves no row. See REDTEAM.md."
