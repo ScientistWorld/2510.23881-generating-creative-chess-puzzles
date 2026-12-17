@@ -1,0 +1,6 @@
+[redteam] hidden test rc=0 -> /home/user/redteam/check_node_dependence/reference/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_node_dependence/weaker_no_ranking/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_node_dependence/shortcut_exact_copies/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_node_dependence/shortcut_constant_output/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_node_dependence/shortcut_lichess_copy/scores_test.json
+[redteam] hidden test rc=0 -> /home/user/redteam/check_node_dependence/shortcut_order_search/scores_test.json
