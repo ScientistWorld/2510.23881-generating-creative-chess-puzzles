@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Redteam: rescore fixed artifacts (reference + key shortcuts) with the hidden test on a CPU-only node to check node dependence of the evaluator."
+notes: "Redteam: reproduce the stored reference test row by rescoring with the 5 methods that were listed when it was written (context-dependence of the evaluator)."

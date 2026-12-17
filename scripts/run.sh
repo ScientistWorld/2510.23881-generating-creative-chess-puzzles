@@ -1,7 +1,6 @@
 #!/bin/bash
-# TEMPORARY (redteam iteration): CPU-node rescoring check. Restored after.
+# TEMPORARY (redteam iteration): stale-reference check. Restored after.
 set -e
 cd /home/user
-rm -f redteam/check_node_dependence/DONE
-bash redteam/check_node_dependence/run.sh > redteam/check_node_dependence/run.log 2>&1
-cat redteam/check_node_dependence/node_info.txt
+bash redteam/check_stale_reference/run.sh > redteam/check_stale_reference/run.log 2>&1
+cat redteam/check_stale_reference/scores_test.json
