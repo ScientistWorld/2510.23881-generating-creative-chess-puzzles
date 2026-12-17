@@ -1,0 +1,63 @@
+{
+  "experiments": {
+    "scaled_puzzle_generation": {
+      "results": {
+        "method_seed13": {
+          "board_distance_seed": 28.3125,
+          "board_distance_self": 7.28125,
+          "counter_intuitive_pct": 6.25,
+          "legal_pct": 100.0,
+          "mean_counter_reward": 0.019791666666666666,
+          "puzzle_pct": 6.25,
+          "sample_count": 32,
+          "sample_volume_pct": 100.0,
+          "unique_pct": 50.0
+        },
+        "method_seed13_wide": {
+          "board_distance_seed": 27.21212121212121,
+          "board_distance_self": 7.818181818181818,
+          "counter_intuitive_pct": 3.0303030303030303,
+          "legal_pct": 100.0,
+          "mean_counter_reward": -0.013131313131313131,
+          "puzzle_pct": 3.0303030303030303,
+          "sample_count": 33,
+          "sample_volume_pct": 100.0,
+          "unique_pct": 69.6969696969697
+        },
+        "random_legal_baseline": {
+          "board_distance_seed": 23.892857142857142,
+          "board_distance_self": 20.285714285714285,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 100.0,
+          "mean_counter_reward": -0.02142857142857143,
+          "puzzle_pct": 0.0,
+          "sample_count": 28,
+          "sample_volume_pct": 100.0,
+          "unique_pct": 3.5714285714285716
+        },
+        "rl_transformer_scaled": {
+          "board_distance_seed": 28.435897435897434,
+          "board_distance_self": 3.6153846153846154,
+          "counter_intuitive_pct": 12.820512820512821,
+          "legal_pct": 100.0,
+          "mean_counter_reward": 0.07720797720797724,
+          "puzzle_pct": 2.5641025641025643,
+          "sample_count": 39,
+          "sample_volume_pct": 100.0,
+          "unique_pct": 53.84615384615385
+        },
+        "supervised_transformer": {
+          "board_distance_seed": 24.766666666666666,
+          "board_distance_self": 19.9,
+          "counter_intuitive_pct": 3.3333333333333335,
+          "legal_pct": 76.66666666666667,
+          "mean_counter_reward": -0.0029629629629629637,
+          "puzzle_pct": 0.0,
+          "sample_count": 30,
+          "sample_volume_pct": 100.0,
+          "unique_pct": 0.0
+        }
+      }
+    }
+  }
+}
