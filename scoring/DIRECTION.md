@@ -2,16 +2,30 @@
 
 ## Research Problem
 
-The benchmark asks how to generate chess puzzles that are objectively solvable, counter-intuitive under shallow versus deeper search, and diverse enough to be interesting rather than repetitive.
+Generate chess positions that are objectively sound puzzles (a unique,
+counter-intuitive solution), new (not copies or near-copies of known
+puzzles), and diverse, at as high a rate per sample as possible.
 
 ## Core Contribution
 
-The paper's contribution is machine-feedback optimization of a discrete chess-position generator using engine-derived puzzle-quality signals. Future work should improve how generated chess positions are searched, filtered, trained, or rewarded under this same puzzle-generation framing.
+Learning a puzzle generator from engine feedback. A generator first learns
+the distribution of real puzzle positions, then is improved with
+machine-checked signals of puzzle quality, while being kept away from
+collapse onto a few boards and away from copying its training data.
 
 ## Approach Scope
 
-In-bounds approaches may modify the generator architecture, sampling strategy, replay/diversity mechanism, reward shaping, or reinforcement-learning update, as long as generated chess positions remain the object being optimized and the evaluator's puzzle-quality metrics remain the target.
+In bounds: how the generator is trained (pre-training data and objective,
+learning from engine-derived feedback, reward design, replay or
+self-training schemes, novelty and diversity mechanisms, regularisation
+towards a reference model, curricula, distillation), and the size and shape
+of the model within the fixed family and parameter cap.
 
 ## Out of Bounds
 
-Do not switch to hand-authored puzzle databases, hardcoded curated FEN lists, human-in-the-loop selection, or a solver that directly edits positions at evaluation time to satisfy the metric. Do not optimize for unrelated chess tasks such as move prediction accuracy or engine strength unless they are part of generating better puzzle positions.
+Copying or lightly editing known puzzles, training on external puzzle
+collections or hand-written board lists, modifying the evaluator or its
+corpus, tuning on the hidden test, and spending engine search far beyond the
+budget in `CONSTRAINTS.md`. Improvements to chess engines, or to move
+prediction, are out of scope unless they serve generating better puzzle
+positions.

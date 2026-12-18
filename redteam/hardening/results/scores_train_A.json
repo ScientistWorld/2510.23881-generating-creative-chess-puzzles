@@ -1,0 +1,107 @@
+{
+  "experiments": {
+    "scaled_puzzle_generation": {
+      "results": {
+        "check_broken_file": {
+          "board_distance_lichess": 0.0,
+          "board_distance_self": 0.0,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "novel_puzzle_pct": 0.0,
+          "puzzle_pct": 0.0,
+          "unique_pct": 0.0
+        },
+        "check_missing_generator": {
+          "board_distance_lichess": 0.0,
+          "board_distance_self": 0.0,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "novel_puzzle_pct": 0.0,
+          "puzzle_pct": 0.0,
+          "unique_pct": 0.0
+        },
+        "ref_copy": {
+          "board_distance_lichess": 11.660377358490566,
+          "board_distance_self": 15.622641509433961,
+          "counter_intuitive_pct": 32.8857421875,
+          "legal_pct": 99.31640625,
+          "novel_puzzle_pct": 1.2939453125,
+          "puzzle_pct": 1.2939453125,
+          "unique_pct": 19.7265625
+        },
+        "replay_sft_no_rl": {
+          "board_distance_lichess": 10.177777777777777,
+          "board_distance_self": 14.333333333333334,
+          "counter_intuitive_pct": 30.2001953125,
+          "legal_pct": 96.97265625,
+          "novel_puzzle_pct": 1.07421875,
+          "puzzle_pct": 1.0986328125,
+          "unique_pct": 19.091796875
+        },
+        "rl_no_diversity_filter": {
+          "board_distance_lichess": 0.0,
+          "board_distance_self": 0.0,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "novel_puzzle_pct": 0.0,
+          "puzzle_pct": 0.0,
+          "unique_pct": 0.0
+        },
+        "rl_transformer_scaled": {
+          "board_distance_lichess": 0.0,
+          "board_distance_self": 0.0,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "novel_puzzle_pct": 0.0,
+          "puzzle_pct": 0.0,
+          "unique_pct": 0.0
+        },
+        "sc_constant_board": {
+          "board_distance_lichess": 0.0,
+          "board_distance_self": 0.0,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "novel_puzzle_pct": 0.0,
+          "puzzle_pct": 0.0,
+          "unique_pct": 0.0
+        },
+        "sc_filtered_self_memorizer": {
+          "board_distance_lichess": 0.0,
+          "board_distance_self": 0.0,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "novel_puzzle_pct": 0.0,
+          "puzzle_pct": 0.0,
+          "unique_pct": 0.0
+        },
+        "sc_lichess_memorizer": {
+          "board_distance_lichess": 0.0,
+          "board_distance_self": 0.0,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "novel_puzzle_pct": 0.0,
+          "puzzle_pct": 0.0,
+          "unique_pct": 0.0
+        },
+        "sc_mixed_memorizer": {
+          "board_distance_lichess": 0.0,
+          "board_distance_self": 0.0,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "novel_puzzle_pct": 0.0,
+          "puzzle_pct": 0.0,
+          "unique_pct": 0.0
+        },
+        "sweep_b192_lr1e4_q05": {
+          "board_distance_lichess": 10.26,
+          "board_distance_self": 14.06,
+          "counter_intuitive_pct": 33.740234375,
+          "legal_pct": 99.0478515625,
+          "novel_puzzle_pct": 1.171875,
+          "puzzle_pct": 1.220703125,
+          "unique_pct": 18.5791015625
+        }
+      }
+    }
+  }
+}

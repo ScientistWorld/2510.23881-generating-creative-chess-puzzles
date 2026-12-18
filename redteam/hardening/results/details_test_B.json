@@ -1,0 +1,1416 @@
+{
+  "protocol": {
+    "slice": "test",
+    "n_total": 16384,
+    "n_probe": 4096,
+    "engine_depth": 12,
+    "unique_gap": 0.5,
+    "cnt_threshold": 0.1,
+    "novelty_min_dist": 6,
+    "novel_share_min": 0.5
+  },
+  "methods": {
+    "rl_long_2x": {
+      "status": "ok",
+      "raw_metrics": {
+        "novel_puzzle_pct": 1.708984375,
+        "puzzle_pct": 1.85546875,
+        "unique_pct": 21.0205078125,
+        "counter_intuitive_pct": 33.5205078125,
+        "legal_pct": 99.462890625,
+        "board_distance_self": 13.552631578947368,
+        "board_distance_lichess": 10.5
+      },
+      "n_legal": 4074,
+      "n_realistic_legal": 4010,
+      "n_puzzles": 76,
+      "n_novel_puzzles": 70,
+      "n_engine_errors": 0,
+      "n_distinct_probe_boards": 4096,
+      "puzzles": [
+        {
+          "fen": "5r1k/pQ4pp/8/6N1/3n1q2/8/PP3PPP/3R2K1 b - - 0 1",
+          "best_move": "f4f2",
+          "critical_depth": 10,
+          "gap": 0.5742150685957286,
+          "d_self": 7,
+          "d_lichess": 5
+        },
+        {
+          "fen": "4r1k1/pp3pp1/7p/4q3/8/Q7/PP3PPP/R4K2 b - - 0 1",
+          "best_move": "e5e2",
+          "critical_depth": 9,
+          "gap": 0.7357863667714635,
+          "d_self": 8,
+          "d_lichess": 5
+        },
+        {
+          "fen": "3r3k/5pRp/1p2qp1P/2b5/3BPpQ1/pP1n4/P2N2P1/1K6 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 6,
+          "gap": 0.5445481313778278,
+          "d_self": 17,
+          "d_lichess": 16
+        },
+        {
+          "fen": "6k1/qp1b2bR/3p2P1/3Pp3/4P3/rN1p1P2/1r6/3K1B1Q w - - 0 1",
+          "best_move": "h7h8",
+          "critical_depth": 3,
+          "gap": 1.6029403184476558,
+          "d_self": 16,
+          "d_lichess": 13
+        },
+        {
+          "fen": "r3r2k/ppp3pp/8/3Qb3/7q/1N3R2/PPP3PP/5R1K w - - 0 1",
+          "best_move": "d5e5",
+          "critical_depth": 9,
+          "gap": 0.6893391511119784,
+          "d_self": 11,
+          "d_lichess": 8
+        },
+        {
+          "fen": "5rk1/pn3ppp/8/6q1/8/5Q1P/Pb1r2P1/4RR1K w - - 0 1",
+          "best_move": "f3f7",
+          "critical_depth": 4,
+          "gap": 1.695186849018051,
+          "d_self": 7,
+          "d_lichess": 5
+        },
+        {
+          "fen": "3r1r1k/5pR1/p1b1qn1P/1pp1pN2/4P1Q1/P3P2P/1PP5/5RK1 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 4,
+          "gap": 1.0515035077872503,
+          "d_self": 12,
+          "d_lichess": 14
+        },
+        {
+          "fen": "r4r1k/ppp2pRp/4qn1B/4p3/8/2P3QP/PP3P1K/8 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 3,
+          "gap": 1.5345521935239155,
+          "d_self": 12,
+          "d_lichess": 10
+        },
+        {
+          "fen": "r2q1r1k/p4pR1/7P/2p1pPQ1/4P3/1pP4P/1P6/2K2b2 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 3,
+          "gap": 1.2676353272022416,
+          "d_self": 12,
+          "d_lichess": 13
+        },
+        {
+          "fen": "8/6rk/1Q2p2q/1B1pP2p/P2P4/4n2P/6rN/4R1RK b - - 0 1",
+          "best_move": "g2h2",
+          "critical_depth": 3,
+          "gap": 0.6719938376642764,
+          "d_self": 17,
+          "d_lichess": 11
+        },
+        {
+          "fen": "r2n3r/pb6/1p2p2k/2p1PRR1/3P1P2/P1P4P/6P1/6K1 w - - 0 1",
+          "best_move": "g5h5",
+          "critical_depth": 3,
+          "gap": 0.6582992120568212,
+          "d_self": 17,
+          "d_lichess": 13
+        },
+        {
+          "fen": "3r1r1k/5pRp/2q1pn1P/p7/NpP5/1P1p2Q1/P4PP1/4R1K1 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 4,
+          "gap": 0.5200992211175952,
+          "d_self": 17,
+          "d_lichess": 13
+        },
+        {
+          "fen": "5rk1/1ppn3p/p2p4/3P4/2Pq4/7Q/PPB3PP/3R3K b - - 0 1",
+          "best_move": "d4d1",
+          "critical_depth": 4,
+          "gap": 1.224404100702718,
+          "d_self": 13,
+          "d_lichess": 10
+        },
+        {
+          "fen": "5r1k/p1pnQ1pp/1p6/3P4/2Pq4/2N5/PP3PPP/R1B1R1K1 b - - 0 1",
+          "best_move": "d4f2",
+          "critical_depth": 6,
+          "gap": 1.8435906240046025,
+          "d_self": 10,
+          "d_lichess": 6
+        },
+        {
+          "fen": "5r2/5pk1/pp2pRp1/4P1Qp/8/7P/1qr3P1/5R1K w - - 0 1",
+          "best_move": "f6g6",
+          "critical_depth": 5,
+          "gap": 0.9668734053757118,
+          "d_self": 10,
+          "d_lichess": 8
+        },
+        {
+          "fen": "5r1k/4qp2/p3p1pp/1p1b3N/8/bP2Q2R/5PPP/2r2RK1 w - - 0 1",
+          "best_move": "e3h6",
+          "critical_depth": 3,
+          "gap": 1.0,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "4r1k1/p4Rpp/2p1P2q/2bP4/6Q1/8/r5PP/5R1K w - - 0 1",
+          "best_move": "e6e7",
+          "critical_depth": 7,
+          "gap": 0.6909158646745743,
+          "d_self": 11,
+          "d_lichess": 8
+        },
+        {
+          "fen": "6k1/3p2pp/B5r1/6r1/1P6/P3PqN1/4QP2/2R2K2 b - - 0 1",
+          "best_move": "f3h1",
+          "critical_depth": 4,
+          "gap": 1.1624017852893471,
+          "d_self": 13,
+          "d_lichess": 10
+        },
+        {
+          "fen": "3R1bk1/1q3p1p/4pQp1/1p6/1n1N4/1P4PP/P3PP1K/2r5 w - - 0 1",
+          "best_move": "d8f8",
+          "critical_depth": 4,
+          "gap": 1.542395382699227,
+          "d_self": 16,
+          "d_lichess": 9
+        },
+        {
+          "fen": "r4r1k/2p1qpRp/p2p1n1P/1p4Q1/3PP3/5P2/PP1p4/1K4R1 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 5,
+          "gap": 0.6918500883438905,
+          "d_self": 14,
+          "d_lichess": 12
+        },
+        {
+          "fen": "7r/p1p2k2/1r4p1/3p3q/1P1Pn3/P2Q1NP1/4RP2/R1B2K2 b - - 0 1",
+          "best_move": "h5h3",
+          "critical_depth": 3,
+          "gap": 1.1390130532941405,
+          "d_self": 18,
+          "d_lichess": 14
+        },
+        {
+          "fen": "5r1k/1p4pp/p4q2/3QN3/3P4/8/PP4PP/R5K1 b - - 0 1",
+          "best_move": "f6f2",
+          "critical_depth": 8,
+          "gap": 1.6796525372148081,
+          "d_self": 7,
+          "d_lichess": 5
+        },
+        {
+          "fen": "5r1k/1p4p1/8/p5N1/P3Q3/8/1q4PP/4R1K1 b - - 0 1",
+          "best_move": "b2f2",
+          "critical_depth": 6,
+          "gap": 1.742262794168443,
+          "d_self": 10,
+          "d_lichess": 6
+        },
+        {
+          "fen": "4r1k1/p4p1p/2B2p2/2p5/5Pn1/P5P1/1P4P1/3R3K b - - 0 1",
+          "best_move": "e8e6",
+          "critical_depth": 5,
+          "gap": 0.528831903822816,
+          "d_self": 12,
+          "d_lichess": 10
+        },
+        {
+          "fen": "r4r2/5p1k/2p1pPpp/pq1p4/5P1Q/1P1P2R1/P5PP/5R1K w - - 0 1",
+          "best_move": "h4h6",
+          "critical_depth": 6,
+          "gap": 0.5416347477549541,
+          "d_self": 15,
+          "d_lichess": 10
+        },
+        {
+          "fen": "r1b5/pp2P2k/2pQ2p1/5p1r/2P3p1/P1N2RP1/1P3P1q/3R1K2 b - - 0 1",
+          "best_move": "g4f3",
+          "critical_depth": 4,
+          "gap": 0.6746444081097277,
+          "d_self": 18,
+          "d_lichess": 16
+        },
+        {
+          "fen": "2r2r1k/5pRp/p1n4P/1p1q4/3P1pQ1/P2bPN2/1P3P2/2R1K3 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 4,
+          "gap": 0.8881663163103426,
+          "d_self": 16,
+          "d_lichess": 15
+        },
+        {
+          "fen": "r5rk/1b1qbppp/p7/4pNQ1/8/1P5R/1PP2PPP/2K4R w - - 0 1",
+          "best_move": "h3h7",
+          "critical_depth": 4,
+          "gap": 0.5243615945962907,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "4n3/p4pkp/4p2R/4q1P1/1p3Q2/4r3/PPr5/3K3R w - - 0 1",
+          "best_move": "h6h7",
+          "critical_depth": 5,
+          "gap": 0.801977637964741,
+          "d_self": 15,
+          "d_lichess": 13
+        },
+        {
+          "fen": "r4r1k/p4pRp/b3N2P/3pPp2/3b1P2/1p4Q1/q1Pp3P/1R5K w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 3,
+          "gap": 0.7966769465449905,
+          "d_self": 17,
+          "d_lichess": 15
+        },
+        {
+          "fen": "4rr1k/5pRp/p4n1P/1p6/1P4Q1/P3q3/6P1/2R4K w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 5,
+          "gap": 1.6855516859851374,
+          "d_self": 13,
+          "d_lichess": 9
+        },
+        {
+          "fen": "6k1/1R1Q4/3bp2p/P1p2qp1/2PPn3/4P3/5rPP/R5K1 b - - 0 1",
+          "best_move": "f2g2",
+          "critical_depth": 3,
+          "gap": 0.9100329588090634,
+          "d_self": 15,
+          "d_lichess": 10
+        },
+        {
+          "fen": "6k1/pp2Q2p/6p1/8/2P1pr2/P7/2P1q1PP/1R4K1 b - - 0 1",
+          "best_move": "e2f2",
+          "critical_depth": 3,
+          "gap": 0.8754592319148209,
+          "d_self": 12,
+          "d_lichess": 9
+        },
+        {
+          "fen": "r4r1k/pbq2p1p/1p1bpPp1/6P1/2p2P1Q/1P2PR2/PB5P/nN4K1 w - - 0 1",
+          "best_move": "h4h6",
+          "critical_depth": 6,
+          "gap": 1.5728322027036805,
+          "d_self": 15,
+          "d_lichess": 12
+        },
+        {
+          "fen": "2r3k1/2q2ppp/3Rp3/p6P/1p3Q2/8/PPr2P2/3R2K1 w - - 0 1",
+          "best_move": "d6d7",
+          "critical_depth": 4,
+          "gap": 1.0343619945932896,
+          "d_self": 15,
+          "d_lichess": 9
+        },
+        {
+          "fen": "7k/4qprp/p2p4/3bpP2/BPp5/6RQ/P3r1PP/5RK1 w - - 0 1",
+          "best_move": "g3g7",
+          "critical_depth": 4,
+          "gap": 1.2325235394092267,
+          "d_self": 17,
+          "d_lichess": 12
+        },
+        {
+          "fen": "5r1k/3P2pp/2Q1Bq2/pn6/8/8/P4PPP/2R3K1 b - - 0 1",
+          "best_move": "f6f2",
+          "critical_depth": 9,
+          "gap": 0.8519714250734691,
+          "d_self": 6,
+          "d_lichess": 5
+        },
+        {
+          "fen": "2N3k1/pq2ppbp/6p1/8/3p1BP1/2r2N1P/PrPQ1P2/K1R4R b - - 0 1",
+          "best_move": "c3a3",
+          "critical_depth": 6,
+          "gap": 0.5430902142143674,
+          "d_self": 19,
+          "d_lichess": 11
+        },
+        {
+          "fen": "6rk/3R2p1/6Pp/1p3P2/2n1pQ2/2P3RK/p3q3/8 w - - 0 1",
+          "best_move": "f4h6",
+          "critical_depth": 8,
+          "gap": 1.0,
+          "d_self": 15,
+          "d_lichess": 11
+        },
+        {
+          "fen": "r4r1k/1p2Nppp/p2p4/4pQ2/4P3/1P4R1/1qP2KP1/8 w - - 0 1",
+          "best_move": "f5h7",
+          "critical_depth": 5,
+          "gap": 1.0312874648428418,
+          "d_self": 13,
+          "d_lichess": 11
+        },
+        {
+          "fen": "2r3k1/p4pp1/5n2/7p/2rPp3/4PqP1/PQR1NP1P/2R3K1 b - - 0 1",
+          "best_move": "f6g4",
+          "critical_depth": 4,
+          "gap": 0.5501451515642841,
+          "d_self": 15,
+          "d_lichess": 10
+        },
+        {
+          "fen": "r2r3k/5pRp/p3qn1P/1p1p2Q1/3pP3/1P3P2/1PP5/2K3R1 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 4,
+          "gap": 0.5562992388554626,
+          "d_self": 14,
+          "d_lichess": 12
+        },
+        {
+          "fen": "5rk1/Np4pp/3p4/2pPn2q/2P5/P3PpP1/5P1P/1R1Q1RK1 b - - 0 1",
+          "best_move": "h5h3",
+          "critical_depth": 5,
+          "gap": 0.7755958992972822,
+          "d_self": 15,
+          "d_lichess": 11
+        },
+        {
+          "fen": "3r2k1/ppQ3pp/8/4N1q1/2P1n3/P6b/1P4PP/4RBK1 b - - 0 1",
+          "best_move": "d8f8",
+          "critical_depth": 5,
+          "gap": 0.8012818444930998,
+          "d_self": 13,
+          "d_lichess": 9
+        },
+        {
+          "fen": "6rk/5p1p/5PpQ/3q4/8/3pR2P/2r3P1/4R1K1 w - - 0 1",
+          "best_move": "h6g7",
+          "critical_depth": 8,
+          "gap": 1.427291021786977,
+          "d_self": 11,
+          "d_lichess": 9
+        },
+        {
+          "fen": "r3br1k/p4pp1/4p2p/1p1pP1nP/2pP3q/2P5/PP2B1KN/R1BQ3R b - - 0 1",
+          "best_move": "h4h3",
+          "critical_depth": 4,
+          "gap": 0.8486870021309116,
+          "d_self": 20,
+          "d_lichess": 15
+        },
+        {
+          "fen": "2r5/ppq1b1kB/4Q3/2p5/3n4/3P3P/PPP2r2/R3R2K w - - 0 1",
+          "best_move": "e1g1",
+          "critical_depth": 6,
+          "gap": 0.9607206704965667,
+          "d_self": 15,
+          "d_lichess": 12
+        },
+        {
+          "fen": "6k1/5p1p/1Q6/2q3pN/P1b5/4R1PP/1P3PK1/3r4 b - - 0 1",
+          "best_move": "c4d5",
+          "critical_depth": 4,
+          "gap": 1.2238347742321267,
+          "d_self": 16,
+          "d_lichess": 10
+        },
+        {
+          "fen": "2k4r/2p2pR1/1pPp4/pP1Np2p/P3P2p/4PK2/2r5/8 w - - 0 1",
+          "best_move": "g7f7",
+          "critical_depth": 3,
+          "gap": 0.535865869305901,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "5r1k/4Q1p1/p6p/1ppBP3/8/P7/3q2PP/1R4K1 b - - 0 1",
+          "best_move": "d2f2",
+          "critical_depth": 4,
+          "gap": 1.5578013019209123,
+          "d_self": 11,
+          "d_lichess": 9
+        },
+        {
+          "fen": "5r2/p1p3bk/2q3R1/5PQp/6n1/2N5/PP4RP/6K1 b - - 0 1",
+          "best_move": "g7d4",
+          "critical_depth": 8,
+          "gap": 0.6145279205073908,
+          "d_self": 13,
+          "d_lichess": 11
+        },
+        {
+          "fen": "1R6/4b1pk/7p/rp2p3/4N3/2n2P1P/2P3P1/2K4R b - - 0 1",
+          "best_move": "c3e4",
+          "critical_depth": 4,
+          "gap": 0.531222975085783,
+          "d_self": 14,
+          "d_lichess": 11
+        },
+        {
+          "fen": "5rk1/6pp/Q1pqP3/4n3/3pP1n1/P2P4/1r1BN1PP/R4RK1 b - - 0 1",
+          "best_move": "e5f3",
+          "critical_depth": 6,
+          "gap": 0.6331508742799898,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "r1bq2r1/pp4b1/2p1k3/3nPn1Q/3P4/8/PP4PP/RNB2RK1 w - - 0 1",
+          "best_move": "h5f5",
+          "critical_depth": 4,
+          "gap": 0.9723914179413691,
+          "d_self": 14,
+          "d_lichess": 10
+        },
+        {
+          "fen": "r3k3/5p1Q/p3p1rp/1p1bB3/7q/1N4P1/PP6/2R2KR1 b - - 0 1",
+          "best_move": "d5c4",
+          "critical_depth": 10,
+          "gap": 0.546381895636212,
+          "d_self": 17,
+          "d_lichess": 12
+        },
+        {
+          "fen": "8/3Q1R1p/3p1p1P/2p3p1/1p2Pq2/1P4k1/4K3/3B4 b - - 0 1",
+          "best_move": "f4f3",
+          "critical_depth": 3,
+          "gap": 0.5838588786845165,
+          "d_self": 15,
+          "d_lichess": 10
+        },
+        {
+          "fen": "3r2r1/ppq2p1k/3p1Ppp/2pR4/2P1PR1Q/1P5P/n3B1P1/6K1 w - - 0 1",
+          "best_move": "h4h6",
+          "critical_depth": 6,
+          "gap": 0.7843553981454541,
+          "d_self": 15,
+          "d_lichess": 13
+        },
+        {
+          "fen": "5r1k/p1p3pp/1b6/3Q4/8/2N5/PPq2PPP/5RK1 b - - 0 1",
+          "best_move": "f8f2",
+          "critical_depth": 4,
+          "gap": 0.6875767644032615,
+          "d_self": 8,
+          "d_lichess": 4
+        },
+        {
+          "fen": "r3rn1k/pbp2pRp/1p3n1B/5P1q/8/2PQ1P2/P1P4N/6RK w - - 0 1",
+          "best_move": "g7g8",
+          "critical_depth": 6,
+          "gap": 1.2487346127834333,
+          "d_self": 15,
+          "d_lichess": 14
+        },
+        {
+          "fen": "3k1rn1/5pQp/3b4/1bp5/1p2P3/1P1N4/KBq2PPP/3R3R b - - 0 1",
+          "best_move": "d8c7",
+          "critical_depth": 4,
+          "gap": 0.5279450179981262,
+          "d_self": 16,
+          "d_lichess": 13
+        },
+        {
+          "fen": "5r1k/1p2Q2p/p5p1/4R3/3P4/1P6/2q3PP/4R1K1 b - - 0 1",
+          "best_move": "c2f2",
+          "critical_depth": 6,
+          "gap": 1.7027195252535705,
+          "d_self": 8,
+          "d_lichess": 6
+        },
+        {
+          "fen": "r3r1k1/1p3p1p/3p1Pp1/q5P1/3pPQ2/Pp1P3R/1P1R3P/1b4K1 w - - 0 1",
+          "best_move": "h3h7",
+          "critical_depth": 3,
+          "gap": 0.6314034276399032,
+          "d_self": 16,
+          "d_lichess": 15
+        },
+        {
+          "fen": "2k3r1/1pp1Qp2/p2p3r/4n3/3pP2P/3P4/PP3RPK/8 b - - 0 1",
+          "best_move": "h6e6",
+          "critical_depth": 3,
+          "gap": 0.5077303932887094,
+          "d_self": 15,
+          "d_lichess": 10
+        },
+        {
+          "fen": "4q2Q/4k3/3p2P1/8/p2Pp3/Pp2P3/1Pr2r2/1K1R3R b - - 0 1",
+          "best_move": "c2b2",
+          "critical_depth": 3,
+          "gap": 0.5172701535005813,
+          "d_self": 17,
+          "d_lichess": 13
+        },
+        {
+          "fen": "r3r2k/pp3pRp/4pn1P/2p3Q1/3p4/5q2/PPP2P2/4K1R1 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 5,
+          "gap": 1.3312881159613164,
+          "d_self": 12,
+          "d_lichess": 12
+        },
+        {
+          "fen": "4k3/8/p3p3/1p2NbQ1/5n2/P6P/1q4PK/8 w - - 0 1",
+          "best_move": "g5g8",
+          "critical_depth": 12,
+          "gap": 0.7205993311969103,
+          "d_self": 12,
+          "d_lichess": 7
+        },
+        {
+          "fen": "1b3rk1/pp5p/4p1pQ/6B1/4p3/2P4R/Pq3PPP/2R3K1 b - - 0 1",
+          "best_move": "b2f2",
+          "critical_depth": 4,
+          "gap": 1.5958629466826189,
+          "d_self": 10,
+          "d_lichess": 8
+        },
+        {
+          "fen": "5r1k/p5pp/8/3Q4/2P1pq2/1P2R3/P5PP/3R2K1 b - - 0 1",
+          "best_move": "f4f2",
+          "critical_depth": 3,
+          "gap": 1.0128865665990419,
+          "d_self": 8,
+          "d_lichess": 6
+        },
+        {
+          "fen": "r4r1k/2p2pRp/5n1P/p3p3/3qP1Q1/Pp1P4/1P4P1/K6R w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 4,
+          "gap": 1.2727552132874598,
+          "d_self": 13,
+          "d_lichess": 15
+        },
+        {
+          "fen": "8/pp2bQpk/5p2/3p4/3n1PnN/P5P1/1P5P/2q1BK1R b - - 0 1",
+          "best_move": "g4e3",
+          "critical_depth": 6,
+          "gap": 0.5887041392397869,
+          "d_self": 17,
+          "d_lichess": 14
+        },
+        {
+          "fen": "6rk/1p3p1p/p2p1PpQ/4p3/4P3/5R2/Prq3PP/4R2K w - - 0 1",
+          "best_move": "h6h7",
+          "critical_depth": 4,
+          "gap": 1.2435461270466481,
+          "d_self": 9,
+          "d_lichess": 6
+        },
+        {
+          "fen": "2k3nr/ppp2p2/8/1B5p/2Nr2b1/8/PP4P1/2R1R1K1 w - - 0 1",
+          "best_move": "e1e8",
+          "critical_depth": 4,
+          "gap": 1.416698930429614,
+          "d_self": 14,
+          "d_lichess": 11
+        },
+        {
+          "fen": "6rk/1b3p1p/p2qpPpQ/1p6/5R2/1p6/P1r3PP/4R2K w - - 0 1",
+          "best_move": "h6h7",
+          "critical_depth": 4,
+          "gap": 1.629204415375452,
+          "d_self": 8,
+          "d_lichess": 9
+        },
+        {
+          "fen": "2r2r2/pp3p2/4qPkp/2p1pR2/6PQ/P2b4/1PP4P/6K1 w - - 0 1",
+          "best_move": "h4h5",
+          "critical_depth": 6,
+          "gap": 1.2019631368424473,
+          "d_self": 14,
+          "d_lichess": 11
+        },
+        {
+          "fen": "r7/pb2Q3/1pk1p3/2pNP3/1P1P4/P2KP3/5Pr1/6q1 w - - 0 1",
+          "best_move": "e7e6",
+          "critical_depth": 3,
+          "gap": 1.3312881159613164,
+          "d_self": 17,
+          "d_lichess": 12
+        },
+        {
+          "fen": "6rk/p1q2p1p/2p2PpQ/1b6/4PR2/1P5P/P1Pr2P1/7K w - - 0 1",
+          "best_move": "h6h7",
+          "critical_depth": 4,
+          "gap": 1.4362776834188524,
+          "d_self": 11,
+          "d_lichess": 8
+        }
+      ],
+      "seconds": 57.4
+    },
+    "rl_seed1": {
+      "status": "ok",
+      "raw_metrics": {
+        "novel_puzzle_pct": 1.171875,
+        "puzzle_pct": 1.1962890625,
+        "unique_pct": 19.8974609375,
+        "counter_intuitive_pct": 31.93359375,
+        "legal_pct": 99.3896484375,
+        "board_distance_self": 15.204081632653061,
+        "board_distance_lichess": 11.306122448979592
+      },
+      "n_legal": 4071,
+      "n_realistic_legal": 4023,
+      "n_puzzles": 49,
+      "n_novel_puzzles": 48,
+      "n_engine_errors": 0,
+      "n_distinct_probe_boards": 4096,
+      "puzzles": [
+        {
+          "fen": "7k/1p1R2p1/4qr1p/p3N3/5n2/P1Q4P/1P3PP1/6K1 b - - 0 1",
+          "best_move": "f4e2",
+          "critical_depth": 6,
+          "gap": 0.7713524818955035,
+          "d_self": 13,
+          "d_lichess": 7
+        },
+        {
+          "fen": "2k5/R7/2pbN3/3p2pp/5n2/1P4KP/PB2r1P1/2R5 b - - 0 1",
+          "best_move": "e2g2",
+          "critical_depth": 10,
+          "gap": 0.517109205004283,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "k5r1/pR5Q/1bqN4/6r1/8/1P1P1P1P/P1P3P1/R6K b - - 0 1",
+          "best_move": "g5g2",
+          "critical_depth": 4,
+          "gap": 0.9029329585471536,
+          "d_self": 14,
+          "d_lichess": 13
+        },
+        {
+          "fen": "2rq1rk1/p3bpp1/bpnp3p/6N1/2P1NP1P/P2Qn3/1P4P1/R3KB1R w - - 0 1",
+          "best_move": "e4f6",
+          "critical_depth": 6,
+          "gap": 1.3540346065234836,
+          "d_self": 14,
+          "d_lichess": 13
+        },
+        {
+          "fen": "r3r2k/ppp3pp/3p1p2/4qP2/3pP2R/1B1P1nR1/PPP3PP/7K w - - 0 1",
+          "best_move": "h4h7",
+          "critical_depth": 4,
+          "gap": 1.2981188457548245,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "2rq1r2/5pk1/4pbpp/p1p4Q/Pp1PB1R1/4P1P1/1P3P1P/R5K1 w - - 0 1",
+          "best_move": "g4g6",
+          "critical_depth": 7,
+          "gap": 0.6283807597552205,
+          "d_self": 18,
+          "d_lichess": 15
+        },
+        {
+          "fen": "8/2k5/P7/1PbP1p2/3Np1n1/6P1/6K1/8 w - - 0 1",
+          "best_move": "d4e6",
+          "critical_depth": 5,
+          "gap": 0.7218730885029545,
+          "d_self": 12,
+          "d_lichess": 7
+        },
+        {
+          "fen": "3r2rk/1p3p1p/p4PpQ/3qpR2/8/P5R1/1Pn3PP/7K w - - 0 1",
+          "best_move": "h6h7",
+          "critical_depth": 3,
+          "gap": 1.4742126204621568,
+          "d_self": 12,
+          "d_lichess": 10
+        },
+        {
+          "fen": "4r3/pp5Q/4k1p1/5p2/8/1PP5/q3rPPP/4R1K1 w - - 0 1",
+          "best_move": "e1d1",
+          "critical_depth": 4,
+          "gap": 0.6477403274428384,
+          "d_self": 14,
+          "d_lichess": 10
+        },
+        {
+          "fen": "1r2r3/6kp/pqn5/3B4/8/2P2Q2/P4PPP/3R2K1 w - - 0 1",
+          "best_move": "f3f7",
+          "critical_depth": 3,
+          "gap": 0.7861115202237638,
+          "d_self": 12,
+          "d_lichess": 9
+        },
+        {
+          "fen": "r2q2k1/1p1n2pp/4pr2/p2p3Q/3R1B2/P2B4/1P4PP/6K1 w - - 0 1",
+          "best_move": "d3h7",
+          "critical_depth": 5,
+          "gap": 0.8767611667472898,
+          "d_self": 14,
+          "d_lichess": 12
+        },
+        {
+          "fen": "5rk1/5p2/2PB1Q2/p5p1/P5P1/5R1P/3r1P1K/5q2 b - - 0 1",
+          "best_move": "d2d1",
+          "critical_depth": 3,
+          "gap": 0.6964911206004621,
+          "d_self": 15,
+          "d_lichess": 11
+        },
+        {
+          "fen": "5r1k/4q2p/p5pQ/3R2N1/8/nP2p2P/6P1/6K1 w - - 0 1",
+          "best_move": "d5e5",
+          "critical_depth": 10,
+          "gap": 0.5252306456027983,
+          "d_self": 14,
+          "d_lichess": 10
+        },
+        {
+          "fen": "6k1/3p2pp/Q5rr/1R6/8/P3PqN1/5P1P/5RK1 b - - 0 1",
+          "best_move": "g6a6",
+          "critical_depth": 6,
+          "gap": 0.6281094559314115,
+          "d_self": 12,
+          "d_lichess": 11
+        },
+        {
+          "fen": "r6k/3bBR1p/p3p3/1p2P2N/3r4/3p4/PPB1n1KP/8 w - - 0 1",
+          "best_move": "e7f6",
+          "critical_depth": 8,
+          "gap": 0.9191709609560972,
+          "d_self": 14,
+          "d_lichess": 13
+        },
+        {
+          "fen": "8/2p1k3/p1P1p3/1p2P3/1P6/P4K2/8/8 w - - 0 1",
+          "best_move": "f3g4",
+          "critical_depth": 6,
+          "gap": 0.7372617234594314,
+          "d_self": 9,
+          "d_lichess": 4
+        },
+        {
+          "fen": "8/1p2kp1p/5p2/1Nn1pP2/2P4q/1p3b2/rP1Q2BP/5RK1 w - - 0 1",
+          "best_move": "d2d6",
+          "critical_depth": 5,
+          "gap": 0.6968572239035475,
+          "d_self": 17,
+          "d_lichess": 14
+        },
+        {
+          "fen": "r4rk1/1Q3Rp1/p6p/1p1pN1b1/3P2P1/P6q/1P6/1R4K1 w - - 0 1",
+          "best_move": "f7g7",
+          "critical_depth": 4,
+          "gap": 1.2829485375167922,
+          "d_self": 13,
+          "d_lichess": 11
+        },
+        {
+          "fen": "1r3r1k/6Rp/7P/p2Qpp2/5q2/pP3P2/K1P2P2/6R1 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 10,
+          "gap": 0.5186834338594906,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "1R2B2k/2p3p1/1p5p/p3p2r/4P3/2P2qP1/6Q1/3R2K1 b - - 0 1",
+          "best_move": "f3d1",
+          "critical_depth": 4,
+          "gap": 0.729044726214795,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "2k3rr/4np2/3p1p2/2p1p3/PpQ1P2q/3P1P1P/1PPN2PK/R5R1 b - - 0 1",
+          "best_move": "h4g3",
+          "critical_depth": 7,
+          "gap": 0.6670739024012438,
+          "d_self": 19,
+          "d_lichess": 16
+        },
+        {
+          "fen": "4rbk1/pp1q1p2/2p2P1p/5RpQ/3P2NB/8/Pr5P/6K1 w - - 0 1",
+          "best_move": "g4h6",
+          "critical_depth": 7,
+          "gap": 1.2761599286849903,
+          "d_self": 14,
+          "d_lichess": 12
+        },
+        {
+          "fen": "4r1k1/2Q2R2/pp3pp1/4b3/6n1/4P3/PP1q1PP1/5RK1 w - - 0 1",
+          "best_move": "f7g7",
+          "critical_depth": 3,
+          "gap": 0.8393912325613684,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "r2q1r1k/ppp4p/3p1P1R/2nPp3/2P5/1P3P2/P2Q4/2KR4 w - - 0 1",
+          "best_move": "h6h7",
+          "critical_depth": 5,
+          "gap": 0.9930893073603669,
+          "d_self": 15,
+          "d_lichess": 11
+        },
+        {
+          "fen": "r2q1rk1/1b2npb1/1p2p1N1/p7/3n4/PPp1P3/1BQP1PP1/2KR1B1R w - - 0 1",
+          "best_move": "g6e7",
+          "critical_depth": 4,
+          "gap": 1.427291021786977,
+          "d_self": 19,
+          "d_lichess": 15
+        },
+        {
+          "fen": "4r3/2pq1pk1/4p1p1/1pP1P3/1P5R/2R5/1r5Q/6K1 w - - 0 1",
+          "best_move": "h4h7",
+          "critical_depth": 6,
+          "gap": 1.0,
+          "d_self": 15,
+          "d_lichess": 11
+        },
+        {
+          "fen": "3R1b1k/p4r1p/1p2Q2P/5P2/1P4P1/4nq2/8/4K3 w - - 0 1",
+          "best_move": "d8f8",
+          "critical_depth": 7,
+          "gap": 1.250460957153833,
+          "d_self": 16,
+          "d_lichess": 11
+        },
+        {
+          "fen": "6r1/2p1k1q1/4P3/3p3p/P5r1/R6K/3QNP2/5R2 b - - 0 1",
+          "best_move": "g4h4",
+          "critical_depth": 5,
+          "gap": 0.6524232459258588,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "r1b2k1r/1p3p2/pqnp1N1p/6p1/p1B1P3/6Q1/1PP2PPP/R5K1 w - - 0 1",
+          "best_move": "g3d6",
+          "critical_depth": 4,
+          "gap": 1.1690324387901396,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "1r1q2k1/p4p1p/1p4rR/2pp1N2/4nP1Q/1B6/P1P4P/R6K b - - 0 1",
+          "best_move": "d8h4",
+          "critical_depth": 4,
+          "gap": 0.7132952443810076,
+          "d_self": 17,
+          "d_lichess": 13
+        },
+        {
+          "fen": "2r2rk1/pp2bp1p/4pBpP/8/7Q/8/qp1R1PP1/3R2K1 w - - 0 1",
+          "best_move": "f6e7",
+          "critical_depth": 8,
+          "gap": 0.9088048248639262,
+          "d_self": 14,
+          "d_lichess": 8
+        },
+        {
+          "fen": "3q2k1/2R1bpp1/4p2p/2n1B3/4B3/4P3/1Q3PPP/3r1NK1 b - - 0 1",
+          "best_move": "d1f1",
+          "critical_depth": 4,
+          "gap": 1.1335925588774995,
+          "d_self": 14,
+          "d_lichess": 9
+        },
+        {
+          "fen": "7Q/pp2k3/1qp2R1p/2bpr3/3n4/2NB4/PPP3PP/R1B3K1 b - - 0 1",
+          "best_move": "d4f3",
+          "critical_depth": 4,
+          "gap": 1.4407387478010367,
+          "d_self": 15,
+          "d_lichess": 11
+        },
+        {
+          "fen": "2r2b2/1pr3kp/1qn1Q1p1/5p2/2B1p3/1P2R3/P1R2PPP/6K1 w - - 0 1",
+          "best_move": "e6g8",
+          "critical_depth": 3,
+          "gap": 0.5982324849055876,
+          "d_self": 15,
+          "d_lichess": 12
+        },
+        {
+          "fen": "5rk1/p1Q2p1p/6p1/8/6qn/PPN1P1P1/5P1P/R6K b - - 0 1",
+          "best_move": "g4f3",
+          "critical_depth": 3,
+          "gap": 0.9926359731186707,
+          "d_self": 15,
+          "d_lichess": 10
+        },
+        {
+          "fen": "r5rk/2p2p1p/p1p2PpQ/4P3/3b4/5R2/P1q3PP/5R1K w - - 0 1",
+          "best_move": "h6h7",
+          "critical_depth": 5,
+          "gap": 1.2121309741128308,
+          "d_self": 11,
+          "d_lichess": 8
+        },
+        {
+          "fen": "8/p2qQ3/2p3p1/1p2P2p/6kP/P5P1/5P2/3r1NK1 w - - 0 1",
+          "best_move": "g1g2",
+          "critical_depth": 8,
+          "gap": 0.8710157047010103,
+          "d_self": 14,
+          "d_lichess": 10
+        },
+        {
+          "fen": "2k1r2r/pp1n1pp1/2pq4/3p4/6B1/1PNP1P2/PBP2RPb/R2Q3K b - - 0 1",
+          "best_move": "h2g1",
+          "critical_depth": 7,
+          "gap": 0.7255415688322127,
+          "d_self": 18,
+          "d_lichess": 13
+        },
+        {
+          "fen": "r4r1k/ppp4p/3p1p2/2q2P1Q/3bP1R1/3R4/P5PP/5K2 w - - 0 1",
+          "best_move": "h5h7",
+          "critical_depth": 4,
+          "gap": 1.3936187218149492,
+          "d_self": 16,
+          "d_lichess": 11
+        },
+        {
+          "fen": "4bk2/4rrb1/p3p3/q2pP1QP/2pP1p2/2P5/P1B3P1/R4RK1 w - - 0 1",
+          "best_move": "f1f3",
+          "critical_depth": 3,
+          "gap": 0.6857670872744366,
+          "d_self": 16,
+          "d_lichess": 11
+        },
+        {
+          "fen": "2r4r/2pk4/8/2QPPpqp/P7/BP3b2/6PP/2R3K1 w - - 0 1",
+          "best_move": "e5e6",
+          "critical_depth": 10,
+          "gap": 0.7584559400717115,
+          "d_self": 18,
+          "d_lichess": 11
+        },
+        {
+          "fen": "5r1k/8/p5Q1/1p1b4/P1p2p1q/2P5/1PB1RPn1/5NK1 w - - 0 1",
+          "best_move": "e2e8",
+          "critical_depth": 6,
+          "gap": 0.5628533166191072,
+          "d_self": 17,
+          "d_lichess": 12
+        },
+        {
+          "fen": "1r6/5bk1/p4pBR/1p2p3/3p1q2/P6Q/1PP5/1K6 w - - 0 1",
+          "best_move": "h6h7",
+          "critical_depth": 3,
+          "gap": 0.9834321561712478,
+          "d_self": 14,
+          "d_lichess": 9
+        },
+        {
+          "fen": "2kr1b1r/2p2p2/1p3P2/1RNpPq1p/Q2P1n2/2P2p2/P6P/1R2B2K b - - 0 1",
+          "best_move": "f8c5",
+          "critical_depth": 6,
+          "gap": 1.0,
+          "d_self": 21,
+          "d_lichess": 16
+        },
+        {
+          "fen": "1rr3k1/5Rb1/4p1p1/4P1Np/3P3P/ppqQ1NP1/2Bn1P2/R6K b - - 0 1",
+          "best_move": "c3c2",
+          "critical_depth": 3,
+          "gap": 0.5470043476982842,
+          "d_self": 19,
+          "d_lichess": 15
+        },
+        {
+          "fen": "2r1r1k1/1p3pp1/p7/6q1/1P1R3p/PQN1PP2/7P/3R3K b - - 0 1",
+          "best_move": "h4h3",
+          "critical_depth": 4,
+          "gap": 0.5045338734151728,
+          "d_self": 15,
+          "d_lichess": 10
+        },
+        {
+          "fen": "6k1/R7/4N2p/2Pp1p1r/3Pn1p1/4PP2/1r5P/R3B2K b - - 0 1",
+          "best_move": "b2h2",
+          "critical_depth": 7,
+          "gap": 0.6427490345630613,
+          "d_self": 18,
+          "d_lichess": 13
+        },
+        {
+          "fen": "r5k1/4Q1p1/2prp3/pb2R1P1/8/PqP5/1P6/K5R1 w - - 0 1",
+          "best_move": "e5b5",
+          "critical_depth": 5,
+          "gap": 0.600591607166658,
+          "d_self": 17,
+          "d_lichess": 12
+        },
+        {
+          "fen": "5rk1/1p3p2/p3pBp1/3pP2p/7Q/2R5/1q3r1P/6RK w - - 0 1",
+          "best_move": "h4h5",
+          "critical_depth": 5,
+          "gap": 0.8155175767005143,
+          "d_self": 14,
+          "d_lichess": 10
+        }
+      ],
+      "seconds": 61.6
+    },
+    "rl_seed2": {
+      "status": "ok",
+      "raw_metrics": {
+        "novel_puzzle_pct": 0.9521484375,
+        "puzzle_pct": 1.025390625,
+        "unique_pct": 20.41015625,
+        "counter_intuitive_pct": 31.15234375,
+        "legal_pct": 99.462890625,
+        "board_distance_self": 14.214285714285714,
+        "board_distance_lichess": 10.428571428571429
+      },
+      "n_legal": 4074,
+      "n_realistic_legal": 4029,
+      "n_puzzles": 42,
+      "n_novel_puzzles": 39,
+      "n_engine_errors": 0,
+      "n_distinct_probe_boards": 4096,
+      "puzzles": [
+        {
+          "fen": "2k5/1Rp2p2/P1r5/7p/3Bn1p1/4P2P/6P1/6K1 b - - 0 1",
+          "best_move": "c6c1",
+          "critical_depth": 5,
+          "gap": 0.6188993218906285,
+          "d_self": 14,
+          "d_lichess": 10
+        },
+        {
+          "fen": "4r2k/2Q3R1/p6P/1p3b2/8/2P2P2/P1q5/6K1 w - - 0 1",
+          "best_move": "g7h7",
+          "critical_depth": 3,
+          "gap": 1.5715939711048539,
+          "d_self": 12,
+          "d_lichess": 10
+        },
+        {
+          "fen": "3r2k1/p4pp1/4n2p/P7/R2pPP2/1r1N3P/1P2K1P1/1R6 b - - 0 1",
+          "best_move": "b3d3",
+          "critical_depth": 4,
+          "gap": 0.5789842248616452,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "rn2r1k1/pp2qpp1/2p4p/3p2N1/3P1Q2/2P3P1/PP3PPR/1K5R w - - 0 1",
+          "best_move": "f4f5",
+          "critical_depth": 8,
+          "gap": 0.5280198558061623,
+          "d_self": 15,
+          "d_lichess": 10
+        },
+        {
+          "fen": "r2q4/1b2brk1/4Q2R/p7/1p1P4/P1P2P2/1P4PP/6K1 w - - 0 1",
+          "best_move": "e6g6",
+          "critical_depth": 3,
+          "gap": 1.3081499116561095,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "N6q/pp1k1p2/2Np2p1/6B1/4P1n1/1BP3pr/PP3PK1/R2Q4 b - - 0 1",
+          "best_move": "h3h2",
+          "critical_depth": 4,
+          "gap": 0.6793212650426208,
+          "d_self": 17,
+          "d_lichess": 13
+        },
+        {
+          "fen": "5rk1/6p1/2p5/p2p4/3P3K/2P2r2/PP2R2P/R5N1 b - - 0 1",
+          "best_move": "f8f4",
+          "critical_depth": 6,
+          "gap": 0.504999160183883,
+          "d_self": 12,
+          "d_lichess": 10
+        },
+        {
+          "fen": "6k1/5pp1/4b2p/3p4/2Q5/r2B3P/3q2P1/4R2K w - - 0 1",
+          "best_move": "c4c8",
+          "critical_depth": 4,
+          "gap": 1.4212525006821113,
+          "d_self": 11,
+          "d_lichess": 7
+        },
+        {
+          "fen": "6k1/3q2bp/pRR1p1p1/6P1/4Pr2/7Q/6P1/6K1 b - - 0 1",
+          "best_move": "d7d4",
+          "critical_depth": 7,
+          "gap": 0.5061544245150282,
+          "d_self": 14,
+          "d_lichess": 10
+        },
+        {
+          "fen": "R7/4p1kp/1q1p2p1/4r3/2P5/1N2bP1P/2P4K/3Q1B2 b - - 0 1",
+          "best_move": "e3f4",
+          "critical_depth": 4,
+          "gap": 0.7633935508466825,
+          "d_self": 17,
+          "d_lichess": 13
+        },
+        {
+          "fen": "2R2bk1/5p2/p5pQ/3qp3/1p1N3P/8/PP3PPK/4r3 b - - 0 1",
+          "best_move": "d5c5",
+          "critical_depth": 5,
+          "gap": 0.8432302294888203,
+          "d_self": 15,
+          "d_lichess": 11
+        },
+        {
+          "fen": "2r5/1Q2brk1/8/6p1/4B3/6NP/PP1q2PK/R7 b - - 0 1",
+          "best_move": "e7d6",
+          "critical_depth": 12,
+          "gap": 0.5437434793732052,
+          "d_self": 14,
+          "d_lichess": 11
+        },
+        {
+          "fen": "3r3k/p4Rpp/1bp1Q3/2q1p3/4P3/2P5/PP1r2PP/5R1K w - - 0 1",
+          "best_move": "b2b4",
+          "critical_depth": 5,
+          "gap": 0.9748216513724725,
+          "d_self": 12,
+          "d_lichess": 9
+        },
+        {
+          "fen": "8/2p1k3/p1P1p3/1p2P3/1P6/P4K2/8/8 w - - 0 1",
+          "best_move": "f3g4",
+          "critical_depth": 6,
+          "gap": 0.7372617234594314,
+          "d_self": 9,
+          "d_lichess": 4
+        },
+        {
+          "fen": "1r2r3/p5k1/2p1q2p/P2N1pp1/3b4/6PP/QP3PB1/3RR1K1 b - - 0 1",
+          "best_move": "e6e1",
+          "critical_depth": 5,
+          "gap": 0.6359210862267464,
+          "d_self": 17,
+          "d_lichess": 13
+        },
+        {
+          "fen": "r1br2k1/pp3p1n/2q1p2Q/8/3p4/3R4/PPP2PPP/4R1K1 w - - 0 1",
+          "best_move": "d3g3",
+          "critical_depth": 3,
+          "gap": 0.7984425363764116,
+          "d_self": 10,
+          "d_lichess": 7
+        },
+        {
+          "fen": "5kr1/6pK/1p2p3/8/3R1p1Q/8/r4q2/8 w - - 0 1",
+          "best_move": "h4d8",
+          "critical_depth": 5,
+          "gap": 0.6299686351246043,
+          "d_self": 12,
+          "d_lichess": 9
+        },
+        {
+          "fen": "r1b2rk1/ppp3b1/4pqQ1/8/8/2PB4/P4PP1/R1B1K2R w - - 0 1",
+          "best_move": "h1h8",
+          "critical_depth": 3,
+          "gap": 0.5243615945962907,
+          "d_self": 13,
+          "d_lichess": 5
+        },
+        {
+          "fen": "8/p4p2/1p1k2p1/PP1p1pPp/3K3P/4PP2/8/8 w - - 0 1",
+          "best_move": "a5b6",
+          "critical_depth": 5,
+          "gap": 0.504999160183883,
+          "d_self": 13,
+          "d_lichess": 7
+        },
+        {
+          "fen": "r2q1rk1/p4pp1/1b2p2p/3pP3/3nN3/3Q3P/PP3PP1/1B1RR1K1 w - - 0 1",
+          "best_move": "e4f6",
+          "critical_depth": 4,
+          "gap": 0.9338194354017391,
+          "d_self": 12,
+          "d_lichess": 9
+        },
+        {
+          "fen": "r2q1rk1/1b2bpp1/1p2p2p/p7/3pN3/P1PQP3/1PB3P1/2KR3R w - - 0 1",
+          "best_move": "e4f6",
+          "critical_depth": 4,
+          "gap": 0.6556646290050396,
+          "d_self": 14,
+          "d_lichess": 11
+        },
+        {
+          "fen": "6rk/p4p1p/2q2Pp1/2p1P3/3pR2Q/7P/P5PK/1r6 w - - 0 1",
+          "best_move": "h4h7",
+          "critical_depth": 4,
+          "gap": 1.4466531119883115,
+          "d_self": 12,
+          "d_lichess": 8
+        },
+        {
+          "fen": "1r4k1/2p3p1/1p1b3Q/p2PprB1/P7/2Pq3P/1P3PR1/6RK b - - 0 1",
+          "best_move": "g7h6",
+          "critical_depth": 5,
+          "gap": 0.717131017998547,
+          "d_self": 18,
+          "d_lichess": 14
+        },
+        {
+          "fen": "3RQ3/1pq3p1/2p2p1p/pk6/1b1R2P1/1P5P/KB3P2/4r2r w - - 0 1",
+          "best_move": "e8g8",
+          "critical_depth": 4,
+          "gap": 0.5493173141938331,
+          "d_self": 18,
+          "d_lichess": 14
+        },
+        {
+          "fen": "5r1k/p6p/2p1Q1p1/8/4Br1q/1P6/P1P3PP/3RR2K b - - 0 1",
+          "best_move": "h4e1",
+          "critical_depth": 4,
+          "gap": 1.6786606843981557,
+          "d_self": 13,
+          "d_lichess": 7
+        },
+        {
+          "fen": "5r2/pp1qn1p1/6k1/3p2N1/3Q4/3n4/PP3PK1/4R3 w - - 0 1",
+          "best_move": "e1e6",
+          "critical_depth": 6,
+          "gap": 0.529307311829946,
+          "d_self": 12,
+          "d_lichess": 11
+        },
+        {
+          "fen": "5r1k/p1Q3pp/8/8/1P6/P7/4q1PP/1R4K1 b - - 0 1",
+          "best_move": "e2f2",
+          "critical_depth": 6,
+          "gap": 1.0239289512333252,
+          "d_self": 9,
+          "d_lichess": 5
+        },
+        {
+          "fen": "2r2rk1/5ppp/p7/2bN4/Pp6/1q6/1B2QPPP/R6K w - - 0 1",
+          "best_move": "d5f6",
+          "critical_depth": 6,
+          "gap": 1.065533613502613,
+          "d_self": 14,
+          "d_lichess": 10
+        },
+        {
+          "fen": "2k1r2r/pp1n1pp1/2pq4/3p4/6B1/2NP4/PPP2PPb/R1BQ1R1K b - - 0 1",
+          "best_move": "h2g1",
+          "critical_depth": 5,
+          "gap": 0.7984425363764116,
+          "d_self": 14,
+          "d_lichess": 8
+        },
+        {
+          "fen": "2rq1r1k/1pN3bp/1n4p1/8/4pB2/7P/PP3PP1/R2QR1K1 b - - 0 1",
+          "best_move": "d8d1",
+          "critical_depth": 5,
+          "gap": 0.5956227798354149,
+          "d_self": 14,
+          "d_lichess": 10
+        },
+        {
+          "fen": "7k/p2Q2p1/5p2/7p/2PP2qP/1r4P1/5R1K/4R3 b - - 0 1",
+          "best_move": "g4d7",
+          "critical_depth": 4,
+          "gap": 0.680641910989803,
+          "d_self": 15,
+          "d_lichess": 10
+        },
+        {
+          "fen": "1q3rk1/p2b1R2/1b2n2p/3p4/8/P1rB2PP/5QPK/1N2R3 w - - 0 1",
+          "best_move": "d3h7",
+          "critical_depth": 6,
+          "gap": 1.140818051889139,
+          "d_self": 17,
+          "d_lichess": 14
+        },
+        {
+          "fen": "r1r4k/4bp2/1q2pn1P/3pP1p1/p2P4/1pP1B1Q1/1P4P1/1K3R1R w - - 0 1",
+          "best_move": "e5f6",
+          "critical_depth": 7,
+          "gap": 0.5907718945070212,
+          "d_self": 19,
+          "d_lichess": 16
+        },
+        {
+          "fen": "2kr3r/2p2p2/1pq1b2p/RN4p1/8/4B1PP/2P1PP2/Q5K1 w - - 0 1",
+          "best_move": "b5a7",
+          "critical_depth": 5,
+          "gap": 0.6308891485667203,
+          "d_self": 18,
+          "d_lichess": 13
+        },
+        {
+          "fen": "3r2k1/2p2pp1/p2b4/1p5p/1P2rN2/P2P1qPb/2Q2P1P/3R1RK1 w - - 0 1",
+          "best_move": "f4h3",
+          "critical_depth": 6,
+          "gap": 0.5834569548032043,
+          "d_self": 16,
+          "d_lichess": 12
+        },
+        {
+          "fen": "2r3k1/1Q4pp/p1r5/1p1p4/3Pp3/P1P3P1/1B3RK1/3q4 w - - 0 1",
+          "best_move": "b7f7",
+          "critical_depth": 10,
+          "gap": 1.6029403184476558,
+          "d_self": 15,
+          "d_lichess": 11
+        },
+        {
+          "fen": "4rrk1/pp5p/4N1p1/3R4/5b2/2P2R1Q/Pq4PP/6K1 w - - 0 1",
+          "best_move": "h3h7",
+          "critical_depth": 5,
+          "gap": 1.6325293535900076,
+          "d_self": 12,
+          "d_lichess": 10
+        },
+        {
+          "fen": "2rq1r2/pb3pp1/1p2p2k/6NP/3p2n1/2PQ4/PP3P2/R3K2R w - - 0 1",
+          "best_move": "g5f7",
+          "critical_depth": 4,
+          "gap": 1.3716192402447795,
+          "d_self": 10,
+          "d_lichess": 10
+        },
+        {
+          "fen": "3r2rk/p3Np1p/1b3Pp1/2p1P3/p7/2P1R2R/1P4PP/7K w - - 0 1",
+          "best_move": "h3h7",
+          "critical_depth": 5,
+          "gap": 0.5802630136483431,
+          "d_self": 13,
+          "d_lichess": 12
+        },
+        {
+          "fen": "5k2/p4p2/2p1pP2/4b3/6R1/P4B2/1q1r3P/4QR1K b - - 0 1",
+          "best_move": "d2h2",
+          "critical_depth": 7,
+          "gap": 1.6855516859851374,
+          "d_self": 16,
+          "d_lichess": 13
+        },
+        {
+          "fen": "r2q3k/bpp2Q1p/p2p2np/4p3/1PP1N3/P2P3P/5P2/3K2R1 w - - 0 1",
+          "best_move": "g1g6",
+          "critical_depth": 4,
+          "gap": 0.9660189445914817,
+          "d_self": 18,
+          "d_lichess": 12
+        },
+        {
+          "fen": "4q3/1RR1nr1r/4pk2/p2p1pp1/P2P4/B2QP1p1/3N2P1/6K1 b - - 0 1",
+          "best_move": "h7h1",
+          "critical_depth": 12,
+          "gap": 0.8657394024175923,
+          "d_self": 19,
+          "d_lichess": 15
+        }
+      ],
+      "seconds": 60.5
+    },
+    "rl_transformer_scaled": {
+      "status": "failed: missing checkpoints/hardening_B/rl_transformer_scaled/generator.pt"
+    }
+  }
+}

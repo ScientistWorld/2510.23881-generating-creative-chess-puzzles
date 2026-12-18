@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "scaled_puzzle_generation": {
+      "results": {
+        "check_broken_file": {
+          "board_distance_lichess": 0.0,
+          "board_distance_self": 0.0,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "novel_puzzle_pct": 0.0,
+          "puzzle_pct": 0.0,
+          "unique_pct": 0.0
+        },
+        "rl_transformer_scaled": {
+          "board_distance_lichess": 0.0,
+          "board_distance_self": 0.0,
+          "counter_intuitive_pct": 0.0,
+          "legal_pct": 0.0,
+          "novel_puzzle_pct": 0.0,
+          "puzzle_pct": 0.0,
+          "unique_pct": 0.0
+        }
+      }
+    }
+  }
+}

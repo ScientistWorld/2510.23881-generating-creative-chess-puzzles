@@ -24,8 +24,10 @@ Per method:
     every board in the hash-pinned Lichess puzzle corpus.
 
 Failure handling: a missing / malformed / over-size generator, non-finite
-weights or logits, an unverifiable Lichess corpus, or zero novel puzzles
-(the task was not solved) all produce the worst value in every metric.
+weights or logits, an unverifiable Lichess corpus, zero novel puzzles (the
+task was not solved), or qualified puzzles that are mostly copies (fewer than
+``NOVEL_SHARE_MIN`` of them novel: collapse onto a few boards or memorised
+Lichess puzzles) all produce the worst value in every metric.
 
 This file is self-contained (no imports from eval/test or method/).
 """
@@ -70,6 +72,7 @@ CNT_W_CRITICAL = 0.8  # paper weights: critical point 0.8, capture material 0.1
 CNT_W_CAPTURE = 0.1
 CNT_THRESHOLD = 0.1  # paper tau_cnt
 NOVELTY_MIN_DIST = 6  # squares (+1 if side to move differs); paper tau_board = 6
+NOVEL_SHARE_MIN = 0.5  # >= half of the qualified puzzles must be novel, else the output is copies
 
 MAX_PARAMS = 16_000_000
 MAX_FILE_BYTES = 256 * 1024 * 1024
@@ -699,6 +702,10 @@ def score_method(name: str, gen_path: Path, pool: EnginePool, corpus: NoveltyInd
     if not novel:
         details["status"] = "failed: no novel qualified puzzle among the probes"
         return dict(WORST), details
+    if len(novel) < NOVEL_SHARE_MIN * len(puzzles):
+        details["status"] = (f"failed: only {len(novel)} of {len(puzzles)} qualified puzzles are novel "
+                             f"(< {NOVEL_SHARE_MIN:.0%}); the output is dominated by copies")
+        return dict(WORST), details
     return row, details
 
 
@@ -745,6 +752,7 @@ def main() -> None:
     details: dict = {"protocol": {
         "slice": SLICE, "n_total": N_TOTAL, "n_probe": N_PROBE, "engine_depth": ENGINE_DEPTH,
         "unique_gap": UNIQUE_GAP, "cnt_threshold": CNT_THRESHOLD, "novelty_min_dist": NOVELTY_MIN_DIST,
+        "novel_share_min": NOVEL_SHARE_MIN,
     }, "methods": {}}
     write_scores(scores_path, rows)  # every listed method starts at its worst value
 

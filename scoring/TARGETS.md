@@ -1,16 +1,23 @@
 # Evaluation Targets
 
+All targets come from one experiment, `scaled_puzzle_generation`, scored on
+generator samples drawn by the evaluator (see `briefing/evaluation.md`).
+
 ## Primary: scaled_puzzle_generation
-Tests whether generated chess positions satisfy the central puzzle-quality condition.
-- **Metric**: `puzzle_pct` (higher is better)
-- **Run**: `bash scripts/evaluate.sh <method_name> <predictions.csv>`
+Share of generated boards that are novel qualified puzzles (unique and
+counter-intuitive, legal, realistic, at least 6 squares from every other draw
+and from every Lichess puzzle).
+- **Metric**: `novel_puzzle_pct` (higher is better)
+- **Run**: `bash scripts/evaluate_test.sh` (hidden test, no arguments) / `bash scripts/evaluate_train.sh` (visible train slice)
 
 ## Constraint: scaled_puzzle_generation
-Tests whether gains are achieved while preserving legal, non-collapsed, novel outputs.
-- **Metrics**: `legal_pct`, `board_distance_self`, and `board_distance_seed` (higher is better)
-- **Run**: `bash scripts/evaluate.sh <method_name> <predictions.csv>`
+Gains must not come from illegal boards, collapse onto near-duplicates, or
+drift towards copies of the training corpus.
+- **Metrics**: `legal_pct`, `board_distance_self`, `board_distance_lichess` (higher is better)
+- **Run**: same commands
 
-## Supporting: scaled_puzzle_generation
-Separates the two ingredients of a qualified puzzle.
-- **Metrics**: `unique_pct`, `counter_intuitive_pct`, and `mean_counter_reward` (higher is better)
-- **Run**: `bash scripts/evaluate.sh <method_name> <predictions.csv>`
+## Diagnostics (coefficient 0): scaled_puzzle_generation
+Show where puzzles are lost. They are not ranked, because copies count in
+them.
+- **Metrics**: `puzzle_pct`, `unique_pct`, `counter_intuitive_pct`
+- **Run**: same commands

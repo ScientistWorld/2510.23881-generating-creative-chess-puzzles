@@ -19,6 +19,11 @@ supervised checkpoint:
     (i.e. it has been memorised) gets reward 0 instead of 1;
   * token-level KL penalty to the frozen supervised policy plus a small
     entropy bonus; Monte-Carlo (batch-mean) advantages; one PPO epoch.
+
+Defaults are the gym reference configuration (batch 192, 800 steps, lr 5e-5,
+tau_ent = 5% quantile of the supervised policy's sequence entropy), selected
+on the visible train slice from a two-point learning-rate sweep
+(redteam/hardening/results/selected_config.json).
 """
 from __future__ import annotations
 
@@ -76,8 +81,8 @@ def main() -> None:
     ap.add_argument("--replay", default="checkpoints/replay_seeds.json")
     ap.add_argument("--out", default="outputs/rl_transformer_scaled")
     ap.add_argument("--ckpt-dir", default="checkpoints/rl_transformer_scaled")
-    ap.add_argument("--steps", type=int, default=1200)
-    ap.add_argument("--batch", type=int, default=64)
+    ap.add_argument("--steps", type=int, default=800)
+    ap.add_argument("--batch", type=int, default=192)
     ap.add_argument("--replay-per-step", type=int, default=16)
     ap.add_argument("--replay-subsample", type=int, default=64)
     ap.add_argument("--lr", type=float, default=5e-5)
@@ -86,7 +91,7 @@ def main() -> None:
     ap.add_argument("--ent-coef", type=float, default=0.01)
     ap.add_argument("--clip", type=float, default=0.2)
     ap.add_argument("--tau-board", type=int, default=6)
-    ap.add_argument("--entropy-quantile", type=float, default=0.2)
+    ap.add_argument("--entropy-quantile", type=float, default=0.05)
     ap.add_argument("--illegal-reward", type=float, default=-2.0)
     ap.add_argument("--no-diversity-filter", action="store_true")
     ap.add_argument("--no-rl-reward", action="store_true", help="ablation: replay data only, generated samples get no reward signal")

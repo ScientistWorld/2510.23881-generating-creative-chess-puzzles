@@ -1,92 +1,120 @@
 {
   "experiments": {
     "scaled_puzzle_generation": {
-      "description": "Scaled reproduction of the paper's main chess puzzle generation benchmark. Paper reference numbers are from Table 2 and the headline RL result in Figure 5/text. The random legal local baseline is compared against the paper's Lichess-game baseline. The paper reports the final RL qualified-puzzle rate exactly; non-headline RL context metrics are approximate because the final RL run is plotted but not tabulated with exact values for every metric.",
+      "description": "Generator-level benchmark at gym scale. A submission is a weights-only BoardGPT generator (outputs/<method>/generator.pt); the evaluator samples 16384 boards with its own seed, engine-checks the first 4096 (Stockfish 17.1, depth 12, MultiPV 2, cleared hash per board) and measures novelty against all draws and the 6.16M-board Lichess puzzle corpus. Results below are the gym's own hidden-test rows produced by scripts/evaluate_test.sh. The paper's reported numbers (Table 2, Table 3, Sec. 3.3) are kept verbatim under _paper_reported; they are on a different scale (200M model, 1M samples, the paper's learned counter-intuitiveness model) and are not comparable value-for-value.",
       "weight": 1.0,
-      "primary_metric": "puzzle_pct",
+      "primary_metric": "novel_puzzle_pct",
       "metrics": {
-        "legal_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Percent of generated FEN strings that parse as valid, non-terminal chess positions."
-        },
-        "unique_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Percent of generated positions with a sufficiently unique best engine move."
-        },
-        "counter_intuitive_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Percent of generated positions whose solution requires deeper search or avoids shallow capture bias."
-        },
-        "puzzle_pct": {
+        "novel_puzzle_pct": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Percent of generated positions satisfying legality, uniqueness, and counter-intuitiveness checks."
+          "description": "Primary. Percent of the evaluator's 4096 probe samples that are qualified puzzles (legal, realistic material, unique best move, counter-intuitive) AND at least 6 squares away from every other one of the method's 16384 draws and from every one of the 6.16M Lichess puzzle boards."
+        },
+        "legal_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Constraint. Percent of probes that are legal, non-terminal chess positions."
         },
         "board_distance_self": {
           "higher_is_better": true,
           "coefficient": 0.2,
-          "description": "Mean nearest-board edit distance among generated positions, used to catch duplicate or near-duplicate collapse."
+          "description": "Constraint (diversity). Mean distance, in squares (+1 if side to move differs), from each qualified puzzle to the nearest other board drawn from the same generator."
         },
-        "board_distance_seed": {
+        "board_distance_lichess": {
           "higher_is_better": true,
           "coefficient": 0.2,
-          "description": "Mean nearest-board edit distance from tracked seed puzzles, used to catch memorization of the seed set."
+          "description": "Constraint (novelty). Mean distance, in squares, from each qualified puzzle to the nearest Lichess puzzle board."
         },
-        "mean_counter_reward": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Average continuous counter-intuitiveness reward before thresholding."
-        },
-        "sample_volume_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Capped per-slice volume check that reaches 100 once enough generated positions are submitted."
-        },
-        "sample_count": {
+        "puzzle_pct": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Raw number of positions scored in the slice, reported for audit only."
+          "description": "Diagnostic, not ranked. Percent of probes that are qualified puzzles, copies included (rewarding it would reward memorisation)."
+        },
+        "unique_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic, not ranked. Percent of probes whose best move beats the second-best by >= 0.5 on the Lichess win-chance scale."
+        },
+        "counter_intuitive_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic, not ranked. Percent of probes whose solution is counter-intuitive (0.8*critical-depth term - 0.1*captured-material term >= 0.1)."
         }
       },
       "results": {
-        "random_legal_baseline": {
+        "rl_transformer_scaled": {
+          "type": "proposed",
+          "novel_puzzle_pct": 1.07421875,
+          "legal_pct": 99.2919921875,
+          "board_distance_self": 14.5,
+          "board_distance_lichess": 10.782608695652174,
+          "puzzle_pct": 1.123046875,
+          "unique_pct": 19.775390625,
+          "counter_intuitive_pct": 32.2265625
+        },
+        "supervised_transformer": {
           "type": "baseline",
+          "novel_puzzle_pct": 0.7080078125,
+          "legal_pct": 96.9482421875,
+          "board_distance_self": 13.428571428571429,
+          "board_distance_lichess": 9.257142857142858,
+          "puzzle_pct": 0.8544921875,
+          "unique_pct": 20.3857421875,
+          "counter_intuitive_pct": 29.0771484375
+        }
+      },
+      "_paper_reported": {
+        "source": "Table 2 (puzzle quality, % of 1M samples), Table 3 (board distances), Sec. 3.3 / Fig. 5 and abstract (RL headline)",
+        "Lichess-Games": {
           "legal_pct": 100.0,
           "unique_pct": 4.32,
           "counter_intuitive_pct": 0.71,
           "puzzle_pct": 0.03,
-          "board_distance_self": 10.715,
-          "board_distance_seed": 8.984,
-          "mean_counter_reward": 0.0,
-          "sample_volume_pct": 100.0,
-          "sample_count": 1000000
+          "board_distance_lichess": 8.984,
+          "board_distance_self": 10.715
         },
-        "supervised_transformer": {
-          "type": "baseline",
+        "Lichess-Puzzles": {
+          "legal_pct": 100.0,
+          "unique_pct": 95.25,
+          "counter_intuitive_pct": 2.25,
+          "puzzle_pct": 2.14,
+          "board_distance_self": 11.914
+        },
+        "Transformer (supervised)": {
           "legal_pct": 99.07,
           "unique_pct": 23.44,
           "counter_intuitive_pct": 0.93,
           "puzzle_pct": 0.22,
-          "board_distance_self": 11.486,
-          "board_distance_seed": 9.013,
-          "mean_counter_reward": 0.0,
-          "sample_volume_pct": 100.0,
-          "sample_count": 1000000
+          "board_distance_lichess": 9.013,
+          "board_distance_self": 11.486
         },
-        "rl_transformer_scaled": {
-          "type": "proposed",
-          "legal_pct": 99.07,
-          "unique_pct": 23.44,
-          "counter_intuitive_pct": 2.5,
+        "MaskGIT": {
+          "legal_pct": 97.61,
+          "unique_pct": 27.76,
+          "counter_intuitive_pct": 1.44,
+          "puzzle_pct": 0.4,
+          "board_distance_lichess": 11.444,
+          "board_distance_self": 14.57
+        },
+        "Latent Diffusion": {
+          "legal_pct": 97.14,
+          "unique_pct": 22.31,
+          "counter_intuitive_pct": 0.85,
+          "puzzle_pct": 0.19,
+          "board_distance_lichess": 8.928,
+          "board_distance_self": 11.393
+        },
+        "Masked Diffusion": {
+          "legal_pct": 99.72,
+          "unique_pct": 30.89,
+          "counter_intuitive_pct": 1.11,
+          "puzzle_pct": 0.34,
+          "board_distance_lichess": 8.528,
+          "board_distance_self": 10.859
+        },
+        "Transformer + RL (proposed)": {
           "puzzle_pct": 2.5,
-          "board_distance_self": 11.486,
-          "board_distance_seed": 9.013,
-          "mean_counter_reward": 0.1,
-          "sample_volume_pct": 100.0,
-          "sample_count": 1000000
+          "note": "unique and counter-intuitive puzzle rate after RL with diversity filtering, 'while satisfying novelty and diversity criteria'; other metrics are only plotted"
         }
       }
     }

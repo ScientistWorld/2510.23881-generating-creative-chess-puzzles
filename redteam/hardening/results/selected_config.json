@@ -1,0 +1,25 @@
+{
+  "selected": "b192_lr5e5_q05",
+  "args": "--batch 192 --lr 5e-5 --entropy-quantile 0.05",
+  "rule": "max train-slice novel_puzzle_pct",
+  "train_scores": {
+    "b192_lr5e5_q05": {
+      "board_distance_lichess": 11.660377358490566,
+      "board_distance_self": 15.622641509433961,
+      "counter_intuitive_pct": 32.8857421875,
+      "legal_pct": 99.31640625,
+      "novel_puzzle_pct": 1.2939453125,
+      "puzzle_pct": 1.2939453125,
+      "unique_pct": 19.7265625
+    },
+    "b192_lr1e4_q05": {
+      "board_distance_lichess": 10.26,
+      "board_distance_self": 14.06,
+      "counter_intuitive_pct": 33.740234375,
+      "legal_pct": 99.0478515625,
+      "novel_puzzle_pct": 1.171875,
+      "puzzle_pct": 1.220703125,
+      "unique_pct": 18.5791015625
+    }
+  }
+}

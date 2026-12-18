@@ -1,23 +1,54 @@
 # Train/Test Evaluation Design Notes
 
+## Design (after hardening)
+
+- **What is scored.** A weights-only generator,
+  `outputs/<method>/generator.pt`, for the fixed `BoardGPT` family (at most
+  16M parameters). Both evaluators load it with
+  `torch.load(weights_only=True)`, draw 16384 boards with their own seeded
+  inverse-CDF sampler, and engine-check the first 4096. A method cannot pick,
+  filter, reorder or steer the boards that are scored, and the evaluators
+  never read numbers a method writes.
+- **Train vs test.** `eval/train/evaluate.py` and `eval/test/evaluate.py` are
+  self-contained copies that share no code. They differ only in the sampling
+  seed (train 1234567, test 90210417), and the train copy can also merge
+  single methods (`--only`). Both slices measure the same quantity at the same
+  difficulty. The test seed is not visible to the train evaluator.
+- **Context-free engine.** A raw UCI driver sends `ucinewgame` and `isready`
+  before every board, with 1 thread, 16 MB hash, `MultiPV 2`, depth 12 and a
+  1.5M node cap. Verdicts do not depend on order, worker or the other methods
+  (checked: reversed order, test/train/method copies, byte copy of the
+  reference gives identical rows). Each distinct board is searched once.
+  There is no wall-clock limit in the scoring path, only a 300 s hang guard.
+- **Novelty.** A board is novel if it differs in at least 6 squares (paper
+  τ_board = 6) from every other draw and from all 6,157,341 boards of the
+  pinned, sha256-verified Lichess archive. The distances are exact integers,
+  computed on the GPU, and identical to the CPU path (checked in
+  `redteam/hardening/smoke_check.py`).
+- **Failures score worst.** These all give 0 in every metric: a missing,
+  malformed or oversize file, an invalid config, non-finite weights or logits,
+  no novel qualified puzzle, fewer than half of the qualified puzzles novel
+  (copies dominate), or an unverifiable corpus. The test scores every
+  `outputs/*/` plus the canonical `rl_transformer_scaled` slot, deletes the
+  old score file first, writes worst rows up front, and rewrites atomically.
+- **Ranking.** `novel_puzzle_pct` (coefficient 1.0) is the benefit.
+  `legal_pct` (0.1), `board_distance_self` (0.2) and `board_distance_lichess`
+  (0.2) are constraints. The raw puzzle, unique and counter-intuitive rates
+  are diagnostics with coefficient 0, because copies count in them.
+
 ## Checked
 
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The test script invokes `eval/test/evaluate.py` and writes `scoring/scores_test.json`; the train script invokes `eval/train/evaluate.py` and writes `scoring/scores_train.json`.
-- Checked for hardcoded method defaults in the split scripts. The split evaluators discover `outputs/*/predictions.csv` artifacts or reuse the train manifest for test scoring.
-- Checked for train/test cross-imports with grep. The split evaluators only import the neutral `eval/chess_metrics.py` helper, not each other.
-- Checked for forbidden paper-agreement metric names. The scored metric names measure chess puzzle quality and constraints, not distance from paper-reported numbers.
-- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` are absent.
-- Ran `bash -n` on both split shell scripts.
+- `bash -n` / `py_compile` on all scripts. `python validate.py` passes.
+- `eval/` does not import from `method/`, and no method name is hardcoded
+  apart from the canonical reference slot.
+- A pre-written forged `scores_test.json` (perfect rows for the reference and
+  for a new name) does not survive a hidden-test run.
 
-## Changed
+## Residual concerns
 
-- Fixed the split from two independent hash samples into a true complementary partition. Train now keeps positions with `split_value < 0.5`; test keeps positions with `split_value >= 0.5` using the same salt. This makes a method that overfits the visible hash slice visibly fail on the held-out complement instead of benefiting from overlap between two independently salted samples.
-- Added `sample_volume_pct`, a capped per-slice volume metric. It reaches 100 once a slice has at least 24 generated positions, so tiny curated submissions are penalized without rewarding arbitrarily large CSV files.
-- Added manifest metadata recording the exact selection rule and minimum slice sample count for both slices.
-- Added required `description` fields for every metric in `scoring/reference.json`.
-
-## Runtime Concerns For Next Iteration
-
-- Verify that typical 64-row prediction artifacts still put enough rows in each half of the hash partition. The cap is set at 24 per slice to allow normal binomial variation, but this should be confirmed when runtime evaluation is allowed.
-- Verify that `sample_volume_pct` appears in both `scores_train.json` and `scores_test.json` after split evaluation. The canonical unsplit evaluator was not edited in this design-only pass.
-- Watch for metric saturation: `legal_pct` may be near 100 for constrained generators, so shortcut resistance depends mostly on `puzzle_pct`, `unique_pct`, counter-intuitiveness metrics, seed/self board distance, and the new capped volume check.
+- Statistical resolution is limited: the reference has about 45 novel
+  puzzles per 4096 probes, so differences of about 0.3 points between
+  single runs are within noise (see `HARDENING.md`).
+- The protocol is a depth-12 approximation of the paper's search-statistics
+  model. Positions that exploit depth-12 Stockfish blind spots would count
+  as puzzles.
