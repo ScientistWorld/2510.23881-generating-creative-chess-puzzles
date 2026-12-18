@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening round 2: smoke check (incl. exact GPU novelty index), 48k-board replay scan, RL reference with the paper's entropy filter applied to replay rows, test+train scoring of reference/baseline, then weaker/better variants, shortcuts (incl. mixed memorizer), forged-score check, two extra seeds, and train-slice scoring of the variants (all resumable, ~4h)"
