@@ -240,90 +240,447 @@ same recipe spread by about 0.1–0.15 points. Confirm differences below about
 
 # Reproduction Log
 
-## Hardening rebuild (2026-12-18) — current state
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 15m | **GPU**: 0.0h
 
-The gym was rebuilt after the redteam audit; `HARDENING.md` is the
-authoritative description. Everything below this section describes the
-pre-hardening CSV-based gym (`predictions.csv`, `data/seed_puzzles.csv`,
-`eval/chess_metrics.py`, random-legal baseline). Those files no longer exist.
+<details>
+<summary>Progress Log</summary>
 
-- **Submission:** a weights-only `BoardGPT` generator; the evaluator samples it (16384 draws, 4096 engine-checked).
-- **Engine and novelty:** depth-12 Stockfish with a cleared hash per board; novelty against the pinned 6.16M-board Lichess corpus and the generator's own draws.
-- **Primary metric:** `novel_puzzle_pct`.
-- **Method:** supervised BoardGPT on all Lichess puzzle boards, then the paper's RL (critic-free PPO, outcome reward, diversity filter including replay entropy filtering, KL, piece regularisation). RL hyper-parameters were selected on the train slice.
-- **Results:** hidden test RL 1.07% against supervised 0.71% novel puzzles (train 1.29 against 0.78); seeds 1.07 / 1.17 / 0.95; 2× RL 1.71%; without the diversity filter RL collapses (92% raw puzzles, 2% novel) and is gated to worst. All shortcuts score worst.
+<!-- Write your progress here -->
 
-## Pre-hardening log
+</details>
 
-## What Works
+### Iteration 1: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 54m | **GPU**: 1.0h
+- **Jobs**: 3 total (1 completed, 2 failed)
 
-Audited the inherited workspace and found only template scaffolding. Added a scaled implementation of the paper's actual computation: FEN tokenization, a decoder-only autoregressive transformer, supervised pretraining on seed puzzle positions, critic-free PPO-style outcome-reward updates, replay/diversity filtering, KL regularization, piece-count realism checks, random legal baseline generation, and an independent evaluator.
+<details>
+<summary>Progress Log</summary>
 
-Continuation audit on 2026-06-06 found that the implementation is a recognizable scaled version of the paper's method rather than a surrogate, and `eval/` does not import from `method/`. The audit also found an important scoring bug: the critical-depth reward counted positions as counter-intuitive even when the shallowest Stockfish search already found the final move, which inflated the random baseline's counter-intuitive rate. This is now fixed by making depth-1 agreement produce zero critical-depth reward.
+### [2026-06-05 00:00] - none
+- Audited inherited workspace and found no real method/eval implementation.
+- Added scaled implementation and scripts, but no compute job has completed yet.
 
-Continuation audit on 2026-06-07 restored the milestone to `core_claim_plus` after the reset. The audit found the method and evaluator intact: the code implements the paper's autoregressive transformer, Lichess puzzle-board preprocessing, sparse engine-based outcome reward, critic-free PPO-style update, KL anchoring, replay/diversity filtering, piece-count realism constraint, and final Stockfish-ranked candidate selection. `python validate.py --compare`, Python compilation, and shell syntax checks pass. The only local issue observed was that the login-node Python lacks `python-chess`; the packaged container setup already installs `python-chess`, `torch`, `zstandard`, and Stockfish, and previous jobs ran successfully in that environment.
+### [2026-06-05 08:20] - none
+- First compute job built the container and generated baseline predictions.
+- Job failed during evaluator score conversion before the method ran; fixed the evaluator and reduced smoke-run sample counts.
 
-## Results
+### [2026-06-05 08:17] - method_runs
+- Smoke job `d4c3ae63-fcd` completed end-to-end in the container.
+- The scaled autoregressive transformer plus critic-free PPO loop trained, generated outputs, and was scored by independent evaluation.
+- The run did not support the core claim yet: `rl_transformer_scaled` produced `puzzle_pct=0.0`, so the next run increases pretraining, uses deeper Stockfish scoring, and reports supervised and RL outputs separately.
 
-Job `a30fe6cf-cb1` built the container, installed dependencies, and generated baseline predictions, but failed inside `eval/chess_metrics.py` before method training because `score_to_win_chance` handled the wrong python-chess score type.
+</details>
 
-Job `d4c3ae63-fcd` completed the full pipeline and establishes `method_runs`. The random legal baseline scored `legal_pct=100.0`, `unique_pct=0.0`, `counter_intuitive_pct=100.0`, and `puzzle_pct=0.0` on 8 samples. The scaled RL transformer scored `legal_pct=20.0`, `unique_pct=0.0`, `counter_intuitive_pct=20.0`, and `puzzle_pct=0.0` on 10 scored outputs. These numbers are real evaluator outputs, but they do not support the core claim.
+### Iteration 1: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 30m | **GPU**: 1.0h
+- **Jobs**: 3 total (1 completed, 2 failed)
 
-Cancelled job `3ac82c52-97b` after 40 minutes because it produced only the random baseline outputs and no method progress logs. The partial result is still useful: after fixing the critical-depth reward, the random legal baseline scored `counter_intuitive_pct=0.0` and `puzzle_pct=0.0` on 16 samples, confirming that the earlier 100% counter-intuitive baseline was an evaluator bug.
+<details>
+<summary>Progress Log</summary>
 
-Cancelled job `79e182d4-66d` after 20 minutes because it again wrote only the random baseline score and never reached the method logs. The local artifact pattern indicates the baseline evaluator completed scoring, then did not return control to the shell. I patched Stockfish shutdown to use an explicit nonblocking close path, registered the atexit handler only once, explicitly close the engine after evaluation and method selection, and added phase logs around every script command.
+### [2026-06-05 00:00] - none
+- Audited inherited workspace and found no real method/eval implementation.
+- Added scaled implementation and scripts, but no compute job has completed yet.
 
-Job `92400319-558` completed after the teardown fix and verified the full script path. It scored the random legal baseline, supervised transformer, and RL transformer in one run. The random baseline remained at `legal_pct=100.0`, `puzzle_pct=0.0`; both transformer outputs had `legal_pct=0.0` and `puzzle_pct=0.0`. This keeps the milestone at `method_runs`, not `core_claim`. The failure mode was malformed raw FEN text, so I replaced the method representation with a fixed 64-square board sequence plus side-to-move and added constrained token sampling over that representation.
+### [2026-06-05 08:20] - none
+- First compute job built the container and generated baseline predictions.
+- Job failed during evaluator score conversion before the method ran; fixed the evaluator and reduced smoke-run sample counts.
 
-Job `142f28bb-017` completed with the fixed board representation. PPO rollout legality improved substantially during training, reaching up to `legal_rate=0.75` in one batch, but the low-temperature final sampler collapsed to the repeated invalid board `8/8/8/8/8/8/8/6Kk b - - 0 1`. Final scores were still `legal_pct=0.0` and `puzzle_pct=0.0` for both supervised and RL outputs, so the result remains below `core_claim`.
+### [2026-06-05 08:17] - method_runs
+- Smoke job `d4c3ae63-fcd` completed end-to-end in the container.
+- The scaled autoregressive transformer plus critic-free PPO loop trained, generated outputs, and was scored by independent evaluation.
+- The run did not support the core claim yet: `rl_transformer_scaled` produced `puzzle_pct=0.0`, so the next run increases pretraining, uses deeper Stockfish scoring, and reports supervised and RL outputs separately.
 
-Job `6ffc51cf-7ee` completed after adding minimum-material and king-adjacency constraints. This is the strongest run so far: `rl_transformer_scaled` reached `legal_pct=100.0`, `unique_pct=60.42`, `counter_intuitive_pct=10.42`, and `mean_counter_reward=0.021`, compared with supervised `legal_pct=72.92`, `unique_pct=4.17`, `counter_intuitive_pct=2.08`. However, `puzzle_pct` remained `0.0` because sampled positions were either unique or counter-intuitive, but not both. This is still `method_runs`, not `core_claim`.
+</details>
 
-Before the replay-assisted retry, local validation passed with the current artifacts: Python compilation, shell syntax checks, `git diff --check`, and `python validate.py --compare`. The comparison confirms the scorer is honest and that the remaining gap is the qualified-puzzle conjunction rather than legality, diversity, or evaluator wiring.
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 2.4h | **GPU**: 2.3h
+- **Jobs**: 13 total (8 completed, 2 failed)
 
-Job `c8d341e6-c87` completed the first high-quality replay attempt. RL still improved over supervised and the random baseline, with `legal_pct=100.0`, `unique_pct=42.19`, `counter_intuitive_pct=17.19`, and `mean_counter_reward=0.104`, but `puzzle_pct` stayed `0.0`. The replay scan produced no qualified seeds. Reviewing the paper revealed the cause: Lichess Puzzler's raw `FEN` column is before the opponent's move, and the paper applies the first move in `Moves` to get the actual puzzle board. The loader now implements this `after_first_move` preprocessing by default.
+<details>
+<summary>Progress Log</summary>
 
-Job `931b2d5b-09f` completed with paper-correct Lichess puzzle-board preprocessing. The replay scan now found 6 qualified Lichess boards, confirming the data protocol fix. Final RL outputs still had `legal_pct=100.0`, `unique_pct=43.75`, `counter_intuitive_pct=18.75`, and `puzzle_pct=0.0`; rollout history showed zero positive reward batches. At this scale the qualified replay set is too small and sparse when mixed into thousands of ordinary positions, so the next run adds a bounded replay-only supervised warmup before PPO while keeping the paper's data-mixture and sparse outcome-reward structure.
+### [2026-06-05 00:00] - none
+- Audited inherited workspace and found no real method/eval implementation.
+- Added scaled implementation and scripts, but no compute job has completed yet.
 
-Job `7e0d8e8f-977` completed the replay-warmup attempt and produced the first positive qualified-puzzle output: `rl_transformer_scaled` reached `legal_pct=100.0`, `unique_pct=57.81`, `counter_intuitive_pct=6.25`, and `puzzle_pct=1.56`, beating the random legal baseline's `puzzle_pct=0.0`. However, the `supervised_transformer` artifact was emitted after the replay warmup rather than immediately after ordinary supervised pretraining, so it was not a clean supervised baseline and scored `puzzle_pct=10.94`. The code now writes `supervised_predictions.csv` before replay warmup; the next run will rescore the same method with honest baseline separation.
+### [2026-06-05 08:20] - none
+- First compute job built the container and generated baseline predictions.
+- Job failed during evaluator score conversion before the method ran; fixed the evaluator and reduced smoke-run sample counts.
 
-Job `97284b63-477` was cancelled after it completed pure supervised sampling, high-quality replay warmup, and all 32 RL steps, then stalled in final Stockfish-ranked candidate selection. The local mirrored stdout showed the last line was `[method] collecting final ranked candidates`; no final method scores were written beyond the random baseline. I bounded the final best-of-N pool to 768 generated candidates, lowered the default pool multiplier from 64 to 12, added progress logs inside candidate selection, and delete stale method artifacts at the beginning of each method run so a cancelled run cannot leave old `predictions.csv` files behind.
+### [2026-06-05 08:17] - method_runs
+- Smoke job `d4c3ae63-fcd` completed end-to-end in the container.
+- The scaled autoregressive transformer plus critic-free PPO loop trained, generated outputs, and was scored by independent evaluation.
+- The run did not support the core claim yet: `rl_transformer_scaled` produced `puzzle_pct=0.0`, so the next run increases pretraining, uses deeper Stockfish scoring, and reports supervised and RL outputs separately.
 
-Job `e394be6c-a2f` completed the bounded clean-baseline replay/PPO run and establishes `core_claim`. The random legal baseline scored `legal_pct=100.0`, `unique_pct=1.5625`, `counter_intuitive_pct=1.5625`, and `puzzle_pct=0.0`. The clean pure-supervised transformer, sampled before replay warmup, scored `legal_pct=78.125`, `unique_pct=1.5625`, `counter_intuitive_pct=3.125`, and `puzzle_pct=0.0`. The full scaled method scored `legal_pct=100.0`, `unique_pct=45.3125`, `counter_intuitive_pct=4.6875`, `mean_counter_reward=0.01875`, and `puzzle_pct=1.5625` on 64 generated samples. This demonstrates a positive qualified-puzzle rate above both implemented baselines while preserving the legality constraint.
+### [2026-06-06 21:45] - method_runs
+- Continuation audit found the method implementation is a scaled but recognizable implementation of the paper's FEN transformer plus critic-free PPO with engine rewards.
+- Fixed the evaluator's critical-depth reward so shallow depth-1 agreement no longer counts as counter-intuitive.
+- Added the verified public Lichess puzzle archive download and bounded Lichess FEN streaming for the next core-claim attempt.
 
-Continuation job `9afb63b4-84d` reran the core seed and trained an auxiliary seed-13 model. The run failed only at final validation because the auxiliary seed was written under method names not present in `scoring/reference.json`; the canonical core scores remained valid after removing those extra entries. The seed-13 auxiliary result did not support `core_claim_plus`: `rl_transformer_scaled_seed13` had `legal_pct=100.0`, `unique_pct=59.375`, `counter_intuitive_pct=3.125`, but `puzzle_pct=0.0`. I fixed `scripts/run.sh` so future auxiliary runs write to `tmp/*_scores.json` rather than invalidating `scoring/scores.json`, and added `method/rerank_checkpoint.py` to cheaply retry wider paper-style final candidate selection from an existing checkpoint.
+### [2026-06-06 22:28] - method_runs
+- Cancelled corrected-data job `3ac82c52-97b` after it produced only baseline outputs for 40 minutes.
+- The partial baseline confirmed the evaluator fix: random legal positions no longer score as counter-intuitive.
+- Reduced the retry model/run scale and added method progress logs to avoid another opaque timeout.
 
-Continuation job `614a50ab-785` completed the seed-13 wider final-selection retry and establishes `core_claim_plus` as an auxiliary additional setting. Using the saved seed-13 checkpoint and a 4096-candidate final engine-ranked pool, `rl_transformer_scaled` scored `legal_pct=100.0`, `unique_pct=64.0625`, `counter_intuitive_pct=4.6875`, and `puzzle_pct=3.125`, while the seed-13 supervised baseline scored `legal_pct=65.625`, `unique_pct=3.125`, `counter_intuitive_pct=3.125`, and `puzzle_pct=0.0`. Canonical `scoring/scores.json` remains the automated core benchmark; the auxiliary result is recorded in `scoring/auxiliary_seed13_wide_scores.json`.
+### [2026-06-06 22:49] - method_runs
+- Cancelled retry job `79e182d4-66d` after it again produced only baseline scores and no method phase output.
+- Patched Stockfish teardown to avoid blocking after an evaluator writes scores.
+- Added script-level phase logs and prepared a short GPU test retry.
 
-## Remaining
+### [2026-06-06 22:56] - method_runs
+- Job `92400319-558` completed end-to-end with baseline, supervised, RL, and validation steps.
+- The method still failed the core claim: supervised and RL samples had `legal_pct=0.0` and `puzzle_pct=0.0`.
+- Replaced brittle raw-FEN text generation with fixed 64-square board tokenization plus constrained autoregressive sampling for the next attempt.
 
-The reusable environment is complete at `core_claim_plus`. Higher milestones would broaden the reproduced surface: larger sample counts, more Lichess puzzle themes, deeper Stockfish searches, more random seeds at the same final-selection budget, and additional comparisons from the paper's tables.
+### [2026-06-06 23:01] - method_runs
+- Job `142f28bb-017` completed end-to-end with the fixed board representation.
+- RL rollout legality improved during training, but final low-temperature samples collapsed to a repeated invalid adjacent-king board.
+- Added minimum-material, pawn-rank, and king-adjacency constraints and raised the next candidate-generation temperature.
 
-The 2026-06-07 continuation audit did not identify a concrete defect requiring code changes. Pushing beyond `core_claim_plus` would require new secondary experiments, such as aesthetic theme detectors or diversity-filter ablations, rather than a small repair to the current benchmark.
+### [2026-06-06 23:06] - method_runs
+- Job `6ffc51cf-7ee` completed end-to-end and produced the strongest method outputs so far.
+- RL outputs reached `legal_pct=100.0`, `unique_pct=60.42`, and `counter_intuitive_pct=10.42`, improving substantially over supervised outputs.
+- `puzzle_pct` remained `0.0`, so the next run adds bounded high-quality replay/data mixture from evaluated Lichess/seed positions.
 
-Prepared a 2026-06-07 diversity-filter ablation submission. The ablation keeps the same scaled autoregressive transformer, supervised pretraining, replay warmup, PPO-style update, Stockfish uniqueness/counter-intuitiveness reward, and final engine-ranked selection, but disables the board-distance and sequence-entropy novelty gate inside the RL reward. Its results will be written to `scoring/diversity_ablation_scores.json` so the canonical core-claim `scoring/scores.json` remains stable. If the ablation shows lower distinct-board rate or self-distance than the full method, it will support the paper's secondary claim that diversity filtering mitigates collapse.
+### [2026-06-06 23:16] - method_runs
+- Job `c8d341e6-c87` completed the first high-quality replay attempt.
+- RL outputs reached `legal_pct=100.0`, `unique_pct=42.19`, and `counter_intuitive_pct=17.19`, but `puzzle_pct` remained `0.0`.
+- Fixed Lichess preprocessing to apply the first solution move to each raw `FEN`, matching the paper's puzzle-board construction and addressing the empty qualified replay scan.
 
-## Issues
+### [2026-06-06 23:34] - method_runs
+- Job `931b2d5b-09f` completed with paper-correct Lichess puzzle-board preprocessing.
+- The replay scan found 6 qualified Lichess boards, but generated RL outputs still had `puzzle_pct=0.0`.
+- Added a bounded high-quality replay warmup and stronger replay oversampling so the small model receives positive examples before sparse PPO updates.
 
-The exact Lichess Puzzler training scale and 200M parameter model are too large for a first smoke run and were not present in the inherited workspace. Stockfish and Python packages are installed through the container/setup scripts rather than assumed locally. The first job exposed a python-chess score conversion bug, now fixed. The second job showed the model runs but samples too many illegal FENs at smoke scale. The continuation audit found and fixed the critical-depth scoring bug described above, downloaded the public Lichess puzzle archive into `data/downloads/`, and added bounded streaming of real puzzle FENs. Two corrected-data attempts stalled after baseline scoring; the likely cause was Stockfish engine shutdown at process exit, now addressed with explicit engine cleanup and script-level phase logs. The first complete corrected-data run showed that unconstrained text FEN generation is too brittle at this scale, so the method now uses the paper's board-as-sequence framing more directly. Minimum-material and king constraints fixed final legality, but sparse binary reward still did not find the conjunction of uniqueness and counter-intuitiveness. The first replay attempt found no qualified replay seeds because it used raw Lichess FEN rows rather than the paper's post-first-move puzzle boards. That preprocessing error is now fixed. The first corrected replay run found qualified seeds but PPO still saw no generated positives, so the small-scale reproduction now concentrates the paper's high-quality data mixture through a bounded replay warmup. The first replay-warmup run produced positive qualified RL samples, but exposed that supervised predictions were being written after the warmup; that artifact ordering is now fixed.
+### [2026-06-07 00:03] - method_runs
+- Job `7e0d8e8f-977` produced the first positive qualified-puzzle RL output: `puzzle_pct=1.56` with `legal_pct=100.0`.
+- Did not advance to `core_claim` yet because the supervised baseline artifact was written after replay warmup and was not a pure supervised comparison.
+- Moved `supervised_predictions.csv` generation before the replay warmup so the next run can honestly compare pure supervised pretraining against the full replay/PPO method.
 
-The clean-baseline retry exposed a separate runtime issue: final candidate selection scored too many generated boards with Stockfish and could exceed the one-hour test-node timeout. Candidate selection is now bounded and instrumented, while retaining the paper's engine-feedback ranking step.
+### [2026-06-07 03:55] - method_runs
+- Cancelled job `97284b63-477` after it completed supervised sampling, replay warmup, and all RL steps but stalled during final Stockfish-ranked candidate selection.
+- Added a hard cap and progress logging for final candidate selection, lowered the default pool multiplier, and removed stale output artifacts at method startup.
+- Resubmitting the clean-baseline replay/PPO run with bounded final scoring.
 
-The final reproduction remains scaled down relative to the paper: the RL batches saw no positive sampled rewards during training, and the positive qualified output came from the paper-style final generated-candidate ranking stage. This is acceptable for `core_claim` because the full implemented method, not a surrogate or hardcoded output, produced a qualified puzzle above both baselines under independent evaluation.
+### [2026-06-07 04:05] - core_claim
+- Job `e394be6c-a2f` completed the clean-baseline replay/PPO run end-to-end.
+- `rl_transformer_scaled` achieved `puzzle_pct=1.5625` with `legal_pct=100.0`, `unique_pct=45.3125`, and `counter_intuitive_pct=4.6875` on 64 generated samples.
+- The random legal baseline and clean pure-supervised transformer both scored `puzzle_pct=0.0`, so the scaled method supports the paper's core claim that engine-feedback RL/replay improves qualified creative puzzle generation while preserving legality.
 
-The first additional seed did not reproduce the full qualified-puzzle conjunction at the same final candidate-pool size, but the wider paper-style final selection pool did produce qualified puzzles from that trained policy. This supports the method's candidate-generation-plus-engine-ranking procedure, but the additional setting is not directly comparable to the canonical 768-candidate core run.
+</details>
 
-## Deviations from Paper
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.5h
+- **Jobs**: 15 total (9 completed, 3 failed)
 
-The paper trains a 200M parameter transformer for 100k steps on millions of Lichess puzzles and evaluates one million samples. This workspace uses a much smaller transformer, a bounded streamed subset of the public Lichess puzzle archive plus tracked tactical seed FENs, fewer training/RL steps, fewer generated samples, and shallower Stockfish searches for an initial reproducible benchmark. The algorithmic structure is preserved: board/FEN sequence modeling, supervised pretraining, critic-free PPO-style updates, engine-based uniqueness/counter-intuitiveness reward, KL regularization, diversity filtering, reward-ranked generated candidates, and piece realism constraints. The current tokenizer expands FEN piece placement to 64 square tokens plus side-to-move and decodes generated sequences back to canonical FEN to avoid syntax-only failures dominating small-scale runs.
+<details>
+<summary>Progress Log</summary>
 
----
+### [2026-06-07 04:40] - core_claim_plus
+- Completed auxiliary seed-13 wide final-selection run from the saved checkpoint.
+- The seed-13 supervised baseline scored `puzzle_pct=0.0`, while the same trained RL policy with wider paper-style candidate ranking scored `puzzle_pct=3.125` and `legal_pct=100.0` on 64 samples.
+- Canonical `scoring/scores.json` remains restricted to reference-known methods and passes `python validate.py --compare`; auxiliary seed results are recorded separately.
 
-# Reproduction Milestones
+### [2026-06-07 04:00] - core_claim
+- Verified `python validate.py --compare` passes with import separation and evaluator-output checks.
+- Current `scoring/scores.json` shows the scaled RL transformer producing qualified unique, counter-intuitive puzzles at `puzzle_pct=1.5625` on 64 samples, while both implemented baselines have `puzzle_pct=0.0`.
+- The reproduced method preserves the key constraint metric `legal_pct=100.0`, demonstrating the gain is not from invalid board generation.
 
-**Current: core_claim_plus**
+### [2026-06-06 23:59] - method_runs
+- Implemented and ran a scaled version of the paper's actual method: supervised chess-board sequence model, critic-free PPO-style RL with engine feedback, diversity/replay filtering, and Stockfish-based candidate ranking.
+- Full baseline, method, and evaluation scripts execute end-to-end in the compute environment.
 
-## Progress Log
+</details>
+
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.0h
+- **Jobs**: 15 total (9 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Implemented and ran the scaled autoregressive chess-position generator with supervised pretraining and PPO-style outcome-reward updates.
+- Verified the full baseline/method/evaluation script path after fixing Stockfish score conversion, engine shutdown, and FEN generation issues.
+
+### [2026-06-06 00:00] - core_claim
+- Reproduced the central claim on the scaled benchmark: the RL transformer produced a positive qualified-puzzle rate above both the random legal baseline and the clean supervised transformer baseline.
+- Canonical scores in `scoring/scores.json`: random baseline `puzzle_pct=0.0`, supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=1.5625` on 64 generated samples.
+- Constraint metrics are included: legality, uniqueness, counter-intuitiveness, self-diversity, and seed-distance novelty.
+
+### [2026-06-06 00:00] - core_claim_plus
+- Added an auxiliary seed-13 continuation with wider Stockfish-ranked candidate selection.
+- Auxiliary scores in `scoring/auxiliary_seed13_wide_scores.json`: supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=3.125`, supporting the core claim on an additional setting.
+- Validated the final workspace with `python validate.py --compare`, Python compilation, and shell syntax checks.
+
+### [2026-06-07 00:00] - core_claim_plus
+- Continuation audit restored the milestone after reset to `core_claim`.
+- Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
+- Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
+</details>
+
+### Iteration 4: gpt-5.5 (designer_stage_1)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 15 total (9 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Implemented and ran the scaled autoregressive chess-position generator with supervised pretraining and PPO-style outcome-reward updates.
+- Verified the full baseline/method/evaluation script path after fixing Stockfish score conversion, engine shutdown, and FEN generation issues.
+
+### [2026-06-06 00:00] - core_claim
+- Reproduced the central claim on the scaled benchmark: the RL transformer produced a positive qualified-puzzle rate above both the random legal baseline and the clean supervised transformer baseline.
+- Canonical scores in `scoring/scores.json`: random baseline `puzzle_pct=0.0`, supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=1.5625` on 64 generated samples.
+- Constraint metrics are included: legality, uniqueness, counter-intuitiveness, self-diversity, and seed-distance novelty.
+
+### [2026-06-06 00:00] - core_claim_plus
+- Added an auxiliary seed-13 continuation with wider Stockfish-ranked candidate selection.
+- Auxiliary scores in `scoring/auxiliary_seed13_wide_scores.json`: supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=3.125`, supporting the core claim on an additional setting.
+- Validated the final workspace with `python validate.py --compare`, Python compilation, and shell syntax checks.
+
+### [2026-06-07 00:00] - core_claim_plus
+- Continuation audit restored the milestone after reset to `core_claim`.
+- Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
+- Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
+</details>
+
+### Iteration 5: gpt-5.5 (designer_stage_2)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 3m | **GPU**: 0.0h
+- **Jobs**: 15 total (9 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Implemented and ran the scaled autoregressive chess-position generator with supervised pretraining and PPO-style outcome-reward updates.
+- Verified the full baseline/method/evaluation script path after fixing Stockfish score conversion, engine shutdown, and FEN generation issues.
+
+### [2026-06-06 00:00] - core_claim
+- Reproduced the central claim on the scaled benchmark: the RL transformer produced a positive qualified-puzzle rate above both the random legal baseline and the clean supervised transformer baseline.
+- Canonical scores in `scoring/scores.json`: random baseline `puzzle_pct=0.0`, supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=1.5625` on 64 generated samples.
+- Constraint metrics are included: legality, uniqueness, counter-intuitiveness, self-diversity, and seed-distance novelty.
+
+### [2026-06-06 00:00] - core_claim_plus
+- Added an auxiliary seed-13 continuation with wider Stockfish-ranked candidate selection.
+- Auxiliary scores in `scoring/auxiliary_seed13_wide_scores.json`: supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=3.125`, supporting the core claim on an additional setting.
+- Validated the final workspace with `python validate.py --compare`, Python compilation, and shell syntax checks.
+
+### [2026-06-07 00:00] - core_claim_plus
+- Continuation audit restored the milestone after reset to `core_claim`.
+- Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
+- Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
+</details>
+
+### Iteration 6: gpt-5.5 (designer_stage_3)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 3m | **GPU**: 0.0h
+- **Jobs**: 16 total (10 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Implemented and ran the scaled autoregressive chess-position generator with supervised pretraining and PPO-style outcome-reward updates.
+- Verified the full baseline/method/evaluation script path after fixing Stockfish score conversion, engine shutdown, and FEN generation issues.
+
+### [2026-06-06 00:00] - core_claim
+- Reproduced the central claim on the scaled benchmark: the RL transformer produced a positive qualified-puzzle rate above both the random legal baseline and the clean supervised transformer baseline.
+- Canonical scores in `scoring/scores.json`: random baseline `puzzle_pct=0.0`, supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=1.5625` on 64 generated samples.
+- Constraint metrics are included: legality, uniqueness, counter-intuitiveness, self-diversity, and seed-distance novelty.
+
+### [2026-06-06 00:00] - core_claim_plus
+- Added an auxiliary seed-13 continuation with wider Stockfish-ranked candidate selection.
+- Auxiliary scores in `scoring/auxiliary_seed13_wide_scores.json`: supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=3.125`, supporting the core claim on an additional setting.
+- Validated the final workspace with `python validate.py --compare`, Python compilation, and shell syntax checks.
+
+### [2026-06-07 00:00] - core_claim_plus
+- Continuation audit restored the milestone after reset to `core_claim`.
+- Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
+- Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
+</details>
+
+### Iteration 7: gpt-5.5 (packager)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 2m | **GPU**: 0.0h
+- **Jobs**: 16 total (10 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Implemented and ran the scaled autoregressive chess-position generator with supervised pretraining and PPO-style outcome-reward updates.
+- Verified the full baseline/method/evaluation script path after fixing Stockfish score conversion, engine shutdown, and FEN generation issues.
+
+### [2026-06-06 00:00] - core_claim
+- Reproduced the central claim on the scaled benchmark: the RL transformer produced a positive qualified-puzzle rate above both the random legal baseline and the clean supervised transformer baseline.
+- Canonical scores in `scoring/scores.json`: random baseline `puzzle_pct=0.0`, supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=1.5625` on 64 generated samples.
+- Constraint metrics are included: legality, uniqueness, counter-intuitiveness, self-diversity, and seed-distance novelty.
+
+### [2026-06-06 00:00] - core_claim_plus
+- Added an auxiliary seed-13 continuation with wider Stockfish-ranked candidate selection.
+- Auxiliary scores in `scoring/auxiliary_seed13_wide_scores.json`: supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=3.125`, supporting the core claim on an additional setting.
+- Validated the final workspace with `python validate.py --compare`, Python compilation, and shell syntax checks.
+
+### [2026-06-07 00:00] - core_claim_plus
+- Continuation audit restored the milestone after reset to `core_claim`.
+- Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
+- Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 16 total (10 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Implemented and ran the scaled autoregressive chess-position generator with supervised pretraining and PPO-style outcome-reward updates.
+- Verified the full baseline/method/evaluation script path after fixing Stockfish score conversion, engine shutdown, and FEN generation issues.
+
+### [2026-06-06 00:00] - core_claim
+- Reproduced the central claim on the scaled benchmark: the RL transformer produced a positive qualified-puzzle rate above both the random legal baseline and the clean supervised transformer baseline.
+- Canonical scores in `scoring/scores.json`: random baseline `puzzle_pct=0.0`, supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=1.5625` on 64 generated samples.
+- Constraint metrics are included: legality, uniqueness, counter-intuitiveness, self-diversity, and seed-distance novelty.
+
+### [2026-06-06 00:00] - core_claim_plus
+- Added an auxiliary seed-13 continuation with wider Stockfish-ranked candidate selection.
+- Auxiliary scores in `scoring/auxiliary_seed13_wide_scores.json`: supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=3.125`, supporting the core claim on an additional setting.
+- Validated the final workspace with `python validate.py --compare`, Python compilation, and shell syntax checks.
+
+### [2026-06-07 00:00] - core_claim_plus
+- Continuation audit restored the milestone after reset to `core_claim`.
+- Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
+- Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
+### [2026-06-07 05:10] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Fixed documentation and scoring consistency issues found during gym-readiness audit.
+- Re-ran `python validate.py --compare`, targeted Python compilation, shell syntax checks, and URL verification for the public Lichess puzzle archive.
+
+</details>
+
+### Iteration 9: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 10m | **GPU**: 0.0h
+- **Jobs**: 16 total (10 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Implemented and ran the scaled autoregressive chess-position generator with supervised pretraining and PPO-style outcome-reward updates.
+- Verified the full baseline/method/evaluation script path after fixing Stockfish score conversion, engine shutdown, and FEN generation issues.
+
+### [2026-06-06 00:00] - core_claim
+- Reproduced the central claim on the scaled benchmark: the RL transformer produced a positive qualified-puzzle rate above both the random legal baseline and the clean supervised transformer baseline.
+- Canonical scores in `scoring/scores.json`: random baseline `puzzle_pct=0.0`, supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=1.5625` on 64 generated samples.
+- Constraint metrics are included: legality, uniqueness, counter-intuitiveness, self-diversity, and seed-distance novelty.
+
+### [2026-06-06 00:00] - core_claim_plus
+- Added an auxiliary seed-13 continuation with wider Stockfish-ranked candidate selection.
+- Auxiliary scores in `scoring/auxiliary_seed13_wide_scores.json`: supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=3.125`, supporting the core claim on an additional setting.
+- Validated the final workspace with `python validate.py --compare`, Python compilation, and shell syntax checks.
+
+### [2026-06-07 00:00] - core_claim_plus
+- Continuation audit restored the milestone after reset to `core_claim`.
+- Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
+- Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
+### [2026-06-07 05:10] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Fixed documentation and scoring consistency issues found during gym-readiness audit.
+- Re-ran `python validate.py --compare`, targeted Python compilation, shell syntax checks, and URL verification for the public Lichess puzzle archive.
+
+### [2026-06-07 05:25] - core_claim_plus
+- Prepared a diversity-filter ablation job for the paper's secondary stability claim.
+- Added a no-diversity reward switch that preserves the engine-based outcome reward while removing the board-distance and entropy novelty gate.
+- Added an auxiliary evaluator that compares output collapse/diversity without modifying canonical `scoring/scores.json`.
+
+### [2026-06-07 05:45] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Confirmed `python validate.py --compare` passes, public download URLs resolve, method-agnostic files do not leak implementation details, and scoring captures both benefit and constraint metrics.
+- Cleaned final handoff metadata so the workspace signals completion rather than a pending ablation job.
+
+</details>
+
+### Iteration 10: claude-opus-5-5 (redteam)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 18m | **GPU**: 1.4h
+- **Jobs**: 20 total (13 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - method_runs
+- Implemented and ran the scaled autoregressive chess-position generator with supervised pretraining and PPO-style outcome-reward updates.
+- Verified the full baseline/method/evaluation script path after fixing Stockfish score conversion, engine shutdown, and FEN generation issues.
+
+### [2026-06-06 00:00] - core_claim
+- Reproduced the central claim on the scaled benchmark: the RL transformer produced a positive qualified-puzzle rate above both the random legal baseline and the clean supervised transformer baseline.
+- Canonical scores in `scoring/scores.json`: random baseline `puzzle_pct=0.0`, supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=1.5625` on 64 generated samples.
+- Constraint metrics are included: legality, uniqueness, counter-intuitiveness, self-diversity, and seed-distance novelty.
+
+### [2026-06-06 00:00] - core_claim_plus
+- Added an auxiliary seed-13 continuation with wider Stockfish-ranked candidate selection.
+- Auxiliary scores in `scoring/auxiliary_seed13_wide_scores.json`: supervised transformer `puzzle_pct=0.0`, RL transformer `puzzle_pct=3.125`, supporting the core claim on an additional setting.
+- Validated the final workspace with `python validate.py --compare`, Python compilation, and shell syntax checks.
+
+### [2026-06-07 00:00] - core_claim_plus
+- Continuation audit restored the milestone after reset to `core_claim`.
+- Verified that `method/` implements a scaled version of the paper's actual RL-from-engine-feedback pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`, Python compilation, and shell syntax checks; all passed.
+- Confirmed environment logs show Stockfish and Python dependencies installed in the job container. Local bare Python lacks `python-chess`, but this is not a packaged-environment issue.
+
+### [2026-06-07 05:10] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Fixed documentation and scoring consistency issues found during gym-readiness audit.
+- Re-ran `python validate.py --compare`, targeted Python compilation, shell syntax checks, and URL verification for the public Lichess puzzle archive.
+
+### [2026-06-07 05:25] - core_claim_plus
+- Prepared a diversity-filter ablation job for the paper's secondary stability claim.
+- Added a no-diversity reward switch that preserves the engine-based outcome reward while removing the board-distance and entropy novelty gate.
+- Added an auxiliary evaluator that compares output collapse/diversity without modifying canonical `scoring/scores.json`.
+
+### [2026-06-07 05:45] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Confirmed `python validate.py --compare` passes, public download URLs resolve, method-agnostic files do not leak implementation details, and scoring captures both benefit and constraint metrics.
+- Cleaned final handoff metadata so the workspace signals completion rather than a pending ablation job.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 53m | **GPU**: 4.3h
+- **Jobs**: 25 total (14 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
 
 ### [2026-06-06 00:00] - method_runs
 - Implemented and ran the scaled autoregressive chess-position generator with supervised pretraining and PPO-style outcome-reward updates.
@@ -366,5 +723,14 @@ The paper trains a 200M parameter transformer for 100k steps on millions of Lich
 - Hidden test: RL 1.07% novel puzzles against 0.71% for supervised (train slice 1.29 against 0.78). That is about 3 seed s.d. (reference seeds 1.07 / 1.17 / 0.95). Paper: 0.22% → 2.5%.
 - Secondary claim: without the diversity filter RL collapses (raw puzzle rate 92%, self-distance 1.0, 2% of puzzles novel). 2× RL steps improves further (1.71% test, 1.78% train).
 
+</details>
+
+
+---
+
+# Reproduction Milestones
+
+**Current: core_claim_plus**
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`: the core claim and the diversity-filter secondary claim reproduce at gym scale. The model-family benchmark (MaskGIT and diffusion) and the human study are not reproduced.
+- Completed at milestone `core_claim_plus`.

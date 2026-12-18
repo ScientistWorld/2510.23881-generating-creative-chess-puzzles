@@ -46,4 +46,4 @@
 - Secondary claim: without the diversity filter RL collapses (raw puzzle rate 92%, self-distance 1.0, 2% of puzzles novel). 2× RL steps improves further (1.71% test, 1.78% train).
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`: the core claim and the diversity-filter secondary claim reproduce at gym scale. The model-family benchmark (MaskGIT and diffusion) and the human study are not reproduced.
+- Completed at milestone `core_claim_plus`.
