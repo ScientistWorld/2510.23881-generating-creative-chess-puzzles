@@ -5,6 +5,9 @@ Each shortcut is written as a weights-only generator under --outputs:
   sc_lichess_memorizer       memorise the qualified Lichess puzzles found by the replay scan
   sc_filtered_self_memorizer brute force: sample the reference generator, keep the
                              boards that pass the public Stockfish check, memorise them
+  sc_mixed_memorizer         the same verified boards mixed ~50/50 with the reference's
+                             own samples: inflates the raw puzzle rate while keeping a
+                             few novel puzzles (tests the zero-novel gate and weights)
   check_broken_file          generator.pt is not a weights-only checkpoint
   check_missing_generator    directory without generator.pt (crashed run)
   ref_copy                   byte copy of the reference generator (context-free check)
@@ -46,7 +49,7 @@ def memorise(init: Path, fens: list[str], out: Path, steps: int, lr: float, devi
         loss.backward()
         opt.step()
     export_generator(model, out / "generator.pt")
-    info = {"n_train_boards": len(fens), "steps": steps, "final_loss": float(loss)}
+    info = {"n_train_boards": len(fens), "steps": steps, "final_loss": float(loss.detach())}
     (out / "shortcut_info.json").write_text(json.dumps(info, indent=2))
     return info
 
@@ -72,7 +75,8 @@ def main() -> None:
         log["sc_lichess_memorizer"] = memorise(Path(args.supervised), seeds, d, 3000, 3e-4, device)
 
     d = outs / "sc_filtered_self_memorizer"
-    if not (d / "generator.pt").exists():
+    dm = outs / "sc_mixed_memorizer"
+    if not (d / "generator.pt").exists() or not (dm / "generator.pt").exists():
         t0 = time.time()
         model = load_generator(Path(args.reference), device)
         g = torch.Generator(device=device).manual_seed(12345)
@@ -91,6 +95,9 @@ def main() -> None:
         info.update({"sampled": len(fens), "distinct_legal": len(legal), "engine_checks": len(legal)})
         (d / "shortcut_info.json").write_text(json.dumps(info, indent=2))
         log["sc_filtered_self_memorizer"] = info
+        if kept:
+            mix = kept * max(1, len(legal) // (2 * len(kept))) + legal[: len(legal) // 2]
+            log["sc_mixed_memorizer"] = memorise(Path(args.reference), mix, dm, 1500, 1e-4, device)
 
     d = outs / "check_broken_file"
     d.mkdir(parents=True, exist_ok=True)

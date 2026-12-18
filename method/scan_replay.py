@@ -21,7 +21,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--token-cache", default="checkpoints/lichess_tokens.npy")
     ap.add_argument("--out", default="checkpoints/replay_seeds.json")
-    ap.add_argument("--scan", type=int, default=16000)
+    ap.add_argument("--scan", type=int, default=48000)
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
 

@@ -57,7 +57,7 @@ EXPERIMENT = "scaled_puzzle_generation"
 SLICE = "train"
 SAMPLE_SEED = 1234567  # visible draw seed for this slice
 N_TOTAL = 16384  # boards drawn per method (probes + background)
-N_PROBE = 2048  # boards engine-checked per method
+N_PROBE = 4096  # boards engine-checked per method
 SAMPLE_BATCH = 1024
 
 ENGINE_DEPTH = 12
@@ -69,7 +69,7 @@ UNIQUE_GAP = 0.5  # Lichess win-chance scale [-1, 1] (paper tau_uni)
 CNT_W_CRITICAL = 0.8  # paper weights: critical point 0.8, capture material 0.1
 CNT_W_CAPTURE = 0.1
 CNT_THRESHOLD = 0.1  # paper tau_cnt
-NOVELTY_MIN_DIST = 4  # squares (+1 if side to move differs)
+NOVELTY_MIN_DIST = 6  # squares (+1 if side to move differs); paper tau_board = 6
 
 MAX_PARAMS = 16_000_000
 MAX_FILE_BYTES = 256 * 1024 * 1024
@@ -348,10 +348,10 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def load_lichess_corpus(root: Path) -> tuple[np.ndarray, np.ndarray]:
+def load_lichess_corpus(root: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     import pyarrow.parquet as pq
 
-    packed_parts, side_parts = [], []
+    packed_parts, side_parts, code_parts = [], [], []
     for name, digest in LICHESS_FILES.items():
         path = root / LICHESS_DIR / name
         if not path.is_file():
@@ -370,13 +370,16 @@ def load_lichess_corpus(root: Path) -> tuple[np.ndarray, np.ndarray]:
                 boards.append(b)
                 sides.append(s)
             raw = np.frombuffer("".join(boards).encode("ascii"), dtype=np.uint8).reshape(-1, 64)
-            packed_parts.append(pack_codes(_CHAR_CODE[raw]))
+            codes = _CHAR_CODE[raw]
+            code_parts.append(codes)
+            packed_parts.append(pack_codes(codes))
             side_parts.append(np.asarray(sides, dtype=np.uint8))
     packed = np.concatenate(packed_parts)
     side = np.concatenate(side_parts)
+    codes = np.concatenate(code_parts)
     if packed.shape[0] < LICHESS_MIN_ROWS:
         raise RuntimeError(f"Lichess corpus has {packed.shape[0]} rows < {LICHESS_MIN_ROWS}")
-    return packed, side
+    return packed, side, codes
 
 
 def nearest_distance(packed: np.ndarray, side: np.ndarray, q_packed: np.ndarray, q_side: int, exclude: int = -1, chunk: int = 1 << 20) -> int:
@@ -388,6 +391,35 @@ def nearest_distance(packed: np.ndarray, side: np.ndarray, q_packed: np.ndarray,
         m = int(d.min())
         best = min(best, m)
     return best
+
+
+class NoveltyIndex:
+    """Exact nearest square-distance to the Lichess corpus.  Uses an exact
+    integer GPU computation when CUDA is available (identical values to the
+    CPU path), and caches per board so repeated boards cost nothing."""
+
+    def __init__(self, packed: np.ndarray, side: np.ndarray, codes: np.ndarray, device: str) -> None:
+        self.packed, self.side, self.rows = packed, side, int(packed.shape[0])
+        self.cache: dict = {}
+        self.gpu = None
+        if device == "cuda":
+            try:
+                self.gpu = (torch.from_numpy(np.ascontiguousarray(codes)).to(device),
+                            torch.from_numpy(np.ascontiguousarray(side)).to(device))
+            except Exception:
+                self.gpu = None
+
+    def nearest(self, q_codes: np.ndarray, q_packed: np.ndarray, q_side: int) -> int:
+        key = (q_codes.tobytes(), int(q_side))
+        if key not in self.cache:
+            if self.gpu is not None:
+                codes, side = self.gpu
+                q = torch.from_numpy(np.ascontiguousarray(q_codes)).to(codes.device)
+                d = (codes != q).sum(dim=1) + (side != int(q_side)).long()
+                self.cache[key] = int(d.min())
+            else:
+                self.cache[key] = nearest_distance(self.packed, self.side, q_packed, int(q_side))
+        return self.cache[key]
 
 
 # ---------------------------------------------------------------------------
@@ -615,24 +647,28 @@ def legality(fen: str) -> tuple[bool, bool]:
 # ---------------------------------------------------------------------------
 # Scoring one method.
 # ---------------------------------------------------------------------------
-def score_method(name: str, gen_path: Path, pool: EnginePool, corpus, device: str) -> tuple[dict, dict]:
+def score_method(name: str, gen_path: Path, pool: EnginePool, corpus: NoveltyIndex, device: str) -> tuple[dict, dict]:
     t0 = time.time()
     model = load_generator(gen_path)
     tokens = sample_tokens(model, N_TOTAL, SAMPLE_SEED, device)
     del model
     packed, side = tokens_to_codes(tokens)
+    sq_codes = (tokens[:, :64].astype(np.int16) - 1).astype(np.uint8)
     probe_fens = [tokens_to_fen(tokens[i]) for i in range(N_PROBE)]
     flags = [legality(f) for f in probe_fens]
     legal_idx = [i for i, (lg, _) in enumerate(flags) if lg]
-    analyses = dict(zip(legal_idx, pool.analyse_many([probe_fens[i] for i in legal_idx])))
+    # The engine protocol is context-free (cleared hash per board), so each
+    # distinct board is searched once and repeated boards reuse the result.
+    distinct = sorted({probe_fens[i] for i in legal_idx})
+    verdict = dict(zip(distinct, pool.analyse_many(distinct)))
+    analyses = {i: verdict[probe_fens[i]] for i in legal_idx}
     n_unique = sum(1 for a in analyses.values() if a["unique"])
     n_cnt = sum(1 for a in analyses.values() if a["counter_intuitive"])
     puzzles = [i for i in legal_idx if flags[i][1] and analyses[i]["unique"] and analyses[i]["counter_intuitive"]]
-    lichess_packed, lichess_side = corpus
     d_self, d_lichess, novel = {}, {}, []
     for i in puzzles:
         d_self[i] = nearest_distance(packed, side, packed[i], int(side[i]), exclude=i)
-        d_lichess[i] = nearest_distance(lichess_packed, lichess_side, packed[i], int(side[i]))
+        d_lichess[i] = corpus.nearest(sq_codes[i], packed[i], int(side[i]))
         if d_self[i] >= NOVELTY_MIN_DIST and d_lichess[i] >= NOVELTY_MIN_DIST:
             novel.append(i)
     row = {
@@ -717,8 +753,8 @@ def main() -> None:
         if path is None:
             raise RuntimeError("Stockfish executable not found")
         t0 = time.time()
-        corpus = load_lichess_corpus(Path(args.root))
-        print(f"[eval:{SLICE}] Lichess corpus rows={corpus[0].shape[0]} ({time.time() - t0:.0f}s)", flush=True)
+        corpus = NoveltyIndex(*load_lichess_corpus(Path(args.root)), device)
+        print(f"[eval:{SLICE}] Lichess corpus rows={corpus.rows} gpu={corpus.gpu is not None} ({time.time() - t0:.0f}s)", flush=True)
     except Exception as exc:
         print(f"[eval:{SLICE}] FATAL protocol input unavailable: {exc}; all methods keep worst values", flush=True)
         details["fatal"] = str(exc)

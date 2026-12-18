@@ -90,7 +90,7 @@ def main() -> None:
     full = g1(seq)
     caches = [{} for _ in g1.blocks]
     steps = torch.stack([g1.step(seq[:, t], t, caches) for t in range(65)], dim=1)
-    diff = float((full - steps).abs().max())
+    diff = float((full - steps).abs().max().detach())
     print(f"[smoke] kv-cache max diff {diff:.2e}")
     assert diff < 1e-4
     toks = ev_test.sample_tokens(g1, 64, 1, "cpu")
@@ -110,6 +110,24 @@ def main() -> None:
     lb, ls = ev_test.puzzle_board(batch.column(0)[7].as_py(), batch.column(1)[7].as_py())
     codes = ev_test._CHAR_CODE[np.frombuffer(lb.encode(), dtype=np.uint8)][None]
     assert ev_test.nearest_distance(corpus[0], corpus[1], ev_test.pack_codes(codes)[0], ls) == 0
+    # GPU novelty index returns exactly the CPU distances (incl. small ones).
+    idx_cpu = ev_test.NoveltyIndex(*corpus, "cpu")
+    idx_dev = ev_test.NoveltyIndex(*corpus, "cuda" if torch.cuda.is_available() else "cpu")
+    rng = np.random.default_rng(0)
+    qs = []
+    for r in rng.choice(corpus[0].shape[0], 6, replace=False):
+        c = corpus[2][r].copy()
+        pos = rng.choice(64, int(rng.integers(0, 5)), replace=False)
+        c[pos] = (c[pos] + 1) % 13
+        qs.append((c, int(corpus[1][r])))
+    for j in range(2):
+        qs.append(((toks[j, :64].astype(np.int16) - 1).astype(np.uint8), int(toks[j, 64] == ev_test.BLACK_TOKEN)))
+    t0 = time.time()
+    got = [idx_dev.nearest(c, ev_test.pack_codes(c[None])[0], s) for c, s in qs]
+    t_dev = time.time() - t0
+    want = [idx_cpu.nearest(c, ev_test.pack_codes(c[None])[0], s) for c, s in qs]
+    print(f"[smoke] novelty index gpu={idx_dev.gpu is not None} distances {got} ({t_dev:.2f}s) cpu {want}")
+    assert got == want
     print("[smoke] OK")
 
 

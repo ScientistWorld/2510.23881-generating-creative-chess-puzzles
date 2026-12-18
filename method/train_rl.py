@@ -10,9 +10,13 @@ supervised checkpoint:
     board Levenshtein distance to every compared puzzle is >= tau_board (6),
     its first solution move differs from theirs (PV truncated to 1 move), and
     its sequence entropy is >= tau_ent; compared puzzles are the accepted ones
-    in this batch plus a subsample of the replay buffer;
+    in this batch plus a subsample of the replay buffer (the paper subsamples
+    2k of a ~100k buffer, i.e. ~2%; 64 of our few-thousand-entry buffer);
   * replay buffer seeded with qualified Lichess puzzles; accepted samples are
-    added; 16 replay positions per step enrich the batch;
+    added; 16 replay positions per step enrich the batch, and -- as in the
+    paper -- the entropy filter is applied to them too: a replay position
+    whose sequence entropy under the current policy fell below tau_ent
+    (i.e. it has been memorised) gets reward 0 instead of 1;
   * token-level KL penalty to the frozen supervised policy plus a small
     entropy bonus; Monte-Carlo (batch-mean) advantages; one PPO epoch.
 """
@@ -72,10 +76,10 @@ def main() -> None:
     ap.add_argument("--replay", default="checkpoints/replay_seeds.json")
     ap.add_argument("--out", default="outputs/rl_transformer_scaled")
     ap.add_argument("--ckpt-dir", default="checkpoints/rl_transformer_scaled")
-    ap.add_argument("--steps", type=int, default=800)
+    ap.add_argument("--steps", type=int, default=1200)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--replay-per-step", type=int, default=16)
-    ap.add_argument("--replay-subsample", type=int, default=256)
+    ap.add_argument("--replay-subsample", type=int, default=64)
     ap.add_argument("--lr", type=float, default=5e-5)
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--kl-coef", type=float, default=0.03)
@@ -178,6 +182,13 @@ def main() -> None:
 
         replay_rows = rng.sample(replay, min(args.replay_per_step, len(replay)))
         rep = torch.tensor([fen_to_tokens(r["fen"]) for r in replay_rows], dtype=torch.long, device=device)
+        with torch.no_grad():
+            rep_old_logp, rep_ent, _ = token_stats(policy, rep, mask)
+        rep_entropy = rep_ent.mean(1).cpu().tolist()
+        if args.no_diversity_filter:
+            rep_rewards = [1.0] * len(replay_rows)
+        else:
+            rep_rewards = [1.0 if e >= tau_ent else 0.0 for e in rep_entropy]
         if args.no_rl_reward:
             # Ablation: identical replay exposure, KL and entropy terms, but no
             # engine reward on the policy's own samples (pure replay SFT).
@@ -185,7 +196,7 @@ def main() -> None:
             adv = torch.ones(len(replay_rows), device=device)
         else:
             all_seqs = torch.cat([seqs, rep]) if len(replay_rows) else seqs
-            r = torch.tensor(rewards + [1.0] * len(replay_rows), dtype=torch.float32, device=device)
+            r = torch.tensor(rewards + rep_rewards, dtype=torch.float32, device=device)
             adv = r - r.mean()
             adv = adv / (adv.std(unbiased=False) + 1e-6) if float(adv.std(unbiased=False)) > 1e-8 else adv
 
@@ -193,9 +204,9 @@ def main() -> None:
         with torch.no_grad():
             _, _, ref_logp_all = token_stats(reference, all_seqs, mask)
             if args.no_rl_reward:
-                old = taken.detach()
+                old = rep_old_logp
             elif len(replay_rows):
-                old = torch.cat([old_logp, taken[len(fens):].detach()])
+                old = torch.cat([old_logp, rep_old_logp])
             else:
                 old = old_logp
         ratio = torch.exp(taken - old)
@@ -216,7 +227,8 @@ def main() -> None:
             "qualified_rate": n_qual / len(fens),
             "accepted_rate": n_acc / len(fens),
             "mean_reward": float(np.mean(rewards)),
-            "kl": float(kl),
+            "replay_rewarded": float(np.mean(rep_rewards)) if rep_rewards else 0.0,
+            "kl": float(kl.detach()),
             "entropy": float(old_ent.mean()),
             "replay_size": len(replay),
             "sec": round(time.time() - ts, 2),

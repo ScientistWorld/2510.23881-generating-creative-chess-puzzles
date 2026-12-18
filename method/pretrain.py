@@ -113,8 +113,8 @@ def main() -> None:
         opt.step()
         if (step + 1) % args.eval_every == 0 or step + 1 == args.steps:
             vl = val_loss()
-            history.append({"step": step + 1, "train_loss": float(loss), "val_loss": vl, "sec": round(time.time() - t0)})
-            print(f"[pretrain] step={step + 1} train={float(loss):.4f} val={vl:.4f} t={time.time() - t0:.0f}s", flush=True)
+            history.append({"step": step + 1, "train_loss": float(loss.detach()), "val_loss": vl, "sec": round(time.time() - t0)})
+            print(f"[pretrain] step={step + 1} train={float(loss.detach()):.4f} val={vl:.4f} t={time.time() - t0:.0f}s", flush=True)
             if vl < best[0]:
                 best = (vl, step + 1)
                 best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
