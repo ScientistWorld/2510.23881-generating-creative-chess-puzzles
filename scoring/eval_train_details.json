@@ -6,7 +6,8 @@
     "engine_depth": 12,
     "unique_gap": 0.5,
     "cnt_threshold": 0.1,
-    "novelty_min_dist": 6
+    "novelty_min_dist": 6,
+    "novel_share_min": 0.5
   },
   "methods": {
     "rl_transformer_scaled": {
@@ -452,7 +453,7 @@
           "d_lichess": 12
         }
       ],
-      "seconds": 61.3
+      "seconds": 73.5
     },
     "supervised_transformer": {
       "status": "ok",
@@ -745,7 +746,7 @@
           "d_lichess": 11
         }
       ],
-      "seconds": 59.9
+      "seconds": 70.8
     }
   }
 }

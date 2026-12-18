@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final check: reproduction run.sh (baseline/RL stages skip, outputs exist) re-scores the reference with the final evaluator (novel-share gate) via evaluate_train.sh + evaluate_test.sh, and re-scores the saved batch-A variants/shortcuts on the hidden test with the gate. ~15 min."
+notes: "Hardening complete (see HARDENING.md). The test now samples a weights-only generator itself (16384 draws, 4096 checked with context-free depth-12 Stockfish) and measures novelty against the pinned 6.16M-board Lichess corpus and the generator's own draws; primary novel_puzzle_pct; failures, 0-novel and copy-dominated (<50% novel) outputs score worst. The paper's method was restored (no evaluator-assisted ranking; replay entropy filter) with RL settings selected on the train slice. Hidden test: RL 1.07 vs supervised 0.71 novel% (seeds 1.07/1.17/0.95; train 1.29 vs 0.78); 2x RL 1.71 (+1.00 proxy rank) is headroom; no-RL-reward 0.68; the no-diversity-filter collapse and every shortcut (constant board, Lichess memorizer, filtered/mixed memorizers, forged scores, broken/missing files) score worst. The final run.sh reproduced the reference rows exactly on both slices."

@@ -168,7 +168,21 @@ Variants above the reference exist: 2× RL steps scores +0.63 on test and
 +0.49 on train, and the lr 1e-4 setting +0.49 on test. No simple variant
 reaches a bound. No experiment needed to be added.
 
-## 6. Not fixed
+## 6. Final verification
+
+The final `scripts/run.sh` (the end-to-end reproduction: baseline and RL
+stages skip because their outputs exist) re-ran `evaluate_train.sh` and
+`evaluate_test.sh` with the final evaluator, which includes the
+novel-share gate. Every ranked metric of both reference rows reproduced
+exactly. A node drain then interrupted the re-scoring of batch A, so its
+gated rows (`results/scores_test_A.json`) come from applying the same
+deterministic rule (novel < 50% of qualified → worst) to the raw counts the
+evaluator recorded in `results/details_test_A_pregate.json`. The pre-gate
+rows are kept in `results/scores_test_A_pregate.json`. The evaluator applied
+the gate itself on the train slice (`scores_train_A.json`, with identical
+verdicts) and in `scores_test_B.json`.
+
+## 7. Not fixed
 
 - The scaled effect (about 1.5×) is much smaller than the paper's 11×,
   because the gym's RL budget is about 0.15M samples on a 4.8M model. It is
@@ -179,6 +193,12 @@ reaches a bound. No experiment needed to be added.
   of supervised samples pass it, against 0.93% in the paper. The joint
   unique-and-counter-intuitive rate is still rare (about 1%), so the
   benchmark is not saturated.
+- Sampling uses float64 inverse-CDF on the GPU, and the probes otherwise
+  reproduce exactly across runs and nodes. In one of four evaluations of the
+  supervised baseline, a single probe changed its uniqueness verdict
+  (`unique_pct` 20.386 vs 20.361, i.e. one board in 4096). This is most
+  likely a GPU floating-point difference at a sampling-CDF boundary. It
+  affected only a coefficient-0 diagnostic, and no ranked metric changed.
 - `scripts/evaluate.sh` (writes `scoring/scores.json` with the train
   protocol) is kept for compatibility. The ranked files are
   `scoring/scores_test.json` and `scoring/scores_train.json`.
