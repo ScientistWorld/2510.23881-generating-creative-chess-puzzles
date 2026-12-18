@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening round 3b: 2-config concurrent sweep of the paper's RL (batch 192, 800 steps, entropy-filter quantile 0.05, lr 5e-5 vs 1e-4), reference selected on the visible train slice, reference+baseline scored test+train; phase A (no-RL-reward, no-diversity-filter, seed 1) + shortcuts + hidden test; phase B (seed 2, 2x longer) + hidden test; train-slice scoring of variants. Resumable; ~2.5h on 8 CPUs, ~4.5h on 4."
+notes: "Final check: reproduction run.sh (baseline/RL stages skip, outputs exist) re-scores the reference with the final evaluator (novel-share gate) via evaluate_train.sh + evaluate_test.sh, and re-scores the saved batch-A variants/shortcuts on the hidden test with the gate. ~15 min."
