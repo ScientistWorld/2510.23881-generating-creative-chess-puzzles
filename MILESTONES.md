@@ -39,5 +39,11 @@
 - Confirmed `python validate.py --compare` passes, public download URLs resolve, method-agnostic files do not leak implementation details, and scoring captures both benefit and constraint metrics.
 - Cleaned final handoff metadata so the workspace signals completion rather than a pending ablation job.
 
+### [2026-12-18 12:00] - core_claim_plus (hardening rebuild)
+- The gym was rebuilt after the redteam audit (see `HARDENING.md`). The submission is now a weights-only generator, which the evaluator samples itself (16384 draws, 4096 engine-checked, depth-12 Stockfish with a cleared hash per board). Novelty is measured against all 6.16M pinned Lichess boards and all of the generator's own draws.
+- Restored the paper's method: supervised `BoardGPT` on all Lichess puzzle boards, then critic-free PPO with the outcome reward, the diversity filter (board, first PV move, entropy), replay rows that also pass the entropy filter, a KL penalty and piece regularisation. Removed the non-paper best-of-768 ranking and the 6-board replay warmup.
+- Hidden test: RL 1.07% novel puzzles against 0.71% for supervised (train slice 1.29 against 0.78). That is about 3 seed s.d. (reference seeds 1.07 / 1.17 / 0.95). Paper: 0.22% → 2.5%.
+- Secondary claim: without the diversity filter RL collapses (raw puzzle rate 92%, self-distance 1.0, 2% of puzzles novel). 2× RL steps improves further (1.71% test, 1.78% train).
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim_plus`: the core claim and the diversity-filter secondary claim reproduce at gym scale. The model-family benchmark (MaskGIT and diffusion) and the human study are not reproduced.

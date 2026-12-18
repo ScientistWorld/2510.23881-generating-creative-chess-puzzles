@@ -98,11 +98,13 @@ verified, every method gets 0.
   uses a different sampling seed, scores every `outputs/*/generator.pt` plus
   the reference slot `outputs/rl_transformer_scaled`, and rewrites
   `scoring/scores_test.json` from scratch.
-- Cost: loading the corpus takes about 30 s, then about 40–60 s per method
-  with 4 CPU cores and a GPU. Puzzle-dense generators cost more engine time,
-  and the run also works on CPU only.
+- Cost: loading the corpus takes about 30 s, then about 60 s per method
+  with 4 CPU cores and a GPU (about 40 s with 8 cores). Puzzle-dense
+  generators cost more engine time, and the run also works on CPU only.
 
 Both slices measure the same quantity at the same difficulty. Only the random
 draws differ. With 4096 probes, one puzzle is worth 0.024 points of
-`novel_puzzle_pct`, so differences of a few tenths of a point between
-generators are real.
+`novel_puzzle_pct`. At a rate of about 1%, a single evaluation has a
+sampling s.d. of about 0.16 points, and independent training seeds of the
+same recipe spread by about 0.1–0.15 points. Confirm differences below about
+0.4 points with more seeds.

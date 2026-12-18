@@ -1,5 +1,20 @@
 # Progress
 
+## Hardening rebuild (2026-12-18) — current state
+
+The gym was rebuilt after the redteam audit; `HARDENING.md` is the
+authoritative description. Everything below this section describes the
+pre-hardening CSV-based gym (`predictions.csv`, `data/seed_puzzles.csv`,
+`eval/chess_metrics.py`, random-legal baseline). Those files no longer exist.
+
+- **Submission:** a weights-only `BoardGPT` generator; the evaluator samples it (16384 draws, 4096 engine-checked).
+- **Engine and novelty:** depth-12 Stockfish with a cleared hash per board; novelty against the pinned 6.16M-board Lichess corpus and the generator's own draws.
+- **Primary metric:** `novel_puzzle_pct`.
+- **Method:** supervised BoardGPT on all Lichess puzzle boards, then the paper's RL (critic-free PPO, outcome reward, diversity filter including replay entropy filtering, KL, piece regularisation). RL hyper-parameters were selected on the train slice.
+- **Results:** hidden test RL 1.07% against supervised 0.71% novel puzzles (train 1.29 against 0.78); seeds 1.07 / 1.17 / 0.95; 2× RL 1.71%; without the diversity filter RL collapses (92% raw puzzles, 2% novel) and is gated to worst. All shortcuts score worst.
+
+## Pre-hardening log
+
 ## What Works
 
 Audited the inherited workspace and found only template scaffolding. Added a scaled implementation of the paper's actual computation: FEN tokenization, a decoder-only autoregressive transformer, supervised pretraining on seed puzzle positions, critic-free PPO-style outcome-reward updates, replay/diversity filtering, KL regularization, piece-count realism checks, random legal baseline generation, and an independent evaluator.
