@@ -3,22 +3,22 @@
     "scaled_puzzle_generation": {
       "results": {
         "rl_transformer_scaled": {
-          "board_distance_lichess": 8.10344827586207,
-          "board_distance_self": 10.931034482758621,
-          "counter_intuitive_pct": 30.56640625,
-          "legal_pct": 98.53515625,
-          "novel_puzzle_pct": 1.26953125,
-          "puzzle_pct": 1.416015625,
-          "unique_pct": 20.556640625
+          "board_distance_lichess": 10.291666666666666,
+          "board_distance_self": 12.541666666666666,
+          "counter_intuitive_pct": 35.6201171875,
+          "legal_pct": 99.365234375,
+          "novel_puzzle_pct": 0.5859375,
+          "puzzle_pct": 0.5859375,
+          "unique_pct": 19.140625
         },
         "supervised_transformer": {
-          "board_distance_lichess": 9.466666666666667,
-          "board_distance_self": 12.733333333333333,
-          "counter_intuitive_pct": 31.640625,
-          "legal_pct": 97.265625,
-          "novel_puzzle_pct": 0.732421875,
-          "puzzle_pct": 0.732421875,
-          "unique_pct": 20.1171875
+          "board_distance_lichess": 9.941176470588236,
+          "board_distance_self": 13.352941176470589,
+          "counter_intuitive_pct": 31.1279296875,
+          "legal_pct": 96.8994140625,
+          "novel_puzzle_pct": 0.78125,
+          "puzzle_pct": 0.830078125,
+          "unique_pct": 19.7998046875
         }
       }
     }
