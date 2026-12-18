@@ -90,6 +90,7 @@ def main() -> None:
     ap.add_argument("--illegal-reward", type=float, default=-2.0)
     ap.add_argument("--no-diversity-filter", action="store_true")
     ap.add_argument("--no-rl-reward", action="store_true", help="ablation: replay data only, generated samples get no reward signal")
+    ap.add_argument("--engine-workers", type=int, default=0, help="Stockfish processes (0 = one per available CPU, max 8)")
     ap.add_argument("--save-every", type=int, default=50)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
@@ -132,7 +133,7 @@ def main() -> None:
             tau_ent = float(torch.quantile(ent.mean(1), args.entropy_quantile))
     print(f"[rl] replay seeds={len(seeds)} tau_ent={tau_ent:.4f} diversity_filter={not args.no_diversity_filter}", flush=True)
 
-    pool = EnginePool()
+    pool = EnginePool(args.engine_workers or None)
     t0 = time.time()
     for step in range(start_step, args.steps):
         ts = time.time()
