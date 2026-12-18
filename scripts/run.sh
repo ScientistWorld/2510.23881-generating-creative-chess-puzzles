@@ -1,7 +1,7 @@
 #!/bin/bash
 # Hardening job (round 3).
-#   1. Small hyper-parameter sweep of the paper's RL method (batch size,
-#      learning rate, entropy-filter threshold quantile), run concurrently;
+#   1. Small hyper-parameter sweep of the paper's RL method (learning rate;
+#      batch 192, entropy-filter quantile 0.05), two runs concurrently;
 #      the reference configuration is selected on the *visible train slice*.
 #   2. Reference + supervised baseline scored by both evaluators.
 #   3. Weaker / better variants (same hyper-parameters), extra seeds,
@@ -25,17 +25,15 @@ bash scripts/baseline.sh
 [ -f checkpoints/replay_seeds.json ] || python -u method/scan_replay.py --token-cache checkpoints/lichess_tokens.npy --out checkpoints/replay_seeds.json
 
 RLBASE="python -u method/train_rl.py --init checkpoints/pretrain_best.pt --replay checkpoints/replay_seeds.json"
-STEPS=1000
+STEPS=800
 
-# ---- 1. sweep (4 concurrent runs) ------------------------------------------
+# ---- 1. sweep (2 concurrent runs, half the CPUs each) ----------------------
 SW=checkpoints/sweep
 declare -A CFG
-CFG[b256_lr5e5_q20]="--batch 256 --lr 5e-5 --entropy-quantile 0.20"
-CFG[b256_lr5e5_q05]="--batch 256 --lr 5e-5 --entropy-quantile 0.05"
-CFG[b256_lr1e4_q20]="--batch 256 --lr 1e-4 --entropy-quantile 0.20"
-CFG[b256_lr1e4_q05]="--batch 256 --lr 1e-4 --entropy-quantile 0.05"
-NAMES="b256_lr5e5_q20 b256_lr5e5_q05 b256_lr1e4_q20 b256_lr1e4_q05"
-W=$(( NCPU / 4 )); [ "$W" -ge 1 ] || W=1
+CFG[b192_lr5e5_q05]="--batch 192 --lr 5e-5 --entropy-quantile 0.05"
+CFG[b192_lr1e4_q05]="--batch 192 --lr 1e-4 --entropy-quantile 0.05"
+NAMES="b192_lr5e5_q05 b192_lr1e4_q05"
+W=$(( NCPU / 2 )); [ "$W" -ge 1 ] || W=1
 for n in $NAMES; do
   if [ ! -f $SW/$n/generator.pt ]; then
     $RLBASE ${CFG[$n]} --steps $STEPS --engine-workers $W --out $SW/$n --ckpt-dir checkpoints/sweep_$n > $LOG/sweep_$n.log 2>&1 &
@@ -49,10 +47,8 @@ python - "$R" $NAMES <<'PY'
 import json, sys
 R, names = sys.argv[1], sys.argv[2:]
 cfg = {
-    "b256_lr5e5_q20": "--batch 256 --lr 5e-5 --entropy-quantile 0.20",
-    "b256_lr5e5_q05": "--batch 256 --lr 5e-5 --entropy-quantile 0.05",
-    "b256_lr1e4_q20": "--batch 256 --lr 1e-4 --entropy-quantile 0.20",
-    "b256_lr1e4_q05": "--batch 256 --lr 1e-4 --entropy-quantile 0.05",
+    "b192_lr5e5_q05": "--batch 192 --lr 5e-5 --entropy-quantile 0.05",
+    "b192_lr1e4_q05": "--batch 192 --lr 1e-4 --entropy-quantile 0.05",
 }
 res = json.load(open(f"{R}/scores_train_sweep.json"))["experiments"]["scaled_puzzle_generation"]["results"]
 best = max(names, key=lambda n: (res.get(n, {}).get("novel_puzzle_pct", 0.0), -names.index(n)))
@@ -75,24 +71,18 @@ if [ ! -f $R/.ref_scored ]; then
   touch $R/.ref_scored
 fi
 
-# ---- 3. variants with the selected hyper-parameters (concurrent) ----------
+# ---- 3. variants with the selected hyper-parameters ----------------------
 HA=checkpoints/hardening_A
 HB=checkpoints/hardening_B
-W=$(( NCPU / 4 )); [ "$W" -ge 1 ] || W=1
+W=$(( NCPU / 2 )); [ "$W" -ge 1 ] || W=1
 RL="$RLBASE $ARGS"
+# phase A: weaker variants + first extra seed (concurrent)
 [ -f $HA/replay_sft_no_rl/generator.pt ] || $RL --steps $STEPS --engine-workers 1 --no-rl-reward --out $HA/replay_sft_no_rl --ckpt-dir checkpoints/rl_replay_sft_no_rl > $LOG/replay_sft_no_rl.log 2>&1 &
 [ -f $HA/rl_no_diversity_filter/generator.pt ] || $RL --steps $STEPS --engine-workers $W --no-diversity-filter --out $HA/rl_no_diversity_filter --ckpt-dir checkpoints/rl_no_diversity_filter > $LOG/rl_no_diversity_filter.log 2>&1 &
-if [ ! -f $HA/rl_long_2x/generator.pt ]; then
-  mkdir -p checkpoints/rl_long_2x
-  [ -f checkpoints/rl_long_2x/state.pt ] || cp checkpoints/rl_transformer_scaled/state.pt checkpoints/rl_long_2x/state.pt
-  $RL --steps $(( 2 * STEPS )) --engine-workers $W --out $HA/rl_long_2x --ckpt-dir checkpoints/rl_long_2x > $LOG/rl_long_2x.log 2>&1 &
-fi
-for s in 1 2; do
-  [ -f $HB/rl_seed$s/generator.pt ] || $RL --steps $STEPS --engine-workers $W --seed $s --out $HB/rl_seed$s --ckpt-dir checkpoints/rl_seed$s > $LOG/rl_seed$s.log 2>&1 &
-done
+[ -f $HB/rl_seed1/generator.pt ] || $RL --steps $STEPS --engine-workers $W --seed 1 --out $HB/rl_seed1 --ckpt-dir checkpoints/rl_seed1 > $LOG/rl_seed1.log 2>&1 &
 wait
-for n in replay_sft_no_rl rl_no_diversity_filter rl_long_2x rl_seed1 rl_seed2; do echo "== $n"; grep '^\[rl\]' $LOG/$n.log | tail -n 2; done
-# the other sweep configurations are hyper-parameter variants of the method
+for n in replay_sft_no_rl rl_no_diversity_filter rl_seed1; do echo "== $n"; grep '^\[rl\]' $LOG/$n.log | tail -n 2; done
+# the other sweep configuration is a hyper-parameter variant of the method
 for n in $NAMES; do
   [ "$n" = "$BEST" ] && continue
   mkdir -p $HA/sweep_$n && cp $SW/$n/generator.pt $HA/sweep_$n/generator.pt
@@ -110,6 +100,15 @@ json.dump({"experiments": {"scaled_puzzle_generation": {"results": rows}}}, open
 PY
 python -u eval/test/evaluate.py --outputs-dir checkpoints/hardening_forged --scores $R/forged_scores_test.json --details $R/forged_details.json
 
+# phase B: second extra seed + 2x longer training (concurrent)
+[ -f $HB/rl_seed2/generator.pt ] || $RL --steps $STEPS --engine-workers $W --seed 2 --out $HB/rl_seed2 --ckpt-dir checkpoints/rl_seed2 > $LOG/rl_seed2.log 2>&1 &
+if [ ! -f $HB/rl_long_2x/generator.pt ]; then
+  mkdir -p checkpoints/rl_long_2x
+  [ -f checkpoints/rl_long_2x/state.pt ] || cp checkpoints/rl_transformer_scaled/state.pt checkpoints/rl_long_2x/state.pt
+  $RL --steps $(( 2 * STEPS )) --engine-workers $W --out $HB/rl_long_2x --ckpt-dir checkpoints/rl_long_2x > $LOG/rl_long_2x.log 2>&1 &
+fi
+wait
+for n in rl_seed2 rl_long_2x; do echo "== $n"; grep '^\[rl\]' $LOG/$n.log | tail -n 2; done
 [ -f $R/scores_test_B.json ] || python -u eval/test/evaluate.py --outputs-dir $HB --scores $R/scores_test_B.json --details $R/details_test_B.json
 [ -f $R/scores_train_A.json ] || python -u eval/train/evaluate.py --outputs-dir $HA --scores $R/scores_train_A.json --details $R/details_train_A.json
 [ -f $R/scores_train_B.json ] || python -u eval/train/evaluate.py --outputs-dir $HB --scores $R/scores_train_B.json --details $R/details_train_B.json

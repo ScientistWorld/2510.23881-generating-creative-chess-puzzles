@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening round 3: 4-config concurrent sweep of the paper's RL (batch 256; lr 5e-5/1e-4; entropy-filter quantile 0.20/0.05), reference selected on the visible train slice, reference+baseline scored test+train, then concurrent variants (no RL reward, no diversity filter, 2x longer, seeds 1-2), shortcuts, forged check, hidden-test and train-slice scoring (~2.5-3.5h, resumable)"
+notes: "Hardening round 3b: 2-config concurrent sweep of the paper's RL (batch 192, 800 steps, entropy-filter quantile 0.05, lr 5e-5 vs 1e-4), reference selected on the visible train slice, reference+baseline scored test+train; phase A (no-RL-reward, no-diversity-filter, seed 1) + shortcuts + hidden test; phase B (seed 2, 2x longer) + hidden test; train-slice scoring of variants. Resumable; ~2.5h on 8 CPUs, ~4.5h on 4."
